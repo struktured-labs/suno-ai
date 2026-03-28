@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+*.egg
+
+# Environment
+setenv.sh
+.env
+
+# Project temp/output
+tmp/
+logs/
+output/
+renders/
+
+# Browser profiles
+browser-profile/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Audio files (track via LFS or keep local)
+*.mp3
+*.wav
+*.ogg
+*.flac
+*.m4a
+
+# Lock files
+*.lock
