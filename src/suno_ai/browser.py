@@ -28,7 +28,6 @@ from patchright.sync_api import (
 from .manifest import MANIFEST_PATH, PROJECT_ROOT, Manifest, TrackEntry
 
 OUTPUT_DIR = PROJECT_ROOT / "output"
-LOGIN_PROFILE_DIR = PROJECT_ROOT / "tmp" / "login-profile"
 PROFILE_DIR = PROJECT_ROOT / "tmp" / "browser-profile"
 SUNO_CREATE_URL = "https://suno.com/create"
 
@@ -41,16 +40,16 @@ SUNO_CREATE_URL = "https://suno.com/create"
 def launch_browser_for_login() -> tuple:
     """Launch vanilla Chromium for login — no anti-detection flags.
 
-    Google OAuth popups work in stock Chromium. Uses a persistent profile
-    so the login session is cached. This is the cowir-sfx approach.
+    Google OAuth popups work in stock Chromium. Uses the SAME persistent
+    profile as generation so login state carries over.
     Returns (playwright, context).
     """
-    LOGIN_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+    PROFILE_DIR.mkdir(parents=True, exist_ok=True)
     # Use stock playwright for login (not patchright) so OAuth works clean
     from playwright.sync_api import sync_playwright as stock_playwright
     pw = stock_playwright().start()
     ctx = pw.chromium.launch_persistent_context(
-        str(LOGIN_PROFILE_DIR),
+        str(PROFILE_DIR),
         headless=False,
         viewport={"width": 1280, "height": 800},
         args=[
@@ -63,7 +62,7 @@ def launch_browser_for_login() -> tuple:
 def launch_browser(headless: bool = False) -> tuple:
     """Launch patchright Chromium for generation — anti-detection enabled.
 
-    Uses a separate persistent profile. Cookies are injected from env.
+    Uses the same persistent profile as login so session cookies persist.
     Returns (playwright, context).
     """
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
@@ -139,18 +138,25 @@ def save_session_cookies(ctx: BrowserContext) -> None:
 def ensure_logged_in(page: Page) -> None:
     """Navigate to create page and wait for login if needed."""
     page.goto(SUNO_CREATE_URL, wait_until="domcontentloaded")
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(5000)
+
+    # Dismiss any overlay with Escape
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(1000)
 
     for attempt in range(60):
         if "/create" in page.url:
-            try:
-                page.locator("textarea").first.wait_for(timeout=3000)
-                print("Logged in and on create page.")
+            # Check textarea count (works even behind modals)
+            count = page.locator("textarea").count()
+            if count > 0:
+                print(f"Logged in and on create page. ({count} textareas)")
                 return
-            except PwTimeout:
-                pass
         if attempt == 0:
             print("Waiting for login... Complete it in the browser window.")
+        if attempt % 5 == 4:
+            # Periodic Escape to dismiss any new popups
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(500)
         time.sleep(5)
 
     die("Timed out waiting for login.")
