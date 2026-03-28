@@ -9,7 +9,7 @@ import click
 from rich.console import Console
 from rich.table import Table
 
-from .manifest import MANIFEST_PATH, Manifest, TrackEntry
+from .manifest import MANIFEST_PATH, PROJECT_ROOT, Manifest, TrackEntry
 
 console = Console()
 
@@ -62,6 +62,303 @@ def generate(track_id, title, style, lyrics, instrumental, idea, timeout, output
             sys.exit(1)
     finally:
         close_session(pw, ctx)
+
+
+# ---------------------------------------------------------------------------
+# Batch generate + audit
+# ---------------------------------------------------------------------------
+
+
+@cli.command()
+@click.argument("base_id")
+@click.option("--title", "-t", required=True, help="Song title (variants get numbered)")
+@click.option("--style", "-s", required=True, help="Style/genre tags for Suno")
+@click.option("--lyrics", "-l", default="", help="Lyrics (leave empty for instrumental)")
+@click.option("--instrumental/--no-instrumental", default=True)
+@click.option("--idea", "-i", default="", help="Original idea/concept")
+@click.option("--count", "-n", default=10, help="Number of tracks to generate (Suno makes 2 per click)")
+@click.option("--timeout", default=300, help="Max seconds to wait per generation round")
+@click.option("--format", "output_format", default="flac", type=click.Choice(["flac", "wav", "ogg", "mp3"]))
+@click.option("--parallel", "-p", default=1, help="Number of parallel browser tabs (careful with rate limits)")
+@click.option("--keep-top", "-k", default=0, help="Auto-keep only top N tracks (0=keep all passing audit)")
+def batch(base_id, title, style, lyrics, instrumental, idea, count, timeout, output_format, parallel, keep_top):
+    """Generate N tracks with same prompt, audit them, present the best.
+
+    Suno generates 2 songs per "Create" click. So --count 10 means 5 rounds.
+    After all tracks are generated, runs an audio quality audit and ranks them.
+    Only tracks scoring "keep" or "maybe" are presented.
+
+    Example:
+        suno batch chill-ambient --title "Drifting" --style "ambient, lo-fi" -n 10
+    """
+    from .audit import audit_batch, print_audit_report
+    from .browser import (
+        close_session,
+        generate_track,
+        open_session,
+        setup_audio_interceptor,
+    )
+
+    rounds = (count + 1) // 2  # Suno makes 2 per click
+    total_expected = rounds * 2
+    console.print(
+        f"[bold]Batch generating {total_expected} tracks "
+        f"({rounds} rounds × 2 per click)[/bold]"
+    )
+
+    if parallel > 1:
+        console.print(f"[yellow]Parallel mode: {parallel} tabs[/yellow]")
+        _batch_parallel(
+            base_id, title, style, lyrics, instrumental, idea,
+            rounds, timeout, output_format, parallel, keep_top,
+        )
+        return
+
+    # Sequential mode — one browser, one page
+    pw, ctx, page, audio_urls = open_session()
+    generated: dict[str, Path] = {}
+
+    try:
+        for round_idx in range(rounds):
+            # Each "Create" click makes 2 variants
+            for variant in range(2):
+                seq = round_idx * 2 + variant + 1
+                track_id = f"{base_id}-{seq:02d}"
+                variant_title = f"{title} (v{seq})"
+
+                console.print(
+                    f"\n[cyan][{seq}/{total_expected}][/cyan] "
+                    f"Generating {track_id}..."
+                )
+
+                # Only click Create once per round (first variant)
+                if variant == 0:
+                    entry = generate_track(
+                        page, audio_urls,
+                        track_id=track_id,
+                        title=variant_title,
+                        style=style,
+                        lyrics=lyrics,
+                        instrumental=instrumental,
+                        timeout_sec=timeout,
+                        output_format=output_format,
+                        source_idea=idea,
+                    )
+                else:
+                    # Second track from same Create click — check if another
+                    # audio URL appeared in the interceptor
+                    import time
+                    time.sleep(5)  # brief wait for second track
+                    # The network interceptor may have caught a second URL
+                    # Try to find it
+                    from .browser import OUTPUT_DIR, download_audio, convert_audio, probe_duration
+                    from .manifest import Manifest as M
+                    from urllib.parse import urlparse
+
+                    new_urls = [
+                        u for u in audio_urls
+                        if not any(u == t_entry.suno_url for t_entry in Manifest.load().tracks.values())
+                    ]
+                    if new_urls:
+                        url = new_urls[-1]
+                        ext = Path(urlparse(url).path).suffix or ".mp3"
+                        raw = OUTPUT_DIR / f"{track_id}{ext}"
+                        final = OUTPUT_DIR / f"{track_id}.{output_format}"
+                        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+                        download_audio(url, raw)
+                        if ext.lstrip(".") != output_format:
+                            convert_audio(raw, final, fmt=output_format)
+                            raw.unlink(missing_ok=True)
+                        else:
+                            final = raw
+                        dur = probe_duration(final)
+                        entry = TrackEntry(
+                            file=str(final.relative_to(PROJECT_ROOT)),
+                            title=variant_title,
+                            style=style,
+                            lyrics=lyrics,
+                            instrumental=instrumental,
+                            duration=round(dur, 2),
+                            suno_url=url,
+                            source_idea=idea,
+                        )
+                        manifest = Manifest.load()
+                        manifest.upsert_track(track_id, entry)
+                        manifest.save_atomic()
+                        print(f"Track ready: {final}")
+                    else:
+                        entry = None
+                        console.print(f"  [dim]No second track captured this round.[/dim]")
+
+                if entry:
+                    generated[track_id] = PROJECT_ROOT / entry.file
+                    console.print(f"  [green]✓[/green] {track_id}: {entry.duration:.0f}s")
+                else:
+                    console.print(f"  [red]✗[/red] {track_id}: failed/timeout")
+
+    finally:
+        close_session(pw, ctx)
+
+    _run_audit(generated, keep_top)
+
+
+def _batch_parallel(
+    base_id, title, style, lyrics, instrumental, idea,
+    rounds, timeout, output_format, parallel, keep_top,
+):
+    """Run batch generation with multiple browser tabs in the same context."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from .browser import (
+        close_session,
+        launch_browser,
+        inject_cookies,
+        ensure_logged_in,
+        generate_track,
+        setup_audio_interceptor,
+        OUTPUT_DIR,
+        download_audio,
+        convert_audio,
+        probe_duration,
+    )
+    import os
+
+    pw, ctx = launch_browser()
+    inject_cookies(ctx)
+    clerk_client = os.environ.get("CLERK_CLIENT", "").strip()
+    if clerk_client:
+        ctx.add_cookies([{
+            "name": "__client", "value": clerk_client,
+            "domain": "auth.suno.com", "path": "/",
+            "httpOnly": True, "secure": True, "sameSite": "None",
+        }])
+
+    # Login on first page
+    first_page = ctx.pages[0] if ctx.pages else ctx.new_page()
+    ensure_logged_in(first_page)
+    first_page.close()
+
+    generated: dict[str, Path] = {}
+
+    def run_round(round_idx: int, tab_idx: int):
+        """Generate one round (2 tracks) in a dedicated tab."""
+        page = ctx.new_page()
+        audio_urls: list[str] = []
+        setup_audio_interceptor(page, audio_urls)
+
+        seq = round_idx * 2 + 1
+        track_id = f"{base_id}-{seq:02d}"
+        variant_title = f"{title} (v{seq})"
+
+        entry = generate_track(
+            page, audio_urls,
+            track_id=track_id,
+            title=variant_title,
+            style=style,
+            lyrics=lyrics,
+            instrumental=instrumental,
+            timeout_sec=timeout,
+            output_format=output_format,
+            source_idea=idea,
+        )
+
+        results = []
+        if entry:
+            results.append((track_id, PROJECT_ROOT / entry.file))
+
+        # Try to grab second track from same click
+        import time
+        from urllib.parse import urlparse
+        time.sleep(5)
+        manifest = Manifest.load()
+        known_urls = {t.suno_url for t in manifest.tracks.values()}
+        new_urls = [u for u in audio_urls if u not in known_urls]
+        if new_urls:
+            url = new_urls[-1]
+            track_id_2 = f"{base_id}-{seq + 1:02d}"
+            ext = Path(urlparse(url).path).suffix or ".mp3"
+            raw = OUTPUT_DIR / f"{track_id_2}{ext}"
+            final = OUTPUT_DIR / f"{track_id_2}.{output_format}"
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            download_audio(url, raw)
+            if ext.lstrip(".") != output_format:
+                convert_audio(raw, final, fmt=output_format)
+                raw.unlink(missing_ok=True)
+            else:
+                final = raw
+            dur = probe_duration(final)
+            entry2 = TrackEntry(
+                file=str(final.relative_to(PROJECT_ROOT)),
+                title=f"{title} (v{seq + 1})",
+                style=style, lyrics=lyrics, instrumental=instrumental,
+                duration=round(dur, 2), suno_url=url, source_idea=idea,
+            )
+            m = Manifest.load()
+            m.upsert_track(track_id_2, entry2)
+            m.save_atomic()
+            results.append((track_id_2, final))
+
+        page.close()
+        return results
+
+    try:
+        with ThreadPoolExecutor(max_workers=parallel) as executor:
+            futures = {}
+            for round_idx in range(rounds):
+                tab_idx = round_idx % parallel
+                f = executor.submit(run_round, round_idx, tab_idx)
+                futures[f] = round_idx
+
+            for future in as_completed(futures):
+                round_idx = futures[future]
+                try:
+                    results = future.result()
+                    for track_id, path in results:
+                        generated[track_id] = path
+                        console.print(f"  [green]✓[/green] {track_id}")
+                except Exception as e:
+                    console.print(f"  [red]✗[/red] Round {round_idx}: {e}")
+    finally:
+        close_session(pw, ctx)
+
+    _run_audit(generated, keep_top)
+
+
+def _run_audit(generated: dict[str, Path], keep_top: int):
+    """Run audit on generated tracks and update manifest."""
+    from .audit import audit_batch, print_audit_report
+
+    if not generated:
+        console.print("[red]No tracks generated.[/red]")
+        return
+
+    console.print(f"\n[bold]Auditing {len(generated)} tracks...[/bold]")
+    results = audit_batch(generated)
+    print_audit_report(results)
+
+    # Update manifest with audit verdicts
+    manifest = Manifest.load()
+    keeps = [r for r in results if r.verdict == "keep"]
+    if keep_top > 0:
+        keeps = keeps[:keep_top]
+    keep_ids = {r.track_id for r in keeps}
+
+    for r in results:
+        if r.track_id in manifest.tracks:
+            track = manifest.tracks[r.track_id]
+            track.rating = max(1, round(r.score / 20))
+            if r.track_id in keep_ids:
+                track.status = "reviewed"
+                track.notes = f"Auto-audit: {r.score:.0f}/100 — {', '.join(r.issues) or 'clean'}"
+            else:
+                track.status = "generated"
+                track.notes = f"Auto-audit: {r.verdict} ({r.score:.0f}/100) — {', '.join(r.issues) or 'clean'}"
+
+    manifest.save_atomic()
+
+    console.print(f"\n[green]Kept {len(keep_ids)}/{len(generated)} tracks[/green]")
+    for r in results:
+        if r.track_id in keep_ids:
+            console.print(f"  [bold]{r.track_id}[/bold]: {r.score:.0f}/100")
 
 
 # ---------------------------------------------------------------------------

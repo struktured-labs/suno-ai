@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Struktured Labs music production pipeline — Suno AI generation, post-processing, SoundCloud upload"
 requires-python = ">=3.10"
 dependencies = [
-    "playwright>=1.49",
+    "patchright>=1.49",
     "requests>=2.31",
     "click>=8.1",
     "rich>=13.0",

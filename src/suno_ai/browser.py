@@ -1,4 +1,8 @@
-"""Suno browser automation — generate music via suno.com with Playwright."""
+"""Suno browser automation — generate music via suno.com with Patchright.
+
+Uses patchright (anti-detection Playwright fork) with a persistent browser
+profile. Login + captcha once, then fully automated from there.
+"""
 
 from __future__ import annotations
 
@@ -11,7 +15,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from playwright.sync_api import (
+from patchright.sync_api import (
     BrowserContext,
     Page,
     TimeoutError as PwTimeout,
@@ -30,15 +34,22 @@ SUNO_CREATE_URL = "https://suno.com/create"
 # ---------------------------------------------------------------------------
 
 
-def launch_browser() -> tuple:
-    """Launch persistent Chromium context. Returns (playwright, context)."""
+def launch_browser(headless: bool = False) -> tuple:
+    """Launch persistent Chromium context with anti-detection. Returns (playwright, context)."""
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
     pw = sync_playwright().start()
     ctx = pw.chromium.launch_persistent_context(
         str(PROFILE_DIR),
-        headless=False,  # hCaptcha blocks headless
+        headless=headless,
         viewport={"width": 1400, "height": 900},
         timeout=60000,
+        args=[
+            "--disable-blink-features=AutomationControlled",
+            "--disable-web-security",
+            "--no-sandbox",
+            "--disable-setuid-sandbox",
+        ],
+        ignore_default_args=["--enable-automation"],
     )
     return pw, ctx
 
