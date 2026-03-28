@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import time
 from pathlib import Path
 
 import click
@@ -368,22 +369,90 @@ def _run_audit(generated: dict[str, Path], keep_top: int):
 
 @cli.command()
 def login():
-    """Open browser for Suno login — saves session cookies."""
-    from .browser import (
-        ensure_logged_in,
-        launch_browser,
-        inject_cookies,
-        save_session_cookies,
-        close_session,
-    )
+    """Open vanilla Chromium for Suno login — extracts session cookie.
 
-    pw, ctx = launch_browser()
+    Uses stock Playwright (no anti-detection) so Google OAuth popups work.
+    Log in normally in the browser window. Cookie is auto-extracted and
+    saved to setenv.sh once detected.
+    """
+    import re as _re
+    from .browser import launch_browser_for_login, close_session, PROJECT_ROOT
+
+    pw, ctx = launch_browser_for_login()
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
-    inject_cookies(ctx)
-    ensure_logged_in(page)
-    save_session_cookies(ctx)
-    console.print("[green]Login complete. Session cached.[/green]")
+
+    # Google OAuth opens a popup window — ensure it gets focus
+    def on_page(new_page):
+        console.print("[dim]  OAuth popup opened — complete login there.[/dim]")
+        new_page.bring_to_front()
+
+    ctx.on("page", on_page)
+
+    page.goto("https://suno.com")
+
+    console.print("\n[bold]Log into Suno in the browser window.[/bold]")
+    console.print("Google OAuth, email, Discord — whatever you use.")
+    console.print("Cookie will be auto-extracted once you're logged in.\n")
+
+    # Poll for __client cookie (the Clerk session token)
+    max_wait = 300
+    start = time.monotonic()
+
+    while time.monotonic() - start < max_wait:
+        cookies = ctx.cookies("https://suno.com")
+
+        # Primary: look for __client (Clerk auth token)
+        for c in cookies:
+            if c["name"] == "__client":
+                cookie_str = f"__client={c['value']}"
+                console.print(f"\n[green]Session cookie found![/green]")
+                _save_cookie_to_setenv(cookie_str, PROJECT_ROOT)
+                close_session(pw, ctx)
+                console.print("[green]Browser closed. You're all set.[/green]")
+                console.print(f"\nTest with:  source setenv.sh && echo $SUNO_COOKIE")
+                return
+
+        # Fallback: any Clerk session cookies
+        for c in cookies:
+            if c["name"] in ("__session", "__clerk_db_jwt"):
+                relevant = {c2["name"]: c2["value"] for c2 in cookies
+                            if c2["name"].startswith("__")}
+                cookie_str = "; ".join(f"{k}={v}" for k, v in relevant.items())
+                console.print(f"\n[green]Session cookies found! ({len(relevant)} cookies)[/green]")
+                _save_cookie_to_setenv(cookie_str, PROJECT_ROOT)
+                close_session(pw, ctx)
+                console.print("[green]Browser closed. You're all set.[/green]")
+                console.print(f"\nTest with:  source setenv.sh && echo $SUNO_COOKIE")
+                return
+
+        time.sleep(2)
+
+    console.print("[red]Timed out waiting for login (5 min). Try again.[/red]")
     close_session(pw, ctx)
+    sys.exit(1)
+
+
+def _save_cookie_to_setenv(cookie_value: str, project_root: Path) -> None:
+    """Save SUNO_COOKIE to setenv.sh."""
+    import re as _re
+    setenv_path = project_root / "setenv.sh"
+    if setenv_path.exists():
+        content = setenv_path.read_text()
+    else:
+        content = "#!/usr/bin/env bash\n# Project environment variables — NEVER committed to git\n\n"
+
+    if "SUNO_COOKIE=" in content:
+        content = _re.sub(
+            r'^export SUNO_COOKIE=.*$',
+            f'export SUNO_COOKIE="{cookie_value}"',
+            content,
+            flags=_re.MULTILINE,
+        )
+    else:
+        content = content.rstrip() + f'\n\nexport SUNO_COOKIE="{cookie_value}"\n'
+
+    setenv_path.write_text(content)
+    console.print(f"Cookie saved to {setenv_path}")
 
 
 # ---------------------------------------------------------------------------

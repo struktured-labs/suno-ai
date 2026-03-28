@@ -1,7 +1,10 @@
-"""Suno browser automation — generate music via suno.com with Patchright.
+"""Suno browser automation — generate music via suno.com.
 
 Uses patchright (anti-detection Playwright fork) with a persistent browser
 profile. Login + captcha once, then fully automated from there.
+
+Login uses vanilla Playwright Chromium (no anti-detection flags) so Google
+OAuth popups work. Generation uses patchright for stealth.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ from patchright.sync_api import (
 from .manifest import MANIFEST_PATH, PROJECT_ROOT, Manifest, TrackEntry
 
 OUTPUT_DIR = PROJECT_ROOT / "output"
+LOGIN_PROFILE_DIR = PROJECT_ROOT / "tmp" / "login-profile"
 PROFILE_DIR = PROJECT_ROOT / "tmp" / "browser-profile"
 SUNO_CREATE_URL = "https://suno.com/create"
 
@@ -34,8 +38,34 @@ SUNO_CREATE_URL = "https://suno.com/create"
 # ---------------------------------------------------------------------------
 
 
+def launch_browser_for_login() -> tuple:
+    """Launch vanilla Chromium for login — no anti-detection flags.
+
+    Google OAuth popups work in stock Chromium. Uses a persistent profile
+    so the login session is cached. This is the cowir-sfx approach.
+    Returns (playwright, context).
+    """
+    LOGIN_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+    # Use stock playwright for login (not patchright) so OAuth works clean
+    from playwright.sync_api import sync_playwright as stock_playwright
+    pw = stock_playwright().start()
+    ctx = pw.chromium.launch_persistent_context(
+        str(LOGIN_PROFILE_DIR),
+        headless=False,
+        viewport={"width": 1280, "height": 800},
+        args=[
+            "--disable-popup-blocking",
+        ],
+    )
+    return pw, ctx
+
+
 def launch_browser(headless: bool = False) -> tuple:
-    """Launch persistent Chromium context with anti-detection. Returns (playwright, context)."""
+    """Launch patchright Chromium for generation — anti-detection enabled.
+
+    Uses a separate persistent profile. Cookies are injected from env.
+    Returns (playwright, context).
+    """
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
     pw = sync_playwright().start()
     ctx = pw.chromium.launch_persistent_context(
@@ -45,9 +75,6 @@ def launch_browser(headless: bool = False) -> tuple:
         timeout=60000,
         args=[
             "--disable-blink-features=AutomationControlled",
-            "--disable-web-security",
-            "--no-sandbox",
-            "--disable-setuid-sandbox",
         ],
         ignore_default_args=["--enable-automation"],
     )

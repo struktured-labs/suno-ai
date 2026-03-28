@@ -5,6 +5,7 @@ description = "Struktured Labs music production pipeline — Suno AI generation,
 requires-python = ">=3.10"
 dependencies = [
     "patchright>=1.49",
+    "playwright>=1.49",
     "requests>=2.31",
     "click>=8.1",
     "rich>=13.0",
