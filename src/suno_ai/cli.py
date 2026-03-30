@@ -40,7 +40,7 @@ def generate(track_id, title, style, lyrics, instrumental, idea, timeout, output
     """Generate a track via Suno browser automation."""
     from .browser import close_session, generate_track, open_session
 
-    pw, ctx, page, audio_urls = open_session()
+    pw, ctx, page, audio_urls, armed = open_session()
     try:
         entry = generate_track(
             page, audio_urls,
@@ -52,6 +52,7 @@ def generate(track_id, title, style, lyrics, instrumental, idea, timeout, output
             timeout_sec=timeout,
             output_format=output_format,
             source_idea=idea,
+            interceptor_armed=armed,
         )
         if entry:
             console.print(f"\n[green]Generated:[/green] {entry.title} → {entry.file}")
@@ -116,7 +117,7 @@ def batch(base_id, title, style, lyrics, instrumental, idea, count, timeout, out
         return
 
     # Sequential mode — one browser, one page
-    pw, ctx, page, audio_urls = open_session()
+    pw, ctx, page, audio_urls, armed = open_session()
     generated: dict[str, Path] = {}
 
     try:
@@ -144,6 +145,7 @@ def batch(base_id, title, style, lyrics, instrumental, idea, count, timeout, out
                         timeout_sec=timeout,
                         output_format=output_format,
                         source_idea=idea,
+                        interceptor_armed=armed,
                     )
                 else:
                     # Second track from same Create click — check if another

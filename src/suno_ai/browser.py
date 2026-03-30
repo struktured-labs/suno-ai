@@ -279,10 +279,17 @@ def click_create(page: Page) -> None:
 # ---------------------------------------------------------------------------
 
 
-def setup_audio_interceptor(page: Page, audio_urls: list[str]) -> None:
-    """Intercept network responses to capture audio URLs."""
+def setup_audio_interceptor(page: Page, audio_urls: list[str], armed: list[bool] | None = None) -> None:
+    """Intercept network responses to capture audio URLs.
+
+    If armed list is provided, only captures when armed[0] is True.
+    This prevents feed URLs from contaminating the capture list.
+    """
 
     def on_response(response):
+        # Skip if not armed (feed is loading, not generating yet)
+        if armed is not None and not armed[0]:
+            return
         url = response.url
         ct = response.headers.get("content-type", "")
         # Skip static assets
@@ -387,6 +394,7 @@ def generate_track(
     timeout_sec: int = 300,
     output_format: str = "flac",
     source_idea: str = "",
+    interceptor_armed: list[bool] | None = None,
 ) -> TrackEntry | None:
     """Generate a single track via the Suno web UI.
 
@@ -407,8 +415,12 @@ def generate_track(
     clear_form(page)
     fill_form(page, title, style, lyrics, instrumental=instrumental)
 
-    # Snapshot pre-create audio state
-    pre_create_urls = set(audio_urls)
+    # Clear captured URLs and arm interceptor right before clicking Create
+    # This prevents feed URLs from contaminating the capture list
+    audio_urls.clear()
+    if interceptor_armed is not None:
+        interceptor_armed[0] = True
+
     pre_dom_srcs = set()
     for el in [page.locator("audio source"), page.locator("audio[src]")]:
         for i in range(el.count()):
@@ -442,10 +454,9 @@ def generate_track(
             print("  Captcha solved! Resuming wait...")
             captcha_prompted = False
 
-        # Check network-intercepted URLs
-        new_urls = [u for u in audio_urls if u not in pre_create_urls]
-        if new_urls:
-            audio_url = new_urls[-1]
+        # Check network-intercepted URLs (list was cleared before Create click)
+        if audio_urls:
+            audio_url = audio_urls[-1]
             print(f"  Audio captured from network! ({elapsed}s)")
             break
 
@@ -517,12 +528,13 @@ def generate_track(
 
 
 def open_session() -> tuple:
-    """Open a browser session ready for generation. Returns (pw, ctx, page, audio_urls)."""
+    """Open a browser session ready for generation. Returns (pw, ctx, page, audio_urls, armed)."""
     print("Launching browser...")
     pw, ctx = launch_browser()
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
     audio_urls: list[str] = []
-    setup_audio_interceptor(page, audio_urls)
+    armed = [False]  # Only capture URLs after Create is clicked
+    setup_audio_interceptor(page, audio_urls, armed=armed)
 
     # Inject cookies
     inject_cookies(ctx)
@@ -540,7 +552,7 @@ def open_session() -> tuple:
         print("Injected Clerk __client cookie.")
 
     ensure_logged_in(page)
-    return pw, ctx, page, audio_urls
+    return pw, ctx, page, audio_urls, armed
 
 
 def close_session(pw, ctx) -> None:
