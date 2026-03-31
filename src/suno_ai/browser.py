@@ -59,7 +59,7 @@ def launch_browser_for_login() -> tuple:
     return pw, ctx
 
 
-def launch_browser(headless: bool = False) -> tuple:
+def launch_browser(headless: bool = True) -> tuple:
     """Launch patchright Chromium for generation — anti-detection enabled.
 
     Uses the same persistent profile as login so session cookies persist.
