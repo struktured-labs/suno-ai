@@ -16,7 +16,7 @@
       <track muted="0" mutedBeforeSolo="0" solo="0" type="2" name="Banger (v15-05)">
         <sampletrack pan="0" mixch="0">
           <fxchain numofeffects="0" enabled="0"/>
-          <vol id="4193" value="100.1" scale_type="linear"/>
+          <vol id="4193" value="0.2" scale_type="linear"/>
         </sampletrack>
         <sampleclip pos="8304" len="9552" muted="0" sample_rate="44100" off="-96" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v15-05-44k.wav"/>
       </track>
@@ -902,7 +902,7 @@
           <note pos="0" len="48" vol="132" pan="0" key="73" type="0"/>
           <note pos="48" len="48" vol="132" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip pos="4896" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+        <midiclip pos="4848" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
           <note pos="0" len="384" vol="132" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="6336" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
@@ -913,8 +913,6 @@
           <note pos="96" len="48" vol="132" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="12864" len="1056" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
-          <note pos="0" len="48" vol="132" pan="0" key="73" type="0"/>
-          <note pos="48" len="48" vol="132" pan="0" key="75" type="0"/>
           <note pos="192" len="48" vol="132" pan="0" key="76" type="0"/>
           <note pos="240" len="48" vol="132" pan="0" key="75" type="0"/>
           <note pos="288" len="48" vol="132" pan="0" key="74" type="0"/>
