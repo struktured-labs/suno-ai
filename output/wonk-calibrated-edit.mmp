@@ -1,49 +1,49 @@
 <?xml version="1.0"?>
 <!DOCTYPE lmms-project>
-<lmms-project type="song" creator="LMMS" creatorversion="1.3.0-alpha.1.971+ab0ed11" creatorplatformtype="ubuntu" version="31" creatorplatform="linux">
-  <head timesig_numerator="4" masterpitch="0" bpm="135" timesig_denominator="4" mastervol="100"/>
+<lmms-project creatorversion="1.3.0-alpha.1.971+ab0ed11" creatorplatformtype="ubuntu" creatorplatform="linux" version="31" type="song" creator="LMMS">
+  <head timesig_denominator="4" bpm="135" mastervol="100" timesig_numerator="4" masterpitch="0"/>
   <song>
-    <trackcontainer type="song" width="2168" visible="1" x="125" height="979" maximized="1" y="59">
-      <track type="2" solo="0" mutedBeforeSolo="0" name="Prelude (v18-03)" muted="0">
+    <trackcontainer width="2168" maximized="1" y="59" visible="1" type="song" x="125" height="979">
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="2" name="Prelude (v18-03)">
         <sampletrack vol="100" pan="0" mixch="0">
-          <fxchain enabled="0" numofeffects="0"/>
+          <fxchain numofeffects="0" enabled="0"/>
         </sampletrack>
-        <sampleclip sample_rate="44100" muted="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav" pos="0" autoresize="0" off="0" len="7680"/>
-        <sampleclip sample_rate="44100" muted="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav" pos="7680" autoresize="0" off="-7680" len="192"/>
-        <sampleclip sample_rate="44100" muted="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav" pos="7872" autoresize="0" off="-7872" len="384"/>
+        <sampleclip pos="0" len="7680" muted="0" sample_rate="44100" off="0" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav"/>
+        <sampleclip pos="7680" len="192" muted="0" sample_rate="44100" off="-7680" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav"/>
+        <sampleclip pos="7872" len="384" muted="0" sample_rate="44100" off="-7872" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav"/>
       </track>
-      <track type="2" solo="0" mutedBeforeSolo="0" name="Banger (v15-05)" muted="0">
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="2" name="Banger (v15-05)">
         <sampletrack vol="100" pan="0" mixch="0">
-          <fxchain enabled="0" numofeffects="0"/>
+          <fxchain numofeffects="0" enabled="0"/>
         </sampletrack>
-        <sampleclip sample_rate="44100" muted="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v15-05-44k.wav" pos="8304" autoresize="0" off="-96" len="9552"/>
+        <sampleclip pos="8304" len="9552" muted="0" sample_rate="44100" off="-96" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v15-05-44k.wav"/>
       </track>
-      <track type="0" solo="0" mutedBeforeSolo="0" name="FreeBoy" muted="0">
-        <instrumenttrack scale="0" keymap="0" vol="6.8000011" usemasterpitch="1" firstkey="0" enabled="0" pitch="0" basenote="69" range_import="1" pan="0" enablecc="0" mixch="0" pitchrange="1" lastkey="127">
-          <midicontrollers cc74="0" cc81="0" cc62="0" cc26="0" cc102="0" cc116="0" cc122="0" cc6="0" cc5="0" cc22="0" cc23="0" cc113="0" cc115="0" cc120="0" cc29="0" cc34="0" cc117="0" cc36="0" cc10="0" cc63="0" cc110="0" cc87="0" cc66="0" cc27="0" cc12="0" cc123="0" cc19="0" cc83="0" cc53="0" cc65="0" cc41="0" cc68="0" cc105="0" cc20="0" cc85="0" cc38="0" cc98="0" cc114="0" cc52="0" cc70="0" cc75="0" cc104="0" cc59="0" cc86="0" cc8="0" cc13="0" cc9="0" cc71="0" cc92="0" cc39="0" cc91="0" cc99="0" cc89="0" cc118="0" cc124="0" cc11="0" cc32="0" cc55="0" cc96="0" cc45="0" cc111="0" cc48="0" cc44="0" cc73="0" cc69="0" cc35="0" cc51="0" cc30="0" cc125="0" cc79="0" cc82="0" cc112="0" cc33="0" cc64="0" cc97="0" cc80="0" cc40="0" cc72="0" cc21="0" cc88="0" cc49="0" cc108="0" cc3="0" cc47="0" cc94="0" cc31="0" cc84="0" cc42="0" cc24="0" cc126="0" cc28="0" cc119="0" cc50="0" cc1="0" cc54="0" cc109="0" cc93="0" cc107="0" cc46="0" cc0="0" cc17="0" cc61="0" cc103="0" cc18="0" cc90="0" cc25="0" cc121="0" cc56="0" cc95="0" cc127="0" cc60="0" cc76="0" cc106="0" cc57="0" cc37="0" cc100="0" cc43="0" cc14="0" cc101="0" cc58="0" cc67="0" cc78="0" cc77="0" cc7="0" cc16="0" cc2="0" cc15="0" cc4="0"/>
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="FreeBoy">
+        <instrumenttrack range_import="1" vol="10.800001" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
+          <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="freeboy">
-            <freeboy Bass="461" ch2so1="1" srs="4" ch2ssl="0" sd="0" ch1wpd="2" ch2so2="1" Treble="-20" ch3vol="3" ch4vsd="0" ch4ssl="0" so2vol="7" ch2vol="15" sampleShape="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ch2wpd="2" ch1ssl="0" ch4so1="0" ch4so2="0" ch2vsd="0" st="4" ch3so1="1" ch3so2="1" srw="0" ch4vol="15" ch1vol="15" ch1so1="1" ch1so2="1" so1vol="7" ch1vsd="0">
+            <freeboy ch4ssl="0" so2vol="7" sd="0" ch2vol="15" ch3so1="1" Treble="-20" ch2so2="1" srw="0" sampleShape="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ch4vol="15" ch1wpd="2" ch3vol="3" ch1ssl="0" srs="4" ch2so1="1" ch4so2="0" Bass="461" so1vol="7" ch3so2="1" ch1so1="1" ch2vsd="0" ch1vsd="0" ch2ssl="0" ch1so2="1" ch4so1="0" ch2wpd="2" st="4" ch4vsd="0" ch1vol="15">
               <key/>
             </freeboy>
           </instrument>
-          <eldata fres="0.5" fwet="0" fcut="14000" ftype="0">
-            <elvol latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elcut latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elres latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
+          <eldata ftype="0" fwet="0" fcut="14000" fres="0.5">
+            <elvol amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elcut amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elres amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
           </eldata>
-          <chordcreator chord="0" chord-enabled="1" chordrange="2"/>
-          <arpeggiator arprange="5" arptime_denominator="4" arpmode="0" arptime="200" arpmiss="0" arp="0" arpskip="0" arpdir="2" arptime_numerator="4" arp-enabled="0" arpcycle="1" arptime_syncmode="0" arpgate="100" arprepeats="1"/>
-          <midiport inputcontroller="-1" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1" outputprogram="1" outputchannel="1" outputcontroller="-1" readable="0" writable="0" inputchannel="0" basevelocity="63"/>
-          <fxchain enabled="1" numofeffects="12">
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="6" link="1">
+          <chordcreator chord-enabled="1" chordrange="2" chord="0"/>
+          <arpeggiator arp-enabled="0" arpskip="0" arpcycle="1" arptime_syncmode="0" arp="0" arprepeats="1" arpmode="0" arptime_numerator="4" arptime_denominator="4" arpgate="100" arpmiss="0" arptime="200" arprange="5" arpdir="2"/>
+          <midiport writable="0" fixedoutputvelocity="-1" outputprogram="1" fixedoutputnote="-1" outputchannel="1" inputcontroller="-1" readable="0" inputchannel="0" outputcontroller="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain numofeffects="12" enabled="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="6">
                 <port01 link="1">
-                  <data id="10515" scale_type="log" value="92.805084"/>
+                  <data id="10515" value="92.805084" scale_type="log"/>
                 </port01>
-                <port02 link="1" data="0.25049999"/>
-                <port03 link="1" data="0.5"/>
+                <port02 data="0.25049999" link="1"/>
+                <port03 data="0.5" link="1"/>
                 <port11>
-                  <data id="22475" scale_type="log" value="92.805084"/>
+                  <data id="22475" value="92.805084" scale_type="log"/>
                 </port11>
                 <port12 data="0.25049999"/>
                 <port13 data="0.5"/>
@@ -53,17 +53,17 @@
                 <attribute name="plugin" value="AutoWah"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="flanger" autoquit_denominator="4" wet="1" autoquit="1">
-              <Flanger LfoFrequency_numerator="4" DelayTimeSamples="0.0053999997" LfoAmount="0.0011" LfoFrequency_denominator="4" LfoFrequency="16.328499" LfoPhase="150.48" LfoFrequency_syncmode="0" WhiteNoise="0.0098000001" Feedback="0.296" Invert="0"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="flanger">
+              <Flanger LfoFrequency_denominator="4" LfoFrequency_syncmode="0" DelayTimeSamples="0.0053999997" Feedback="0.296" LfoFrequency="16.328499" Invert="0" LfoPhase="150.48" WhiteNoise="0.0098000001" LfoFrequency_numerator="4" LfoAmount="0.0011"/>
               <key/>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="0.94000006" autoquit="1">
-              <ladspacontrols ports="10" link="1">
-                <port00 link="1" data="0.40599999"/>
-                <port01 link="1" data="0"/>
-                <port02 link="1" data="0.75"/>
-                <port03 link="1" data="0.74399996"/>
-                <port04 link="1" data="0.65799999"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="0.94000006" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="10">
+                <port00 data="0.40599999" link="1"/>
+                <port01 data="0" link="1"/>
+                <port02 data="0.75" link="1"/>
+                <port03 data="0.74399996" link="1"/>
+                <port04 data="0.65799999" link="1"/>
                 <port10 data="0.40599999"/>
                 <port11 data="0"/>
                 <port12 data="0.75"/>
@@ -75,20 +75,20 @@
                 <attribute name="plugin" value="PhaserII"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="14" link="1">
-                <port00 link="1" data="0.37599999"/>
-                <port01 link="1" data="1"/>
-                <port02 data_syncmode="0" link="1" data="4948.125" data_denominator="4" data_numerator="4"/>
-                <port03 link="1" data="14.200013"/>
-                <port04 data_syncmode="0" link="1" data="5893.125" data_denominator="4" data_numerator="4"/>
-                <port05 link="1" data="-26.400002"/>
-                <port06 link="1" data="0.292"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="14">
+                <port00 data="0.37599999" link="1"/>
+                <port01 data="1" link="1"/>
+                <port02 data="4948.125" link="1" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port03 data="14.200013" link="1"/>
+                <port04 data="5893.125" link="1" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port05 data="-26.400002" link="1"/>
+                <port06 data="0.292" link="1"/>
                 <port10 data="0.37599999"/>
                 <port11 data="1"/>
-                <port12 data_syncmode="0" data="4948.125" data_denominator="4" data_numerator="4"/>
+                <port12 data="4948.125" data_syncmode="0" data_numerator="4" data_denominator="4"/>
                 <port13 data="14.200013"/>
-                <port14 data_syncmode="0" data="5893.125" data_denominator="4" data_numerator="4"/>
+                <port14 data="5893.125" data_syncmode="0" data_numerator="4" data_denominator="4"/>
                 <port15 data="-26.400002"/>
                 <port16 data="0.292"/>
               </ladspacontrols>
@@ -97,10 +97,10 @@
                 <attribute name="plugin" value="giantFlange"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="4" link="1">
-                <port00 link="1" data="0.184"/>
-                <port01 link="1" data="0.46799999"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="4">
+                <port00 data="0.184" link="1"/>
+                <port01 data="0.46799999" link="1"/>
                 <port10 data="0.184"/>
                 <port11 data="0.46799999"/>
               </ladspacontrols>
@@ -109,13 +109,13 @@
                 <attribute name="plugin" value="foldover"/>
               </key>
             </effect>
-            <effect autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <on id="10193" scale_type="linear" value="0"/>
-              <ladspacontrols ports="8" link="1">
-                <port00 link="1" data="7.9799628"/>
-                <port01 link="1" data="5.9200001"/>
-                <port02 link="1" data="-33.239937"/>
-                <port03 link="1" data="0.30167499"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <on id="10193" value="0" scale_type="linear"/>
+              <ladspacontrols link="1" ports="8">
+                <port00 data="7.9799628" link="1"/>
+                <port01 data="5.9200001" link="1"/>
+                <port02 data="-33.239937" link="1"/>
+                <port03 data="0.30167499" link="1"/>
                 <port10 data="7.9799628"/>
                 <port11 data="5.9200001"/>
                 <port12 data="-33.239937"/>
@@ -126,13 +126,13 @@
                 <attribute name="plugin" value="tap_vibrato"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
               <ladspacontrols ports="12">
                 <port07>
-                  <data id="27763" scale_type="log" value="0.98984641"/>
+                  <data id="27763" value="0.98984641" scale_type="log"/>
                 </port07>
                 <port08>
-                  <data id="21108" scale_type="log" value="6324.5552"/>
+                  <data id="21108" value="6324.5552" scale_type="log"/>
                 </port08>
                 <port09 data="1"/>
                 <port010 data="0.5"/>
@@ -140,10 +140,10 @@
                 <port012 data="1"/>
                 <port013 data="0"/>
                 <port014>
-                  <data id="19923" scale_type="log" value="632.45551"/>
+                  <data id="19923" value="632.45551" scale_type="log"/>
                 </port014>
                 <port015>
-                  <data id="30781" scale_type="log" value="2123.6519"/>
+                  <data id="30781" value="2123.6519" scale_type="log"/>
                 </port015>
                 <port016 data="1"/>
                 <port017 data="1"/>
@@ -154,10 +154,10 @@
                 <attribute name="plugin" value="Reverb"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="0.62" autoquit="1">
-              <ladspacontrols ports="4" link="1">
-                <port00 link="1" data="30"/>
-                <port01 link="1" data="0"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="0.62" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="4">
+                <port00 data="30" link="1"/>
+                <port01 data="0" link="1"/>
                 <port10 data="30"/>
                 <port11 data="0"/>
               </ladspacontrols>
@@ -166,7 +166,7 @@
                 <attribute name="plugin" value="satanMaximiser"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
               <ladspacontrols ports="10">
                 <port04 data="0"/>
                 <port05 data="3.5987213"/>
@@ -184,10 +184,10 @@
                 <attribute name="plugin" value="MultiSpread"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="4" link="1">
-                <port01 link="1" data="4"/>
-                <port02 link="1" data="9.7919998"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="4">
+                <port01 data="4" link="1"/>
+                <port02 data="9.7919998" link="1"/>
                 <port11 data="4"/>
                 <port12 data="9.7919998"/>
               </ladspacontrols>
@@ -196,27 +196,27 @@
                 <attribute name="plugin" value="CabinetI"/>
               </key>
             </effect>
-            <effect on="1" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="14" link="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="1" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="14">
                 <port00 link="1">
-                  <data id="3301" scale_type="log" value="100.00001"/>
+                  <data id="3301" value="100.00001" scale_type="log"/>
                 </port00>
-                <port01 link="1" data="0.75999999"/>
-                <port02 link="1" data="0.85799998"/>
-                <port03 link="1" data="31.200001"/>
+                <port01 data="0.75999999" link="1"/>
+                <port02 data="0.85799998" link="1"/>
+                <port03 data="31.200001" link="1"/>
                 <port04 link="1">
-                  <data id="28481" scale_type="log" value="2067.9656"/>
+                  <data id="28481" value="2067.9656" scale_type="log"/>
                 </port04>
-                <port05 link="1" data="0.35999998"/>
-                <port06 link="1" data="26.400002"/>
+                <port05 data="0.35999998" link="1"/>
+                <port06 data="26.400002" link="1"/>
                 <port10>
-                  <data id="3948" scale_type="log" value="100.00001"/>
+                  <data id="3948" value="100.00001" scale_type="log"/>
                 </port10>
                 <port11 data="0.75999999"/>
                 <port12 data="0.85799998"/>
                 <port13 data="31.200001"/>
                 <port14>
-                  <data id="2901" scale_type="log" value="2067.9656"/>
+                  <data id="2901" value="2067.9656" scale_type="log"/>
                 </port14>
                 <port15 data="0.35999998"/>
                 <port16 data="26.400002"/>
@@ -226,16 +226,16 @@
                 <attribute name="plugin" value="Spice"/>
               </key>
             </effect>
-            <effect on="1" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="1" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
               <ladspacontrols ports="16">
                 <port04>
-                  <data id="9361" scale_type="log" value="3.1622777"/>
+                  <data id="9361" value="3.1622777" scale_type="log"/>
                 </port04>
                 <port05>
-                  <data id="16116" scale_type="log" value="10"/>
+                  <data id="16116" value="10" scale_type="log"/>
                 </port05>
                 <port06>
-                  <data id="24680" scale_type="log" value="0.35130426"/>
+                  <data id="24680" value="0.35130426" scale_type="log"/>
                 </port06>
                 <port07 data="180"/>
                 <port08 data="4"/>
@@ -243,13 +243,13 @@
                 <port010 data="1"/>
                 <port011 data="1"/>
                 <port012>
-                  <data id="25977" scale_type="log" value="100"/>
+                  <data id="25977" value="100" scale_type="log"/>
                 </port012>
                 <port013>
-                  <data id="31331" scale_type="log" value="2990.6968"/>
+                  <data id="31331" value="2990.6968" scale_type="log"/>
                 </port013>
                 <port014>
-                  <data id="6860" scale_type="log" value="0.125"/>
+                  <data id="6860" value="0.125" scale_type="log"/>
                 </port014>
                 <port015 data="0.75"/>
                 <port016 data="1"/>
@@ -264,195 +264,211 @@
             </effect>
           </fxchain>
         </instrumenttrack>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="0" pos="9840" off="0" len="1536">
-          <note type="0" vol="100" pan="0" pos="0" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="96" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="192" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="288" key="58" len="96"/>
-          <note type="0" vol="100" pan="0" pos="384" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="480" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="576" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="624" key="51" len="12"/>
-          <note type="0" vol="100" pan="0" pos="648" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="696" key="63" len="24"/>
-          <note type="0" vol="100" pan="0" pos="768" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="864" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="960" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1056" key="58" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1152" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1248" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1344" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="1392" key="51" len="12"/>
-          <note type="0" vol="100" pan="0" pos="1416" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="1464" key="51" len="60"/>
+        <midiclip pos="9840" len="1536" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="96" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="192" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="288" len="96" vol="100" pan="0" key="58" type="0"/>
+          <note pos="384" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="480" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="576" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="624" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="648" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="696" len="24" vol="100" pan="0" key="63" type="0"/>
+          <note pos="768" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="864" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="960" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="1056" len="96" vol="100" pan="0" key="58" type="0"/>
+          <note pos="1152" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="1248" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1344" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1392" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1416" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1464" len="60" vol="100" pan="0" key="51" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="0" pos="12144" off="0" len="1536">
-          <note type="0" vol="100" pan="0" pos="0" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="96" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="192" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="288" key="64" len="96"/>
-          <note type="0" vol="100" pan="0" pos="384" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="480" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="576" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="624" key="51" len="12"/>
-          <note type="0" vol="100" pan="0" pos="648" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="696" key="63" len="24"/>
-          <note type="0" vol="100" pan="0" pos="768" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="864" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="960" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1056" key="58" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1152" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1248" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1344" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="1416" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="1464" key="51" len="24"/>
+        <midiclip pos="12144" len="1536" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="96" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="192" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="288" len="96" vol="100" pan="0" key="64" type="0"/>
+          <note pos="384" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="480" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="576" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="624" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="648" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="696" len="24" vol="100" pan="0" key="63" type="0"/>
+          <note pos="768" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="864" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="960" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="1056" len="96" vol="100" pan="0" key="58" type="0"/>
+          <note pos="1152" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="1248" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1344" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1416" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1464" len="24" vol="100" pan="0" key="51" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="0" pos="14448" off="0" len="1536">
-          <note type="0" vol="100" pan="0" pos="0" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="96" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="192" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="288" key="58" len="96"/>
-          <note type="0" vol="100" pan="0" pos="384" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="480" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="576" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="624" key="51" len="12"/>
-          <note type="0" vol="100" pan="0" pos="648" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="696" key="63" len="24"/>
+        <midiclip pos="14448" len="1536" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="96" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="192" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="288" len="96" vol="100" pan="0" key="58" type="0"/>
+          <note pos="384" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="480" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="576" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="624" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="648" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="696" len="24" vol="100" pan="0" key="63" type="0"/>
+          <note pos="696" len="24" vol="100" pan="0" key="51" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="0" pos="15984" off="0" len="1536">
-          <note type="0" vol="100" pan="0" pos="0" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="96" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="192" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="288" key="64" len="96"/>
-          <note type="0" vol="100" pan="0" pos="384" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="480" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="576" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="624" key="51" len="12"/>
-          <note type="0" vol="100" pan="0" pos="648" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="696" key="63" len="24"/>
-          <note type="0" vol="100" pan="0" pos="768" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="864" key="62" len="96"/>
-          <note type="0" vol="100" pan="0" pos="960" key="61" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1056" key="58" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1152" key="63" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1248" key="51" len="96"/>
-          <note type="0" vol="100" pan="0" pos="1344" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="1416" key="51" len="24"/>
-          <note type="0" vol="100" pan="0" pos="1464" key="51" len="24"/>
+        <midiclip pos="15984" len="1536" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="96" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="192" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="288" len="96" vol="100" pan="0" key="64" type="0"/>
+          <note pos="384" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="480" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="576" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="624" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="648" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="696" len="24" vol="100" pan="0" key="63" type="0"/>
+          <note pos="768" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="864" len="96" vol="100" pan="0" key="62" type="0"/>
+          <note pos="960" len="96" vol="100" pan="0" key="61" type="0"/>
+          <note pos="1056" len="96" vol="100" pan="0" key="58" type="0"/>
+          <note pos="1152" len="96" vol="100" pan="0" key="63" type="0"/>
+          <note pos="1248" len="96" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1344" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1416" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="1464" len="24" vol="100" pan="0" key="51" type="0"/>
         </midiclip>
       </track>
-      <track type="0" solo="0" mutedBeforeSolo="0" name="drum accents" muted="0">
-        <instrumenttrack scale="0" keymap="0" vol="106" usemasterpitch="1" firstkey="0" enabled="0" pitch="0" basenote="69" range_import="1" pan="0" enablecc="0" mixch="0" pitchrange="1" lastkey="127">
-          <midicontrollers cc74="0" cc81="0" cc62="0" cc26="0" cc102="0" cc116="0" cc122="0" cc6="0" cc5="0" cc22="0" cc23="0" cc113="0" cc115="0" cc120="0" cc29="0" cc34="0" cc117="0" cc36="0" cc10="0" cc63="0" cc110="0" cc87="0" cc66="0" cc27="0" cc12="0" cc123="0" cc19="0" cc83="0" cc53="0" cc65="0" cc41="0" cc68="0" cc105="0" cc20="0" cc85="0" cc38="0" cc98="0" cc114="0" cc52="0" cc70="0" cc75="0" cc104="0" cc59="0" cc86="0" cc8="0" cc13="0" cc9="0" cc71="0" cc92="0" cc39="0" cc91="0" cc99="0" cc89="0" cc118="0" cc124="0" cc11="0" cc32="0" cc55="0" cc96="0" cc45="0" cc111="0" cc48="0" cc44="0" cc73="0" cc69="0" cc35="0" cc51="0" cc30="0" cc125="0" cc79="0" cc82="0" cc112="0" cc33="0" cc64="0" cc97="0" cc80="0" cc40="0" cc72="0" cc21="0" cc88="0" cc49="0" cc108="0" cc3="0" cc47="0" cc94="0" cc31="0" cc84="0" cc42="0" cc24="0" cc126="0" cc28="0" cc119="0" cc50="0" cc1="0" cc54="0" cc109="0" cc93="0" cc107="0" cc46="0" cc0="0" cc17="0" cc61="0" cc103="0" cc18="0" cc90="0" cc25="0" cc121="0" cc56="0" cc95="0" cc127="0" cc60="0" cc76="0" cc106="0" cc57="0" cc37="0" cc100="0" cc43="0" cc14="0" cc101="0" cc58="0" cc67="0" cc78="0" cc77="0" cc7="0" cc16="0" cc2="0" cc15="0" cc4="0"/>
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="drum accents">
+        <instrumenttrack range_import="1" vol="96" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
+          <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="sf2player">
-            <sf2player chorusOn="0" reverbOn="0" chorusNum="0.69999999" reverbLevel="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" reverbRoomSize="0.5" reverbDamping="0.5" reverbWidth="0.80000001" chorusLevel="0.60000002" chorusSpeed="0.28999999" patch="0" chorusDepth="4.25" bank="128" gain="1">
+            <sf2player chorusLevel="0.60000002" reverbWidth="0.80000001" reverbDamping="0.5" chorusSpeed="0.28999999" reverbRoomSize="0.5" reverbLevel="0.69999999" chorusOn="0" bank="128" gain="1" patch="0" reverbOn="0" chorusNum="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" chorusDepth="4.25">
               <key/>
             </sf2player>
           </instrument>
-          <eldata fres="0.5" fwet="0" fcut="14000" ftype="0">
-            <elvol latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elcut latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elres latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
+          <eldata ftype="0" fwet="0" fcut="14000" fres="0.5">
+            <elvol amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elcut amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elres amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
           </eldata>
-          <chordcreator chord="0" chord-enabled="0" chordrange="1"/>
-          <arpeggiator arprange="1" arptime_denominator="4" arpmode="0" arptime="200" arpmiss="0" arp="0" arpskip="0" arpdir="0" arptime_numerator="4" arp-enabled="0" arpcycle="0" arptime_syncmode="0" arpgate="100" arprepeats="1"/>
-          <midiport inputcontroller="-1" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1" outputprogram="1" outputchannel="1" outputcontroller="-1" readable="0" writable="0" inputchannel="0" basevelocity="63"/>
-          <fxchain enabled="0" numofeffects="0"/>
+          <chordcreator chord-enabled="0" chordrange="1" chord="0"/>
+          <arpeggiator arp-enabled="0" arpskip="0" arpcycle="0" arptime_syncmode="0" arp="0" arprepeats="1" arpmode="0" arptime_numerator="4" arptime_denominator="4" arpgate="100" arpmiss="0" arptime="200" arprange="1" arpdir="0"/>
+          <midiport writable="0" fixedoutputvelocity="-1" outputprogram="1" fixedoutputnote="-1" outputchannel="1" inputcontroller="-1" readable="0" inputchannel="0" outputcontroller="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain numofeffects="0" enabled="0"/>
         </instrumenttrack>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="11376" off="0" len="768">
-          <note type="0" vol="151" pan="0" pos="0" key="58" len="672"/>
-          <note type="0" vol="151" pan="0" pos="0" key="57" len="672"/>
+        <midiclip pos="11376" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="672" vol="151" pan="0" key="58" type="0"/>
+          <note pos="0" len="672" vol="151" pan="0" key="57" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="13680" off="0" len="768">
-          <note type="0" vol="198" pan="0" pos="0" key="58" len="672"/>
-          <note type="0" vol="198" pan="0" pos="0" key="57" len="672"/>
+        <midiclip pos="13680" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="672" vol="198" pan="0" key="58" type="0"/>
+          <note pos="0" len="672" vol="198" pan="0" key="57" type="0"/>
+          <note pos="96" len="18" vol="138" pan="0" key="78" type="0"/>
+          <note pos="480" len="18" vol="100" pan="0" key="79" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="7920" off="0" len="384">
-          <note type="0" vol="100" pan="0" pos="0" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="48" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="96" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="144" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="192" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="216" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="240" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="264" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="288" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="288" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="300" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="312" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="312" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="324" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="336" key="49" len="48"/>
-          <note type="0" vol="100" pan="0" pos="336" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="336" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="348" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="360" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="360" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="372" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="372" key="38" len="12"/>
+        <midiclip pos="7920" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="48" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="96" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="144" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="192" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="216" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="240" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="264" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="288" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="288" len="6" vol="100" pan="0" key="38" type="0"/>
+          <note pos="300" len="18" vol="100" pan="0" key="39" type="0"/>
+          <note pos="312" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="312" len="6" vol="100" pan="0" key="38" type="0"/>
+          <note pos="324" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="324" len="6" vol="100" pan="0" key="38" type="0"/>
+          <note pos="336" len="48" vol="100" pan="0" key="49" type="0"/>
+          <note pos="336" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="336" len="12" vol="100" pan="0" key="38" type="0"/>
+          <note pos="348" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="360" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="360" len="6" vol="100" pan="0" key="38" type="0"/>
+          <note pos="366" len="6" vol="100" pan="0" key="38" type="0"/>
+          <note pos="372" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="372" len="6" vol="100" pan="0" key="38" type="0"/>
+          <note pos="378" len="6" vol="100" pan="0" key="38" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="8256" off="0" len="768">
-          <note type="0" vol="151" pan="0" pos="0" key="58" len="672"/>
-          <note type="0" vol="151" pan="0" pos="0" key="57" len="672"/>
+        <midiclip pos="8256" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="18" vol="100" pan="0" key="78" type="0"/>
+          <note pos="0" len="672" vol="151" pan="0" key="58" type="0"/>
+          <note pos="0" len="672" vol="151" pan="0" key="57" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="9360" off="0" len="384">
-          <note type="0" vol="100" pan="0" pos="0" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="48" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="96" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="144" key="39" len="24"/>
-          <note type="0" vol="100" pan="0" pos="192" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="216" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="240" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="264" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="288" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="288" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="300" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="312" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="324" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="336" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="336" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="348" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="360" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="360" key="38" len="12"/>
-          <note type="0" vol="100" pan="0" pos="372" key="39" len="12"/>
-          <note type="0" vol="100" pan="0" pos="372" key="38" len="12"/>
+        <midiclip pos="9360" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="48" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="96" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="144" len="24" vol="100" pan="0" key="39" type="0"/>
+          <note pos="192" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="216" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="240" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="264" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="288" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="288" len="12" vol="100" pan="0" key="38" type="0"/>
+          <note pos="300" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="312" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="324" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="336" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="336" len="12" vol="100" pan="0" key="38" type="0"/>
+          <note pos="348" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="360" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="360" len="12" vol="100" pan="0" key="38" type="0"/>
+          <note pos="372" len="12" vol="100" pan="0" key="39" type="0"/>
+          <note pos="372" len="12" vol="100" pan="0" key="38" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="10608" off="0" len="768">
-          <note type="0" vol="151" pan="0" pos="0" key="58" len="672"/>
-          <note type="0" vol="151" pan="0" pos="0" key="57" len="672"/>
+        <midiclip pos="10608" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="672" vol="151" pan="0" key="58" type="0"/>
+          <note pos="0" len="672" vol="151" pan="0" key="57" type="0"/>
+        </midiclip>
+        <midiclip pos="15600" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="18" vol="96" pan="-16" key="79" type="0"/>
+        </midiclip>
+        <midiclip pos="17376" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="18" vol="96" pan="-16" key="79" type="0"/>
+        </midiclip>
+        <midiclip pos="12144" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="18" vol="100" pan="0" key="78" type="0"/>
         </midiclip>
       </track>
-      <track type="0" solo="0" mutedBeforeSolo="0" name="wonky sitar" muted="0">
-        <instrumenttrack scale="0" keymap="0" vol="77.599998" usemasterpitch="1" firstkey="0" enabled="0" pitch="0" basenote="81" range_import="1" pan="0" enablecc="0" mixch="0" pitchrange="1" lastkey="127">
-          <midicontrollers cc74="0" cc81="0" cc62="0" cc26="0" cc102="0" cc116="0" cc122="0" cc6="0" cc5="0" cc22="0" cc23="0" cc113="0" cc115="0" cc120="0" cc29="0" cc34="0" cc117="0" cc36="0" cc10="0" cc63="0" cc110="0" cc87="0" cc66="0" cc27="0" cc12="0" cc123="0" cc19="0" cc83="0" cc53="0" cc65="0" cc41="0" cc68="0" cc105="0" cc20="0" cc85="0" cc38="0" cc98="0" cc114="0" cc52="0" cc70="0" cc75="0" cc104="0" cc59="0" cc86="0" cc8="0" cc13="0" cc9="0" cc71="0" cc92="0" cc39="0" cc91="0" cc99="0" cc89="0" cc118="0" cc124="0" cc11="0" cc32="0" cc55="0" cc96="0" cc45="0" cc111="0" cc48="0" cc44="0" cc73="0" cc69="0" cc35="0" cc51="0" cc30="0" cc125="0" cc79="0" cc82="0" cc112="0" cc33="0" cc64="0" cc97="0" cc80="0" cc40="0" cc72="0" cc21="0" cc88="0" cc49="0" cc108="0" cc3="0" cc47="0" cc94="0" cc31="0" cc84="0" cc42="0" cc24="0" cc126="0" cc28="0" cc119="0" cc50="0" cc1="0" cc54="0" cc109="0" cc93="0" cc107="0" cc46="0" cc0="0" cc17="0" cc61="0" cc103="0" cc18="0" cc90="0" cc25="0" cc121="0" cc56="0" cc95="0" cc127="0" cc60="0" cc76="0" cc106="0" cc57="0" cc37="0" cc100="0" cc43="0" cc14="0" cc101="0" cc58="0" cc67="0" cc78="0" cc77="0" cc7="0" cc16="0" cc2="0" cc15="0" cc4="0"/>
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="wonky sitar">
+        <instrumenttrack range_import="1" vol="67.599998" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="81" firstkey="0">
+          <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="sf2player">
-            <sf2player chorusOn="0" reverbOn="1" chorusNum="0.69999999" reverbLevel="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" reverbRoomSize="0.59999996" reverbDamping="0.5" reverbWidth="0.80000001" chorusLevel="0.60000002" chorusSpeed="0.28999999" patch="103" chorusDepth="4.25" bank="0" gain="1.6799999">
+            <sf2player chorusLevel="0.60000002" reverbWidth="0.80000001" reverbDamping="0.5" chorusSpeed="0.28999999" reverbRoomSize="0.59999996" reverbLevel="0.69999999" chorusOn="0" bank="0" gain="1.6799999" patch="103" reverbOn="1" chorusNum="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" chorusDepth="4.25">
               <key/>
             </sf2player>
           </instrument>
-          <eldata fres="0.5" fwet="0" fcut="14000" ftype="0">
-            <elvol latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elcut latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elres latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
+          <eldata ftype="0" fwet="0" fcut="14000" fres="0.5">
+            <elvol amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elcut amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elres amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
           </eldata>
-          <chordcreator chord="0" chord-enabled="0" chordrange="3"/>
-          <arpeggiator arprange="1" arptime_denominator="4" arpmode="0" arptime="200" arpmiss="0" arp="0" arpskip="0" arpdir="0" arptime_numerator="4" arp-enabled="0" arpcycle="0" arptime_syncmode="0" arpgate="100" arprepeats="1"/>
-          <midiport inputcontroller="-1" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1" outputprogram="1" inports="28:0 E-MU Xboard49:E-MU Xboard49 MIDI 1" outputchannel="1" outputcontroller="-1" readable="1" writable="0" inputchannel="0" basevelocity="63"/>
-          <fxchain enabled="1" numofeffects="6">
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="12" link="1">
-                <port01 data_syncmode="0" link="1" data_denominator="4" data_numerator="4">
-                  <data id="18932" scale_type="log" value="5"/>
+          <chordcreator chord-enabled="0" chordrange="3" chord="0"/>
+          <arpeggiator arp-enabled="0" arpskip="0" arpcycle="0" arptime_syncmode="0" arp="0" arprepeats="1" arpmode="0" arptime_numerator="4" arptime_denominator="4" arpgate="100" arpmiss="0" arptime="200" arprange="1" arpdir="0"/>
+          <midiport writable="0" inports="28:0 E-MU Xboard49:E-MU Xboard49 MIDI 1" fixedoutputvelocity="-1" outputprogram="1" fixedoutputnote="-1" outputchannel="1" inputcontroller="-1" readable="1" inputchannel="0" outputcontroller="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain numofeffects="6" enabled="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="12">
+                <port01 link="1" data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="18932" value="5" scale_type="log"/>
                 </port01>
-                <port02 data_syncmode="0" link="1" data="2.4224999" data_denominator="4" data_numerator="4"/>
-                <port03 link="1" data="0.25"/>
-                <port04 link="1" data="1"/>
-                <port05 link="1" data="0.25"/>
-                <port06 link="1" data="0.051999997"/>
-                <port11 data_syncmode="0" data_denominator="4" data_numerator="4">
-                  <data id="25383" scale_type="log" value="5"/>
+                <port02 data="2.4224999" link="1" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port03 data="0.25" link="1"/>
+                <port04 data="1" link="1"/>
+                <port05 data="0.25" link="1"/>
+                <port06 data="0.051999997" link="1"/>
+                <port11 data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="25383" value="5" scale_type="log"/>
                 </port11>
-                <port12 data_syncmode="0" data="2.4224999" data_denominator="4" data_numerator="4"/>
+                <port12 data="2.4224999" data_syncmode="0" data_numerator="4" data_denominator="4"/>
                 <port13 data="0.25"/>
                 <port14 data="1"/>
                 <port15 data="0.25"/>
@@ -463,23 +479,23 @@
                 <attribute name="plugin" value="ChorusII"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="22" link="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="22">
                 <port01 link="1">
-                  <data id="5123" scale_type="log" value="209.71718"/>
+                  <data id="5123" value="209.71718" scale_type="log"/>
                 </port01>
-                <port02 link="1" data="0.5"/>
-                <port03 link="1" data="1"/>
-                <port04 link="1" data="0.25"/>
-                <port05 link="1" data="0.5"/>
-                <port06 link="1" data="1"/>
-                <port07 link="1" data="0.25075001"/>
-                <port08 link="1" data="0.25"/>
-                <port09 link="1" data="0.5"/>
-                <port010 link="1" data="1"/>
-                <port011 link="1" data="0.25075001"/>
+                <port02 data="0.5" link="1"/>
+                <port03 data="1" link="1"/>
+                <port04 data="0.25" link="1"/>
+                <port05 data="0.5" link="1"/>
+                <port06 data="1" link="1"/>
+                <port07 data="0.25075001" link="1"/>
+                <port08 data="0.25" link="1"/>
+                <port09 data="0.5" link="1"/>
+                <port010 data="1" link="1"/>
+                <port011 data="0.25075001" link="1"/>
                 <port11>
-                  <data id="6792" scale_type="log" value="209.71718"/>
+                  <data id="6792" value="209.71718" scale_type="log"/>
                 </port11>
                 <port12 data="0.5"/>
                 <port13 data="1"/>
@@ -497,15 +513,15 @@
                 <attribute name="plugin" value="SweepVFII"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="6" link="1">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="6">
                 <port01 link="1">
-                  <data id="12248" scale_type="log" value="92.805084"/>
+                  <data id="12248" value="92.805084" scale_type="log"/>
                 </port01>
-                <port02 link="1" data="0.25049999"/>
-                <port03 link="1" data="0.5"/>
+                <port02 data="0.25049999" link="1"/>
+                <port03 data="0.5" link="1"/>
                 <port11>
-                  <data id="18511" scale_type="log" value="92.805084"/>
+                  <data id="18511" value="92.805084" scale_type="log"/>
                 </port11>
                 <port12 data="0.25049999"/>
                 <port13 data="0.5"/>
@@ -515,11 +531,11 @@
                 <attribute name="plugin" value="AutoWah"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="6" link="1">
-                <port00 link="1" data="1"/>
-                <port01 link="1" data="0"/>
-                <port02 link="1" data="0"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="6">
+                <port00 data="1" link="1"/>
+                <port01 data="0" link="1"/>
+                <port02 data="0" link="1"/>
                 <port10 data="1"/>
                 <port11 data="0"/>
                 <port12 data="0"/>
@@ -529,24 +545,24 @@
                 <attribute name="plugin" value="imp"/>
               </key>
             </effect>
-            <effect on="0" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="12" link="1">
-                <port00 data_syncmode="0" link="1" data_denominator="4" data_numerator="4">
-                  <data id="25399" scale_type="log" value="10"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="12">
+                <port00 link="1" data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="25399" value="10" scale_type="log"/>
                 </port00>
-                <port01 data_syncmode="0" link="1" data="4.4412498" data_denominator="4" data_numerator="4"/>
+                <port01 data="4.4412498" link="1" data_syncmode="0" data_numerator="4" data_denominator="4"/>
                 <port02 link="1">
-                  <data id="29392" scale_type="log" value="0.44453037"/>
+                  <data id="29392" value="0.44453037" scale_type="log"/>
                 </port02>
-                <port03 link="1" data="0.50599998"/>
-                <port04 link="1" data="0.37799999"/>
-                <port05 link="1" data="0.25"/>
-                <port10 data_syncmode="0" data_denominator="4" data_numerator="4">
-                  <data id="19062" scale_type="log" value="10"/>
+                <port03 data="0.50599998" link="1"/>
+                <port04 data="0.37799999" link="1"/>
+                <port05 data="0.25" link="1"/>
+                <port10 data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="19062" value="10" scale_type="log"/>
                 </port10>
-                <port11 data_syncmode="0" data="4.4412498" data_denominator="4" data_numerator="4"/>
+                <port11 data="4.4412498" data_syncmode="0" data_numerator="4" data_denominator="4"/>
                 <port12>
-                  <data id="25072" scale_type="log" value="0.44453037"/>
+                  <data id="25072" value="0.44453037" scale_type="log"/>
                 </port12>
                 <port13 data="0.50599998"/>
                 <port14 data="0.37799999"/>
@@ -557,12 +573,12 @@
                 <attribute name="plugin" value="ChorusI"/>
               </key>
             </effect>
-            <effect on="1" autoquit_numerator="4" autoquit_syncmode="0" name="ladspaeffect" autoquit_denominator="4" wet="1" autoquit="1">
-              <ladspacontrols ports="8" link="1">
-                <port00 link="1" data="6.4800005"/>
-                <port01 link="1" data="6.8799996"/>
-                <port02 link="1" data="-90"/>
-                <port03 link="1" data="0"/>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="1" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="8">
+                <port00 data="6.4800005" link="1"/>
+                <port01 data="6.8799996" link="1"/>
+                <port02 data="-90" link="1"/>
+                <port03 data="0" link="1"/>
                 <port10 data="6.4800005"/>
                 <port11 data="6.8799996"/>
                 <port12 data="-90"/>
@@ -575,83 +591,82 @@
             </effect>
           </fxchain>
         </instrumenttrack>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="2112" off="0" len="384">
-          <note type="0" vol="100" pan="0" pos="0" key="75" len="372"/>
+        <midiclip pos="2112" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="372" vol="100" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="1" pos="5184" off="0" len="384">
-          <note type="0" vol="100" pan="0" pos="0" key="75" len="384"/>
+        <midiclip pos="5184" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="384" vol="100" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="0" pos="6240" off="0" len="384">
-          <note type="0" vol="100" pan="0" pos="0" key="75" len="384"/>
+        <midiclip pos="6240" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="384" vol="100" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="" muted="0" autoresize="0" pos="3552" off="0" len="384">
-          <note type="0" vol="100" pan="68" pos="0" key="75" len="384"/>
+        <midiclip pos="3552" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="384" vol="100" pan="68" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="sitar stab" muted="0" autoresize="0" pos="12096" off="0" len="192">
-          <note type="0" vol="90" pan="0" pos="0" key="75" len="96"/>
+        <midiclip pos="12096" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
+          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="sitar stab" muted="0" autoresize="0" pos="14448" off="0" len="192">
-          <note type="0" vol="90" pan="0" pos="0" key="75" len="96"/>
+        <midiclip pos="14448" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
+          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="sitar stab" muted="0" autoresize="0" pos="15984" off="0" len="192">
-          <note type="0" vol="90" pan="0" pos="0" key="75" len="96"/>
+        <midiclip pos="15984" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
+          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="0" steps="16" name="sitar stab" muted="0" autoresize="0" pos="16176" off="0" len="192"/>
-        <midiclip type="1" steps="16" name="sitar stab" muted="0" autoresize="0" pos="16368" off="0" len="192">
-          <note type="0" vol="90" pan="0" pos="0" key="75" len="96"/>
+        <midiclip pos="16368" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
+          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
         </midiclip>
-        <midiclip type="1" steps="16" name="sitar stab" muted="0" autoresize="0" pos="17376" off="0" len="192">
-          <note type="0" vol="90" pan="0" pos="0" key="75" len="96"/>
+        <midiclip pos="17376" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
+          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
         </midiclip>
       </track>
-      <track type="0" solo="0" mutedBeforeSolo="0" name="sub drop" muted="0">
-        <instrumenttrack scale="0" keymap="0" vol="29.6" usemasterpitch="0" firstkey="0" enabled="0" pitch="0" basenote="57" range_import="1" pan="0" enablecc="0" mixch="0" pitchrange="1" lastkey="127">
-          <midicontrollers cc74="0" cc81="0" cc62="0" cc26="0" cc102="0" cc116="0" cc122="0" cc6="0" cc5="0" cc22="0" cc23="0" cc113="0" cc115="0" cc120="0" cc29="0" cc34="0" cc117="0" cc36="0" cc10="0" cc63="0" cc110="0" cc87="0" cc66="0" cc27="0" cc12="0" cc123="0" cc19="0" cc83="0" cc53="0" cc65="0" cc41="0" cc68="0" cc105="0" cc20="0" cc85="0" cc38="0" cc98="0" cc114="0" cc52="0" cc70="0" cc75="0" cc104="0" cc59="0" cc86="0" cc8="0" cc13="0" cc9="0" cc71="0" cc92="0" cc39="0" cc91="0" cc99="0" cc89="0" cc118="0" cc124="0" cc11="0" cc32="0" cc55="0" cc96="0" cc45="0" cc111="0" cc48="0" cc44="0" cc73="0" cc69="0" cc35="0" cc51="0" cc30="0" cc125="0" cc79="0" cc82="0" cc112="0" cc33="0" cc64="0" cc97="0" cc80="0" cc40="0" cc72="0" cc21="0" cc88="0" cc49="0" cc108="0" cc3="0" cc47="0" cc94="0" cc31="0" cc84="0" cc42="0" cc24="0" cc126="0" cc28="0" cc119="0" cc50="0" cc1="0" cc54="0" cc109="0" cc93="0" cc107="0" cc46="0" cc0="0" cc17="0" cc61="0" cc103="0" cc18="0" cc90="0" cc25="0" cc121="0" cc56="0" cc95="0" cc127="0" cc60="0" cc76="0" cc106="0" cc57="0" cc37="0" cc100="0" cc43="0" cc14="0" cc101="0" cc58="0" cc67="0" cc78="0" cc77="0" cc7="0" cc16="0" cc2="0" cc15="0" cc4="0"/>
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="sub drop">
+        <instrumenttrack range_import="1" vol="29.6" pitchrange="1" lastkey="127" pan="0" usemasterpitch="0" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="57" firstkey="0">
+          <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="tripleoscillator">
-            <tripleoscillator finer0="0" wavetype0="0" coarse1="-12" userwavefile1="" stphdetun2="0" vol1="100" useWaveTable3="1" modalgo3="2" modalgo1="2" pan1="0" phoffset1="0" finel0="0" stphdetun0="0" wavetype1="0" modalgo2="2" useWaveTable2="1" finel2="0" userwavefile2="" pan0="0" stphdetun1="0" phoffset0="0" userwavefile0="" vol0="200" coarse0="0" phoffset2="0" finer1="0" coarse2="0" wavetype2="0" finer2="0" useWaveTable1="1" finel1="0" pan2="0" vol2="0">
+            <tripleoscillator userwavefile0="" modalgo1="2" vol2="0" wavetype0="0" coarse2="0" coarse0="0" finel0="0" finer0="0" finel2="0" modalgo2="2" vol0="200" useWaveTable1="1" userwavefile2="" finer2="0" vol1="100" modalgo3="2" finer1="0" stphdetun2="0" finel1="0" pan2="0" phoffset2="0" useWaveTable2="1" wavetype2="0" phoffset0="0" useWaveTable3="1" pan1="0" pan0="0" stphdetun1="0" stphdetun0="0" phoffset1="0" coarse1="-12" wavetype1="0" userwavefile1="">
               <key/>
             </tripleoscillator>
           </instrument>
-          <eldata fres="0.5" fwet="0" fcut="14000" ftype="0">
-            <elvol latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elcut latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
-            <elres latt="0" lshp="0" userwavefile="" att="0" lspd_syncmode="0" lspd_denominator="4" sustain="0.5" amt="0" rel="0.1" hold="0.5" pdel="0" ctlenvamt="0" x100="0" lpdel="0" dec="0.5" lspd_numerator="4" lspd="0.1" lamt="0"/>
+          <eldata ftype="0" fwet="0" fcut="14000" fres="0.5">
+            <elvol amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elcut amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elres amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
           </eldata>
-          <chordcreator chord="0" chord-enabled="0" chordrange="1"/>
-          <arpeggiator arprange="1" arptime_denominator="4" arpmode="0" arptime="100" arpmiss="0" arp="0" arpskip="0" arpdir="0" arptime_numerator="4" arp-enabled="0" arpcycle="0" arptime_syncmode="0" arpgate="100" arprepeats="1"/>
-          <midiport inputcontroller="-1" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1" outputprogram="1" outputchannel="1" outputcontroller="-1" readable="0" writable="0" inputchannel="0" basevelocity="127"/>
-          <fxchain enabled="0" numofeffects="0"/>
+          <chordcreator chord-enabled="0" chordrange="1" chord="0"/>
+          <arpeggiator arp-enabled="0" arpskip="0" arpcycle="0" arptime_syncmode="0" arp="0" arprepeats="1" arpmode="0" arptime_numerator="4" arptime_denominator="4" arpgate="100" arpmiss="0" arptime="100" arprange="1" arpdir="0"/>
+          <midiport writable="0" fixedoutputvelocity="-1" outputprogram="1" fixedoutputnote="-1" outputchannel="1" inputcontroller="-1" readable="0" inputchannel="0" outputcontroller="-1" fixedinputvelocity="-1" basevelocity="127"/>
+          <fxchain numofeffects="0" enabled="0"/>
         </instrumenttrack>
-        <midiclip type="1" steps="16" name="sub hit" muted="1" autoresize="0" pos="8352" off="0" len="384">
-          <note type="0" vol="127" pan="0" pos="0" key="27" len="96"/>
-          <note type="0" vol="127" pan="0" pos="96" key="26" len="96"/>
-          <note type="0" vol="127" pan="0" pos="192" key="25" len="24"/>
-          <note type="0" vol="127" pan="0" pos="216" key="25" len="24"/>
-          <note type="0" vol="127" pan="0" pos="240" key="26" len="24"/>
-          <note type="0" vol="127" pan="0" pos="264" key="26" len="24"/>
+        <midiclip pos="8352" len="384" muted="1" steps="16" type="1" name="sub hit" off="0" autoresize="0">
+          <note pos="0" len="96" vol="127" pan="0" key="27" type="0"/>
+          <note pos="96" len="96" vol="127" pan="0" key="26" type="0"/>
+          <note pos="192" len="24" vol="127" pan="0" key="25" type="0"/>
+          <note pos="216" len="24" vol="127" pan="0" key="25" type="0"/>
+          <note pos="240" len="24" vol="127" pan="0" key="26" type="0"/>
+          <note pos="264" len="24" vol="127" pan="0" key="26" type="0"/>
         </midiclip>
       </track>
-      <track type="5" solo="0" mutedBeforeSolo="0" name="Automation track" muted="0">
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="5" name="Automation track">
         <automationtrack/>
-        <automationclip tens="1" name="TAP Vibrato>Effect enabled" prog="2" pos="11184" mute="0" autoresize="0" off="0" len="288">
-          <time outValue="1" inTan="0" pos="0" lockedTan="0" outTan="-0.0034722222" value="1"/>
-          <time outValue="0" inTan="0" pos="288" lockedTan="0" outTan="0" value="0"/>
+        <automationclip pos="11184" mute="0" len="288" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0034722222" inTan="0" value="1" lockedTan="0"/>
+          <time pos="288" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
           <object id="10193"/>
         </automationclip>
-        <automationclip tens="1" name="TAP Vibrato>Effect enabled" prog="2" pos="13536" mute="0" autoresize="0" off="0" len="576">
-          <time outValue="1" inTan="0" pos="0" lockedTan="0" outTan="-0.0017361111" value="1"/>
-          <time outValue="0" inTan="0" pos="576" lockedTan="0" outTan="0" value="0"/>
+        <automationclip pos="13536" mute="0" len="576" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0017361111" inTan="0" value="1" lockedTan="0"/>
+          <time pos="576" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
           <object id="10193"/>
         </automationclip>
-        <automationclip tens="1" name="TAP Vibrato>Effect enabled" prog="2" pos="12720" mute="0" autoresize="0" off="0" len="288">
-          <time outValue="1" inTan="0" pos="0" lockedTan="0" outTan="-0.0034722222" value="1"/>
-          <time outValue="0" inTan="0" pos="288" lockedTan="0" outTan="0" value="0"/>
+        <automationclip pos="12720" mute="0" len="288" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0034722222" inTan="0" value="1" lockedTan="0"/>
+          <time pos="288" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
           <object id="10193"/>
         </automationclip>
-        <automationclip tens="1" name="TAP Vibrato>Effect enabled" prog="2" pos="14832" mute="0" autoresize="0" off="0" len="912">
-          <time outValue="1" inTan="0" pos="0" lockedTan="0" outTan="-0.0011261262" value="1"/>
-          <time outValue="0" inTan="-0.0010964912" pos="888" lockedTan="0" outTan="-0.0010964912" value="0"/>
-          <time outValue="0" inTan="0" pos="912" lockedTan="0" outTan="0" value="0"/>
+        <automationclip pos="14832" mute="0" len="912" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0011261262" inTan="0" value="1" lockedTan="0"/>
+          <time pos="888" outValue="0" outTan="-0.0010964912" inTan="-0.0010964912" value="0" lockedTan="0"/>
+          <time pos="912" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
           <object id="10193"/>
           <object id="10193"/>
           <object id="10193"/>
@@ -663,9 +678,9 @@
           <object id="10193"/>
           <object id="10193"/>
         </automationclip>
-        <automationclip tens="1" name="TAP Vibrato>Effect enabled" prog="2" pos="17328" mute="0" autoresize="0" off="0" len="384">
-          <time outValue="1" inTan="0" pos="0" lockedTan="0" outTan="-0.0026041667" value="1"/>
-          <time outValue="0" inTan="0" pos="384" lockedTan="0" outTan="0" value="0"/>
+        <automationclip pos="17328" mute="0" len="384" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0026041667" inTan="0" value="1" lockedTan="0"/>
+          <time pos="384" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
           <object id="10193"/>
           <object id="10193"/>
           <object id="10193"/>
@@ -673,20 +688,20 @@
         </automationclip>
       </track>
     </trackcontainer>
-    <mixer width="607" visible="1" x="8" height="389" maximized="0" y="308">
-      <mixerchannel soloed="0" name="Master" muted="0" num="0" volume="1">
-        <fxchain enabled="0" numofeffects="0"/>
+    <mixer width="607" maximized="0" y="308" visible="1" x="8" height="389">
+      <mixerchannel num="0" volume="1" muted="0" soloed="0" name="Master">
+        <fxchain numofeffects="0" enabled="0"/>
       </mixerchannel>
     </mixer>
-    <ControllerRackView width="358" visible="1" x="683" height="228" maximized="0" y="308"/>
-    <pianoroll stopbehaviour="1" width="978" visible="0" x="123" height="513" maximized="0" y="382"/>
-    <automationeditor width="1519" visible="0" x="1892" height="612" maximized="1" y="271"/>
-    <projectnotes width="419" visible="0" x="703" height="300" maximized="0" y="8"><![CDATA[<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+    <ControllerRackView width="358" maximized="0" y="308" visible="1" x="683" height="228"/>
+    <pianoroll width="978" maximized="1" y="382" visible="0" stopbehaviour="1" x="123" height="513"/>
+    <automationeditor width="1519" maximized="1" y="271" visible="0" x="1892" height="612"/>
+    <projectnotes width="419" maximized="0" y="8" visible="0" x="703" height="300"><![CDATA[<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <html><head><meta name="qrichtext" content="1" /><style type="text/css">
 p, li { white-space: pre-wrap; }
 </style></head><body style=" font-family:'Noto Sans'; font-size:10pt; font-weight:400; font-style:normal;">
 <p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><span style=" color:#e0e0e0;">Enter project notes here</span></p></body></html>]]></projectnotes>
-    <timeline lp0pos="9936" stopbehaviour="0" lp1pos="16176" lpstate="0"/>
+    <timeline lp0pos="7680" lpstate="0" lp1pos="8736" stopbehaviour="0"/>
     <controllers/>
     <scales>
       <scale description="empty">
@@ -721,16 +736,16 @@ p, li { white-space: pre-wrap; }
       </scale>
     </scales>
     <keymaps>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
-      <keymap first_key="0" base_key="69" middle_key="60" description="empty" last_key="127" base_freq="440"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
+      <keymap last_key="127" first_key="0" base_key="69" middle_key="60" base_freq="440" description="empty"/>
     </keymaps>
   </song>
 </lmms-project>
