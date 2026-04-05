@@ -16,7 +16,7 @@
       <track muted="0" mutedBeforeSolo="0" solo="0" type="2" name="Banger (v15-05)">
         <sampletrack pan="0" mixch="0">
           <fxchain numofeffects="0" enabled="0"/>
-          <vol id="4193" value="54.12933" scale_type="linear"/>
+          <vol id="4193" value="100.1" scale_type="linear"/>
         </sampletrack>
         <sampleclip pos="8304" len="9552" muted="0" sample_rate="44100" off="-96" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v15-05-44k.wav"/>
       </track>
@@ -443,7 +443,7 @@
         </automationclip>
       </track>
       <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="drum accents">
-        <instrumenttrack range_import="1" vol="91.201088" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
+        <instrumenttrack range_import="1" vol="85.201088" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
           <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="sf2player">
             <sf2player chorusLevel="0.60000002" reverbWidth="0.80000001" reverbDamping="0.5" chorusSpeed="0.28999999" reverbRoomSize="0.5" reverbLevel="0.69999999" chorusOn="0" bank="128" gain="1" patch="0" reverbOn="0" chorusNum="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" chorusDepth="4.25">
@@ -745,6 +745,195 @@
           <note pos="0" len="384" vol="132" pan="0" key="75" type="0"/>
         </midiclip>
       </track>
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="orch hits">
+        <instrumenttrack range_import="1" vol="16.800003" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="81" firstkey="0">
+          <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
+          <instrument name="sf2player">
+            <sf2player chorusLevel="0.60000002" reverbWidth="0.80000001" reverbDamping="0.5" chorusSpeed="0.28999999" reverbRoomSize="0.59999996" reverbLevel="0.69999999" chorusOn="0" bank="0" gain="1.6799999" patch="55" reverbOn="1" chorusNum="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" chorusDepth="4.25">
+              <key/>
+            </sf2player>
+          </instrument>
+          <eldata ftype="0" fwet="0" fcut="14000" fres="0.5">
+            <elvol amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elcut amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+            <elres amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
+          </eldata>
+          <chordcreator chord-enabled="0" chordrange="3" chord="0"/>
+          <arpeggiator arp-enabled="0" arpskip="0" arpcycle="0" arptime_syncmode="0" arp="0" arprepeats="1" arpmode="0" arptime_numerator="4" arptime_denominator="4" arpgate="100" arpmiss="0" arptime="200" arprange="1" arpdir="0"/>
+          <midiport writable="0" inports="28:0 E-MU Xboard49:E-MU Xboard49 MIDI 1" fixedoutputvelocity="-1" outputprogram="1" fixedoutputnote="-1" outputchannel="1" inputcontroller="-1" readable="1" inputchannel="0" outputcontroller="-1" fixedinputvelocity="-1" basevelocity="63"/>
+          <fxchain numofeffects="6" enabled="0">
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="12">
+                <port01 link="1" data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="44898" value="5" scale_type="log"/>
+                </port01>
+                <port02 data="2.4224999" link="1" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port03 data="0.25" link="1"/>
+                <port04 data="1" link="1"/>
+                <port05 data="0.25" link="1"/>
+                <port06 data="0.051999997" link="1"/>
+                <port11 data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="44940" value="5" scale_type="log"/>
+                </port11>
+                <port12 data="2.4224999" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port13 data="0.25"/>
+                <port14 data="1"/>
+                <port15 data="0.25"/>
+                <port16 data="0.051999997"/>
+              </ladspacontrols>
+              <key>
+                <attribute name="file" value="caps"/>
+                <attribute name="plugin" value="ChorusII"/>
+              </key>
+            </effect>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="22">
+                <port01 link="1">
+                  <data id="44989" value="209.71718" scale_type="log"/>
+                </port01>
+                <port02 data="0.5" link="1"/>
+                <port03 data="1" link="1"/>
+                <port04 data="0.25" link="1"/>
+                <port05 data="0.5" link="1"/>
+                <port06 data="1" link="1"/>
+                <port07 data="0.25075001" link="1"/>
+                <port08 data="0.25" link="1"/>
+                <port09 data="0.5" link="1"/>
+                <port010 data="1" link="1"/>
+                <port011 data="0.25075001" link="1"/>
+                <port11>
+                  <data id="45066" value="209.71718" scale_type="log"/>
+                </port11>
+                <port12 data="0.5"/>
+                <port13 data="1"/>
+                <port14 data="0.25"/>
+                <port15 data="0.5"/>
+                <port16 data="1"/>
+                <port17 data="0.25075001"/>
+                <port18 data="0.25"/>
+                <port19 data="0.5"/>
+                <port110 data="1"/>
+                <port111 data="0.25075001"/>
+              </ladspacontrols>
+              <key>
+                <attribute name="file" value="caps"/>
+                <attribute name="plugin" value="SweepVFII"/>
+              </key>
+            </effect>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="6">
+                <port01 link="1">
+                  <data id="45151" value="92.805084" scale_type="log"/>
+                </port01>
+                <port02 data="0.25049999" link="1"/>
+                <port03 data="0.5" link="1"/>
+                <port11>
+                  <data id="45172" value="92.805084" scale_type="log"/>
+                </port11>
+                <port12 data="0.25049999"/>
+                <port13 data="0.5"/>
+              </ladspacontrols>
+              <key>
+                <attribute name="file" value="caps"/>
+                <attribute name="plugin" value="AutoWah"/>
+              </key>
+            </effect>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="6">
+                <port00 data="1" link="1"/>
+                <port01 data="0" link="1"/>
+                <port02 data="0" link="1"/>
+                <port10 data="1"/>
+                <port11 data="0"/>
+                <port12 data="0"/>
+              </ladspacontrols>
+              <key>
+                <attribute name="file" value="imp_1199"/>
+                <attribute name="plugin" value="imp"/>
+              </key>
+            </effect>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="1" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="12">
+                <port00 link="1" data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="45252" value="10" scale_type="log"/>
+                </port00>
+                <port01 data="4.4412498" link="1" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port02 link="1">
+                  <data id="45265" value="0.44453037" scale_type="log"/>
+                </port02>
+                <port03 data="0.50599998" link="1"/>
+                <port04 data="0.37799999" link="1"/>
+                <port05 data="0.25" link="1"/>
+                <port10 data_syncmode="0" data_numerator="4" data_denominator="4">
+                  <data id="45294" value="10" scale_type="log"/>
+                </port10>
+                <port11 data="4.4412498" data_syncmode="0" data_numerator="4" data_denominator="4"/>
+                <port12>
+                  <data id="45307" value="0.44453037" scale_type="log"/>
+                </port12>
+                <port13 data="0.50599998"/>
+                <port14 data="0.37799999"/>
+                <port15 data="0.25"/>
+              </ladspacontrols>
+              <key>
+                <attribute name="file" value="caps"/>
+                <attribute name="plugin" value="ChorusI"/>
+              </key>
+            </effect>
+            <effect autoquit_numerator="4" autoquit_syncmode="0" on="0" autoquit="1" wet="0.98000002" autoquit_denominator="4" name="ladspaeffect">
+              <ladspacontrols link="1" ports="8">
+                <port00 data="6.4800005" link="1"/>
+                <port01 data="6.8799996" link="1"/>
+                <port02 data="-90" link="1"/>
+                <port03 data="0" link="1"/>
+                <port10 data="6.4800005"/>
+                <port11 data="6.8799996"/>
+                <port12 data="-90"/>
+                <port13 data="0"/>
+              </ladspacontrols>
+              <key>
+                <attribute name="file" value="tap_vibrato"/>
+                <attribute name="plugin" value="tap_vibrato"/>
+              </key>
+            </effect>
+          </fxchain>
+        </instrumenttrack>
+        <midiclip pos="3936" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="48" vol="132" pan="0" key="73" type="0"/>
+          <note pos="48" len="48" vol="132" pan="0" key="75" type="0"/>
+        </midiclip>
+        <midiclip pos="4896" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="384" vol="132" pan="0" key="75" type="0"/>
+        </midiclip>
+        <midiclip pos="6336" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="384" vol="132" pan="0" key="75" type="0"/>
+        </midiclip>
+        <midiclip pos="8976" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="48" vol="132" pan="0" key="73" type="0"/>
+          <note pos="96" len="48" vol="132" pan="0" key="75" type="0"/>
+        </midiclip>
+        <midiclip pos="12864" len="1056" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="48" vol="132" pan="0" key="73" type="0"/>
+          <note pos="48" len="48" vol="132" pan="0" key="75" type="0"/>
+          <note pos="192" len="48" vol="132" pan="0" key="76" type="0"/>
+          <note pos="240" len="48" vol="132" pan="0" key="75" type="0"/>
+          <note pos="288" len="48" vol="132" pan="0" key="74" type="0"/>
+          <note pos="336" len="48" vol="132" pan="0" key="73" type="0"/>
+          <note pos="384" len="48" vol="132" pan="0" key="72" type="0"/>
+          <note pos="432" len="48" vol="132" pan="0" key="71" type="0"/>
+          <note pos="480" len="48" vol="132" pan="0" key="70" type="0"/>
+          <note pos="528" len="48" vol="132" pan="0" key="69" type="0"/>
+          <note pos="576" len="48" vol="132" pan="0" key="68" type="0"/>
+          <note pos="624" len="48" vol="132" pan="0" key="67" type="0"/>
+          <note pos="672" len="48" vol="132" pan="0" key="66" type="0"/>
+          <note pos="720" len="48" vol="132" pan="0" key="65" type="0"/>
+          <note pos="768" len="48" vol="132" pan="0" key="64" type="0"/>
+          <note pos="816" len="48" vol="132" pan="0" key="63" type="0"/>
+        </midiclip>
+        <midiclip pos="16752" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="384" vol="155" pan="0" key="75" type="0"/>
+        </midiclip>
+      </track>
     </trackcontainer>
     <mixer width="607" maximized="0" y="308" visible="1" x="8" height="389">
       <mixerchannel num="0" volume="1" muted="0" soloed="0" name="Master">
@@ -752,7 +941,7 @@
       </mixerchannel>
     </mixer>
     <ControllerRackView width="358" maximized="0" y="308" visible="1" x="683" height="228"/>
-    <pianoroll width="978" maximized="0" y="382" visible="1" stopbehaviour="1" x="123" height="513"/>
+    <pianoroll width="1115" maximized="1" y="382" visible="0" stopbehaviour="1" x="123" height="513"/>
     <automationeditor width="1519" maximized="0" y="454" visible="1" x="1651" height="612"/>
     <projectnotes width="419" maximized="0" y="8" visible="0" x="703" height="300"><![CDATA[<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <html><head><meta name="qrichtext" content="1" /><style type="text/css">
