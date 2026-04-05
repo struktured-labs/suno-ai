@@ -11,18 +11,30 @@
         <sampleclip pos="0" len="7680" muted="0" sample_rate="44100" off="0" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav"/>
         <sampleclip pos="7680" len="192" muted="0" sample_rate="44100" off="-7680" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav"/>
         <sampleclip pos="7872" len="384" muted="0" sample_rate="44100" off="-7872" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v18-03-44k.wav"/>
+        <sampleclip pos="15360" len="192" data="" muted="0" sample_rate="48000" off="0" autoresize="1" src=""/>
       </track>
       <track muted="0" mutedBeforeSolo="0" solo="0" type="2" name="Banger (v15-05)">
-        <sampletrack vol="100" pan="0" mixch="0">
+        <sampletrack pan="0" mixch="0">
           <fxchain numofeffects="0" enabled="0"/>
+          <vol id="4193" value="54.12933" scale_type="linear"/>
         </sampletrack>
         <sampleclip pos="8304" len="9552" muted="0" sample_rate="44100" off="-96" autoresize="0" src="/home/struktured/projects/suno-ai/output/wonk-cal-v15-05-44k.wav"/>
       </track>
+      <track muted="0" mutedBeforeSolo="32" solo="0" type="5" name="Banger Fade Out">
+        <automationtrack/>
+        <automationclip pos="8304" mute="0" len="9552" prog="2" tens="0" name="Banger (v15-05)>Volume" off="0" autoresize="0">
+          <time pos="0" outValue="100.1" outTan="0" inTan="0" value="100.1" lockedTan="0"/>
+          <time pos="8136" outValue="100.1" outTan="-0.010484886" inTan="-0.010484886" value="100.1" lockedTan="0"/>
+          <time pos="9528" outValue="0.2" outTan="0" inTan="0" value="0.2" lockedTan="0"/>
+          <object id="4193"/>
+          <object id="4193"/>
+        </automationclip>
+      </track>
       <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="FreeBoy">
-        <instrumenttrack range_import="1" vol="10.800001" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
+        <instrumenttrack range_import="1" vol="4.8000011" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
           <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="freeboy">
-            <freeboy ch4ssl="0" so2vol="7" sd="0" ch2vol="15" ch3so1="1" Treble="-20" ch2so2="1" srw="0" sampleShape="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ch4vol="15" ch1wpd="2" ch3vol="3" ch1ssl="0" srs="4" ch2so1="1" ch4so2="0" Bass="461" so1vol="7" ch3so2="1" ch1so1="1" ch2vsd="0" ch1vsd="0" ch2ssl="0" ch1so2="1" ch4so1="0" ch2wpd="2" st="4" ch4vsd="0" ch1vol="15">
+            <freeboy ch4ssl="0" so2vol="7" sd="0" ch2vol="15" ch3so1="1" Treble="-19" ch2so2="1" srw="0" sampleShape="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ch4vol="15" ch1wpd="2" ch3vol="3" ch1ssl="0" srs="4" ch2so1="1" ch4so2="0" Bass="461" so1vol="7" ch3so2="1" ch1so1="1" ch2vsd="0" ch1vsd="0" ch2ssl="0" ch1so2="1" ch4so1="0" ch2wpd="2" st="4" ch4vsd="0" ch1vol="15">
               <key/>
             </freeboy>
           </instrument>
@@ -320,30 +332,118 @@
           <note pos="696" len="24" vol="100" pan="0" key="63" type="0"/>
           <note pos="696" len="24" vol="100" pan="0" key="51" type="0"/>
         </midiclip>
-        <midiclip pos="15984" len="1536" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
-          <note pos="0" len="96" vol="100" pan="0" key="63" type="0"/>
-          <note pos="96" len="96" vol="100" pan="0" key="62" type="0"/>
-          <note pos="192" len="96" vol="100" pan="0" key="61" type="0"/>
-          <note pos="288" len="96" vol="100" pan="0" key="64" type="0"/>
-          <note pos="384" len="96" vol="100" pan="0" key="63" type="0"/>
-          <note pos="480" len="96" vol="100" pan="0" key="51" type="0"/>
-          <note pos="576" len="24" vol="100" pan="0" key="51" type="0"/>
+        <midiclip pos="15984" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="12" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="24" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="36" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="96" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="108" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="120" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="132" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="192" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="204" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="216" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="228" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="288" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="300" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="312" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="324" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="384" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="396" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="408" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="420" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="480" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="492" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="504" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="516" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="576" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="588" len="12" vol="100" pan="0" key="51" type="0"/>
           <note pos="624" len="12" vol="100" pan="0" key="51" type="0"/>
-          <note pos="648" len="24" vol="100" pan="0" key="51" type="0"/>
-          <note pos="696" len="24" vol="100" pan="0" key="63" type="0"/>
-          <note pos="768" len="96" vol="100" pan="0" key="63" type="0"/>
-          <note pos="864" len="96" vol="100" pan="0" key="62" type="0"/>
-          <note pos="960" len="96" vol="100" pan="0" key="61" type="0"/>
-          <note pos="1056" len="96" vol="100" pan="0" key="58" type="0"/>
-          <note pos="1152" len="96" vol="100" pan="0" key="63" type="0"/>
-          <note pos="1248" len="96" vol="100" pan="0" key="51" type="0"/>
-          <note pos="1344" len="24" vol="100" pan="0" key="51" type="0"/>
-          <note pos="1416" len="24" vol="100" pan="0" key="51" type="0"/>
-          <note pos="1464" len="24" vol="100" pan="0" key="51" type="0"/>
+          <note pos="648" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="660" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="696" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="708" len="12" vol="100" pan="0" key="63" type="0"/>
+        </midiclip>
+        <midiclip pos="16752" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="12" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="24" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="36" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="96" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="108" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="120" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="132" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="192" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="204" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="216" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="228" len="12" vol="100" pan="0" key="61" type="0"/>
+          <note pos="288" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="300" len="12" vol="100" pan="0" key="65" type="0"/>
+          <note pos="312" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="324" len="12" vol="100" pan="0" key="65" type="0"/>
+          <note pos="384" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="396" len="12" vol="100" pan="0" key="62" type="0"/>
+          <note pos="408" len="12" vol="100" pan="0" key="64" type="0"/>
+          <note pos="420" len="12" vol="100" pan="0" key="63" type="0"/>
+          <note pos="480" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="492" len="12" vol="100" pan="0" key="52" type="0"/>
+          <note pos="504" len="12" vol="100" pan="0" key="50" type="0"/>
+          <note pos="516" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="576" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="588" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="624" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="648" len="12" vol="100" pan="0" key="52" type="0"/>
+          <note pos="660" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="696" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="708" len="12" vol="100" pan="0" key="51" type="0"/>
+          <note pos="720" len="12" vol="100" pan="0" key="50" type="0"/>
+          <note pos="732" len="12" vol="100" pan="0" key="50" type="0"/>
         </midiclip>
       </track>
+      <track muted="0" mutedBeforeSolo="0" solo="0" type="5" name="FreeBoy Vibrato">
+        <automationtrack/>
+        <automationclip pos="11184" mute="0" len="288" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0034722222" inTan="0" value="1" lockedTan="0"/>
+          <time pos="288" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
+          <object id="10193"/>
+        </automationclip>
+        <automationclip pos="13536" mute="0" len="576" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0017361111" inTan="0" value="1" lockedTan="0"/>
+          <time pos="576" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
+          <object id="10193"/>
+        </automationclip>
+        <automationclip pos="12720" mute="0" len="288" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0034722222" inTan="0" value="1" lockedTan="0"/>
+          <time pos="288" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
+          <object id="10193"/>
+        </automationclip>
+        <automationclip pos="14832" mute="0" len="912" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0011261262" inTan="0" value="1" lockedTan="0"/>
+          <time pos="888" outValue="0" outTan="-0.0010964912" inTan="-0.0010964912" value="0" lockedTan="0"/>
+          <time pos="912" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+        </automationclip>
+        <automationclip pos="17328" mute="0" len="384" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
+          <time pos="0" outValue="1" outTan="-0.0026041667" inTan="0" value="1" lockedTan="0"/>
+          <time pos="384" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+          <object id="10193"/>
+        </automationclip>
+      </track>
       <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="drum accents">
-        <instrumenttrack range_import="1" vol="96" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
+        <instrumenttrack range_import="1" vol="91.201088" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="69" firstkey="0">
           <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="sf2player">
             <sf2player chorusLevel="0.60000002" reverbWidth="0.80000001" reverbDamping="0.5" chorusSpeed="0.28999999" reverbRoomSize="0.5" reverbLevel="0.69999999" chorusOn="0" bank="128" gain="1" patch="0" reverbOn="0" chorusNum="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" chorusDepth="4.25">
@@ -365,8 +465,8 @@
           <note pos="0" len="672" vol="151" pan="0" key="57" type="0"/>
         </midiclip>
         <midiclip pos="13680" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
-          <note pos="0" len="672" vol="198" pan="0" key="58" type="0"/>
-          <note pos="0" len="672" vol="198" pan="0" key="57" type="0"/>
+          <note pos="0" len="672" vol="141" pan="0" key="58" type="0"/>
+          <note pos="0" len="672" vol="141" pan="0" key="57" type="0"/>
           <note pos="96" len="18" vol="138" pan="0" key="78" type="0"/>
           <note pos="480" len="18" vol="100" pan="0" key="79" type="0"/>
         </midiclip>
@@ -424,22 +524,48 @@
           <note pos="372" len="12" vol="100" pan="0" key="39" type="0"/>
           <note pos="372" len="12" vol="100" pan="0" key="38" type="0"/>
         </midiclip>
-        <midiclip pos="10608" len="768" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
-          <note pos="0" len="672" vol="151" pan="0" key="58" type="0"/>
-          <note pos="0" len="672" vol="151" pan="0" key="57" type="0"/>
-        </midiclip>
         <midiclip pos="15600" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
-          <note pos="0" len="18" vol="96" pan="-16" key="79" type="0"/>
-        </midiclip>
-        <midiclip pos="17376" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
           <note pos="0" len="18" vol="96" pan="-16" key="79" type="0"/>
         </midiclip>
         <midiclip pos="12144" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
           <note pos="0" len="18" vol="100" pan="0" key="78" type="0"/>
         </midiclip>
+        <midiclip pos="3120" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="18" vol="96" pan="-16" key="79" type="0"/>
+        </midiclip>
+        <midiclip pos="4848" len="144" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="149" pan="0" key="74" type="0"/>
+        </midiclip>
+        <midiclip pos="8208" len="144" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="149" pan="0" key="74" type="0"/>
+        </midiclip>
+        <midiclip pos="7776" len="144" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="149" pan="0" key="74" type="0"/>
+        </midiclip>
+        <midiclip pos="8256" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="145" pan="0" key="37" type="0"/>
+        </midiclip>
+        <midiclip pos="6720" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="166" pan="50" key="37" type="0"/>
+        </midiclip>
+        <midiclip pos="17520" len="672" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="672" vol="82" pan="0" key="84" type="0"/>
+        </midiclip>
+        <midiclip pos="7296" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="166" pan="50" key="37" type="0"/>
+        </midiclip>
+        <midiclip pos="7488" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="12" vol="166" pan="50" key="37" type="0"/>
+        </midiclip>
+        <midiclip pos="9840" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="12" vol="166" pan="50" key="49" type="0"/>
+        </midiclip>
+        <midiclip pos="16752" len="192" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="12" vol="166" pan="50" key="49" type="0"/>
+        </midiclip>
       </track>
       <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="wonky sitar">
-        <instrumenttrack range_import="1" vol="67.599998" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="81" firstkey="0">
+        <instrumenttrack range_import="1" vol="19.599998" pitchrange="1" lastkey="127" pan="0" usemasterpitch="1" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="81" firstkey="0">
           <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
           <instrument name="sf2player">
             <sf2player chorusLevel="0.60000002" reverbWidth="0.80000001" reverbDamping="0.5" chorusSpeed="0.28999999" reverbRoomSize="0.59999996" reverbLevel="0.69999999" chorusOn="0" bank="0" gain="1.6799999" patch="103" reverbOn="1" chorusNum="0.69999999" src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" chorusDepth="4.25">
@@ -598,94 +724,26 @@
           <note pos="0" len="384" vol="100" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="6240" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
-          <note pos="0" len="384" vol="100" pan="0" key="75" type="0"/>
-        </midiclip>
-        <midiclip pos="3552" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
-          <note pos="0" len="384" vol="100" pan="68" key="75" type="0"/>
+          <note pos="0" len="384" vol="132" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="12096" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
-          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
+          <note pos="0" len="96" vol="121" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="14448" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
-          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
+          <note pos="0" len="96" vol="141" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="15984" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
-          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
+          <note pos="0" len="96" vol="147" pan="0" key="75" type="0"/>
         </midiclip>
         <midiclip pos="16368" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
-          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
+          <note pos="0" len="96" vol="147" pan="52" key="75" type="0"/>
         </midiclip>
-        <midiclip pos="17376" len="192" muted="0" steps="16" type="1" name="sitar stab" off="0" autoresize="0">
-          <note pos="0" len="96" vol="90" pan="0" key="75" type="0"/>
+        <midiclip pos="3552" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="1">
+          <note pos="0" len="372" vol="100" pan="0" key="75" type="0"/>
         </midiclip>
-      </track>
-      <track muted="0" mutedBeforeSolo="0" solo="0" type="0" name="sub drop">
-        <instrumenttrack range_import="1" vol="29.6" pitchrange="1" lastkey="127" pan="0" usemasterpitch="0" enablecc="0" scale="0" keymap="0" enabled="0" pitch="0" mixch="0" basenote="57" firstkey="0">
-          <midicontrollers cc80="0" cc119="0" cc14="0" cc9="0" cc2="0" cc121="0" cc64="0" cc26="0" cc77="0" cc115="0" cc1="0" cc118="0" cc98="0" cc42="0" cc95="0" cc114="0" cc43="0" cc52="0" cc55="0" cc91="0" cc113="0" cc102="0" cc67="0" cc54="0" cc100="0" cc44="0" cc70="0" cc73="0" cc60="0" cc29="0" cc108="0" cc124="0" cc40="0" cc120="0" cc49="0" cc38="0" cc24="0" cc69="0" cc85="0" cc122="0" cc123="0" cc32="0" cc56="0" cc16="0" cc33="0" cc86="0" cc37="0" cc59="0" cc82="0" cc89="0" cc5="0" cc110="0" cc127="0" cc111="0" cc62="0" cc30="0" cc97="0" cc116="0" cc78="0" cc94="0" cc66="0" cc53="0" cc125="0" cc22="0" cc87="0" cc99="0" cc36="0" cc15="0" cc19="0" cc7="0" cc34="0" cc4="0" cc72="0" cc6="0" cc93="0" cc117="0" cc31="0" cc47="0" cc68="0" cc96="0" cc3="0" cc12="0" cc104="0" cc76="0" cc10="0" cc88="0" cc27="0" cc74="0" cc46="0" cc90="0" cc48="0" cc50="0" cc71="0" cc81="0" cc107="0" cc105="0" cc112="0" cc23="0" cc75="0" cc0="0" cc35="0" cc126="0" cc18="0" cc8="0" cc103="0" cc83="0" cc28="0" cc63="0" cc92="0" cc79="0" cc101="0" cc65="0" cc41="0" cc21="0" cc106="0" cc25="0" cc61="0" cc11="0" cc84="0" cc17="0" cc39="0" cc20="0" cc45="0" cc109="0" cc58="0" cc51="0" cc13="0" cc57="0"/>
-          <instrument name="tripleoscillator">
-            <tripleoscillator userwavefile0="" modalgo1="2" vol2="0" wavetype0="0" coarse2="0" coarse0="0" finel0="0" finer0="0" finel2="0" modalgo2="2" vol0="200" useWaveTable1="1" userwavefile2="" finer2="0" vol1="100" modalgo3="2" finer1="0" stphdetun2="0" finel1="0" pan2="0" phoffset2="0" useWaveTable2="1" wavetype2="0" phoffset0="0" useWaveTable3="1" pan1="0" pan0="0" stphdetun1="0" stphdetun0="0" phoffset1="0" coarse1="-12" wavetype1="0" userwavefile1="">
-              <key/>
-            </tripleoscillator>
-          </instrument>
-          <eldata ftype="0" fwet="0" fcut="14000" fres="0.5">
-            <elvol amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
-            <elcut amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
-            <elres amt="0" lspd_denominator="4" lshp="0" lspd_syncmode="0" rel="0.1" lspd_numerator="4" x100="0" lamt="0" pdel="0" lspd="0.1" att="0" dec="0.5" ctlenvamt="0" userwavefile="" sustain="0.5" lpdel="0" latt="0" hold="0.5"/>
-          </eldata>
-          <chordcreator chord-enabled="0" chordrange="1" chord="0"/>
-          <arpeggiator arp-enabled="0" arpskip="0" arpcycle="0" arptime_syncmode="0" arp="0" arprepeats="1" arpmode="0" arptime_numerator="4" arptime_denominator="4" arpgate="100" arpmiss="0" arptime="100" arprange="1" arpdir="0"/>
-          <midiport writable="0" fixedoutputvelocity="-1" outputprogram="1" fixedoutputnote="-1" outputchannel="1" inputcontroller="-1" readable="0" inputchannel="0" outputcontroller="-1" fixedinputvelocity="-1" basevelocity="127"/>
-          <fxchain numofeffects="0" enabled="0"/>
-        </instrumenttrack>
-        <midiclip pos="8352" len="384" muted="1" steps="16" type="1" name="sub hit" off="0" autoresize="0">
-          <note pos="0" len="96" vol="127" pan="0" key="27" type="0"/>
-          <note pos="96" len="96" vol="127" pan="0" key="26" type="0"/>
-          <note pos="192" len="24" vol="127" pan="0" key="25" type="0"/>
-          <note pos="216" len="24" vol="127" pan="0" key="25" type="0"/>
-          <note pos="240" len="24" vol="127" pan="0" key="26" type="0"/>
-          <note pos="264" len="24" vol="127" pan="0" key="26" type="0"/>
+        <midiclip pos="7920" len="384" muted="0" steps="16" type="1" name="" off="0" autoresize="0">
+          <note pos="0" len="384" vol="132" pan="0" key="75" type="0"/>
         </midiclip>
-      </track>
-      <track muted="0" mutedBeforeSolo="0" solo="0" type="5" name="Automation track">
-        <automationtrack/>
-        <automationclip pos="11184" mute="0" len="288" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
-          <time pos="0" outValue="1" outTan="-0.0034722222" inTan="0" value="1" lockedTan="0"/>
-          <time pos="288" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
-          <object id="10193"/>
-        </automationclip>
-        <automationclip pos="13536" mute="0" len="576" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
-          <time pos="0" outValue="1" outTan="-0.0017361111" inTan="0" value="1" lockedTan="0"/>
-          <time pos="576" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
-          <object id="10193"/>
-        </automationclip>
-        <automationclip pos="12720" mute="0" len="288" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
-          <time pos="0" outValue="1" outTan="-0.0034722222" inTan="0" value="1" lockedTan="0"/>
-          <time pos="288" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
-          <object id="10193"/>
-        </automationclip>
-        <automationclip pos="14832" mute="0" len="912" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
-          <time pos="0" outValue="1" outTan="-0.0011261262" inTan="0" value="1" lockedTan="0"/>
-          <time pos="888" outValue="0" outTan="-0.0010964912" inTan="-0.0010964912" value="0" lockedTan="0"/>
-          <time pos="912" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-        </automationclip>
-        <automationclip pos="17328" mute="0" len="384" prog="2" tens="1" name="TAP Vibrato>Effect enabled" off="0" autoresize="0">
-          <time pos="0" outValue="1" outTan="-0.0026041667" inTan="0" value="1" lockedTan="0"/>
-          <time pos="384" outValue="0" outTan="0" inTan="0" value="0" lockedTan="0"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-          <object id="10193"/>
-        </automationclip>
       </track>
     </trackcontainer>
     <mixer width="607" maximized="0" y="308" visible="1" x="8" height="389">
@@ -694,8 +752,8 @@
       </mixerchannel>
     </mixer>
     <ControllerRackView width="358" maximized="0" y="308" visible="1" x="683" height="228"/>
-    <pianoroll width="978" maximized="1" y="382" visible="0" stopbehaviour="1" x="123" height="513"/>
-    <automationeditor width="1519" maximized="1" y="271" visible="0" x="1892" height="612"/>
+    <pianoroll width="978" maximized="0" y="382" visible="1" stopbehaviour="1" x="123" height="513"/>
+    <automationeditor width="1519" maximized="0" y="454" visible="1" x="1651" height="612"/>
     <projectnotes width="419" maximized="0" y="8" visible="0" x="703" height="300"><![CDATA[<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <html><head><meta name="qrichtext" content="1" /><style type="text/css">
 p, li { white-space: pre-wrap; }
