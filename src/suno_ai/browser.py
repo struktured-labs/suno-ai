@@ -25,7 +25,14 @@ from patchright.sync_api import (
     sync_playwright,
 )
 
+import random
+
 from .manifest import MANIFEST_PATH, PROJECT_ROOT, Manifest, TrackEntry
+
+
+def human_delay(min_s: float = 1.5, max_s: float = 5.0) -> None:
+    """Random delay to mimic human pacing."""
+    time.sleep(random.uniform(min_s, max_s))
 
 OUTPUT_DIR = PROJECT_ROOT / "output"
 PROFILE_DIR = PROJECT_ROOT / "tmp" / "browser-profile"
@@ -59,7 +66,7 @@ def launch_browser_for_login() -> tuple:
     return pw, ctx
 
 
-def launch_browser(headless: bool = True) -> tuple:
+def launch_browser(headless: bool = False) -> tuple:
     """Launch patchright Chromium for generation — anti-detection enabled.
 
     Uses the same persistent profile as login so session cookies persist.
@@ -207,11 +214,21 @@ def fill_form(
     lyrics: str = "",
     instrumental: bool = True,
 ) -> None:
-    """Fill the Advanced mode form fields."""
+    """Fill the Advanced mode form fields.
+
+    Suno UI layout (as of 2026-04):
+      textarea[0] = "Ask me anything" (chat prompt — skip)
+      textarea[1] = "Write some lyrics or leave blank for instrumental"
+      textarea[2] = style/genre tags
+    """
     page.wait_for_timeout(500)
 
-    # Lyrics textarea (first)
-    lyrics_ta = page.locator("textarea").first
+    # Find lyrics textarea by placeholder
+    lyrics_ta = page.locator("textarea[placeholder*='lyrics'], textarea[placeholder*='instrumental']").first
+    if lyrics_ta.count() == 0:
+        # Fallback to index 1
+        lyrics_ta = page.locator("textarea").nth(1)
+
     if instrumental:
         lyrics_ta.fill("")
         print("Lyrics left blank (instrumental).")
@@ -219,8 +236,12 @@ def fill_form(
         lyrics_ta.fill(lyrics)
         print("Filled lyrics textarea.")
 
-    # Style textarea (second)
-    style_ta = page.locator("textarea").nth(1)
+    # Find style textarea by placeholder
+    style_ta = page.locator("textarea[placeholder*='pop'], textarea[placeholder*='genre'], textarea[placeholder*='house']").first
+    if style_ta.count() == 0:
+        # Fallback to index 2
+        style_ta = page.locator("textarea").nth(2)
+
     try:
         style_ta.wait_for(timeout=3000)
         style_ta.fill(style)
@@ -411,9 +432,13 @@ def generate_track(
         page.goto(SUNO_CREATE_URL, wait_until="domcontentloaded")
         page.wait_for_timeout(3000)
 
+    human_delay(2, 4)
     enable_advanced_mode(page)
+    human_delay(1, 3)
     clear_form(page)
+    human_delay(1, 2)
     fill_form(page, title, style, lyrics, instrumental=instrumental)
+    human_delay(2, 5)
 
     # Clear captured URLs and arm interceptor right before clicking Create
     # This prevents feed URLs from contaminating the capture list
