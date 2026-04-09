@@ -216,18 +216,15 @@ def fill_form(
 ) -> None:
     """Fill the Advanced mode form fields.
 
-    Suno UI layout (as of 2026-04):
-      textarea[0] = "Ask me anything" (chat prompt — skip)
-      textarea[1] = "Write some lyrics or leave blank for instrumental"
-      textarea[2] = style/genre tags
+    Suno UI changes frequently. We find fields by placeholder text,
+    falling back to visible textarea order.
     """
     page.wait_for_timeout(500)
 
-    # Find lyrics textarea by placeholder
+    # Find lyrics textarea — always has "lyrics" or "instrumental" in placeholder
     lyrics_ta = page.locator("textarea[placeholder*='lyrics'], textarea[placeholder*='instrumental']").first
     if lyrics_ta.count() == 0:
-        # Fallback to index 1
-        lyrics_ta = page.locator("textarea").nth(1)
+        lyrics_ta = page.locator("textarea:visible").first
 
     if instrumental:
         lyrics_ta.fill("")
@@ -236,11 +233,19 @@ def fill_form(
         lyrics_ta.fill(lyrics)
         print("Filled lyrics textarea.")
 
-    # Find style textarea by placeholder
-    style_ta = page.locator("textarea[placeholder*='pop'], textarea[placeholder*='genre'], textarea[placeholder*='house']").first
-    if style_ta.count() == 0:
-        # Fallback to index 2
-        style_ta = page.locator("textarea").nth(2)
+    # Find style textarea — it's the other visible textarea that's NOT the lyrics one
+    # Use placeholder exclusion: style field never contains "lyrics" or "instrumental"
+    visible_tas = page.locator("textarea:visible")
+    style_ta = None
+    for i in range(visible_tas.count()):
+        ta = visible_tas.nth(i)
+        ph = (ta.get_attribute("placeholder") or "").lower()
+        if "lyrics" not in ph and "instrumental" not in ph and "ask me" not in ph and "describe" not in ph:
+            style_ta = ta
+            break
+    if style_ta is None:
+        # Fallback: second visible textarea
+        style_ta = visible_tas.nth(1) if visible_tas.count() > 1 else visible_tas.first
 
     try:
         style_ta.wait_for(timeout=3000)
