@@ -150,7 +150,6 @@ def batch(base_id, title, style, lyrics, instrumental, idea, count, timeout, out
                 else:
                     # Second track from same Create click — check if another
                     # audio URL appeared in the interceptor
-                    import time
                     time.sleep(5)  # brief wait for second track
                     # The network interceptor may have caught a second URL
                     # Try to find it
@@ -198,6 +197,13 @@ def batch(base_id, title, style, lyrics, instrumental, idea, count, timeout, out
                     console.print(f"  [green]✓[/green] {track_id}: {entry.duration:.0f}s")
                 else:
                     console.print(f"  [red]✗[/red] {track_id}: failed/timeout")
+
+                # Human-like delay between generations to avoid captcha escalation
+                if seq < total_expected:
+                    import random as _rnd
+                    delay = _rnd.uniform(5, 12)
+                    console.print(f"  [dim]Cooling off {delay:.0f}s...[/dim]")
+                    time.sleep(delay)
 
     finally:
         close_session(pw, ctx)
@@ -269,7 +275,6 @@ def _batch_parallel(
             results.append((track_id, PROJECT_ROOT / entry.file))
 
         # Try to grab second track from same click
-        import time
         from urllib.parse import urlparse
         time.sleep(5)
         manifest = Manifest.load()
@@ -645,7 +650,6 @@ def explore():
 
     console.print("\nPress Ctrl+C to close.")
     try:
-        import time
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
