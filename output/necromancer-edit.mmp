@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<!DOCTYPE lmms-project>
+<lmms-project version="31" creator="LMMS" creatorversion="1.3.0-alpha.1" type="song">
+  <head bpm="144" timesig_numerator="4" timesig_denominator="4" mastervol="100" masterpitch="0"/>
+  <song>
+    <trackcontainer type="song" width="600" x="0" y="0" maximized="1" visible="1">
+      <track name="Spine" muted="0" solo="0" type="2" mutedBeforeSolo="0">
+        <sampletrack vol="100" pan="0" mixch="0">
+          <fxchain numofeffects="0" enabled="0"/>
+        </sampletrack>
+        <sampleclip pos="0" len="28608" src="/home/struktured/projects/suno-ai/output/necromancer-cat-1445-01.wav" muted="0" off="0" sample_rate="44100" autoresize="1"/>
+      </track>
+      <track name="spectral choir" muted="0" solo="0" type="0" mutedBeforeSolo="0">
+        <instrumenttrack vol="18" pan="0" pitch="0" pitchrange="1" fxch="0" basenote="57" usemasterpitch="0" firstkey="0" lastkey="127">
+          <instrument name="sf2player">
+            <sf2player src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" bank="0" patch="53" gain="0.8" reverbOn="1" reverbRoomSize="0.85" reverbDamping="0.2" reverbWidth="1.0" reverbLevel="0.9" chorusOn="1" chorusNum="2" chorusLevel="0.4" chorusSpeed="0.2" chorusDepth="6"/>
+          </instrument>
+          <eldata ftype="0" fcut="6000" fres="0.3" fwet="0.5"/>
+          <fxchain enabled="0" numofeffects="0"/>
+          <chordcreator chord="0" chordrange="1" chord-enabled="0"/>
+          <arpeggiator arptime="100" arprange="1" arp-enabled="0" arp="0" arpdir="0" arpgate="100"/>
+          <midiport readable="0" writable="0" inputchannel="0" outputchannel="1" basevelocity="127" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1"/>
+        </instrumenttrack>
+        <!-- Intro: bars 2-8, F minor triad, very soft -->
+        <midiclip muted="0" name="intro pad" len="1152" off="0" pos="384" type="1" steps="16" autoresize="0">
+          <note key="53" len="1152" vol="45" pos="0" type="0" pan="0"/>
+          <note key="60" len="1152" vol="40" pos="0" type="0" pan="0"/>
+          <note key="65" len="1152" vol="35" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Breathing room: bar 47-48 (energy dip), Db major (relative) -->
+        <midiclip muted="0" name="breath pad" len="384" off="0" pos="9024" type="1" steps="16" autoresize="0">
+          <note key="53" len="384" vol="40" pos="0" type="0" pan="0"/>
+          <note key="61" len="384" vol="35" pos="0" type="0" pan="0"/>
+          <note key="65" len="384" vol="30" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Outro: bars 128-135, fading F minor -->
+        <midiclip muted="0" name="outro pad" len="1344" off="0" pos="24576" type="1" steps="16" autoresize="0">
+          <note key="53" len="1344" vol="40" pos="0" type="0" pan="0"/>
+          <note key="60" len="1344" vol="35" pos="0" type="0" pan="0"/>
+          <note key="65" len="1344" vol="30" pos="0" type="0" pan="0"/>
+        </midiclip>
+      </track>
+      <track name="eerie bell" muted="0" solo="0" type="0" mutedBeforeSolo="0">
+        <instrumenttrack vol="22" pan="0" pitch="0" pitchrange="1" fxch="0" basenote="57" usemasterpitch="0" firstkey="0" lastkey="127">
+          <instrument name="sf2player">
+            <sf2player src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" bank="0" patch="8" gain="1.0" reverbOn="1" reverbRoomSize="0.75" reverbDamping="0.3" reverbWidth="1.0" reverbLevel="0.85" chorusOn="0"/>
+          </instrument>
+          <eldata ftype="0" fcut="10000" fres="0.3" fwet="0"/>
+          <fxchain enabled="0" numofeffects="0"/>
+          <chordcreator chord="0" chordrange="1" chord-enabled="0"/>
+          <arpeggiator arptime="100" arprange="1" arp-enabled="0" arp="0" arpdir="0" arpgate="100"/>
+          <midiport readable="0" writable="0" inputchannel="0" outputchannel="1" basevelocity="127" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1"/>
+        </instrumenttrack>
+        <!-- Section boundary: bar 15 (intro->main) - single F5 -->
+        <midiclip muted="0" name="bell 1" len="192" off="0" pos="2880" type="1" steps="16" autoresize="0">
+          <note key="77" len="96" vol="65" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Section boundary: bar 46 (main->breath) - C5 -->
+        <midiclip muted="0" name="bell 2" len="192" off="0" pos="8832" type="1" steps="16" autoresize="0">
+          <note key="72" len="96" vol="60" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Bar 98 (sparse moment) - F5 -->
+        <midiclip muted="0" name="bell 3" len="192" off="0" pos="18816" type="1" steps="16" autoresize="0">
+          <note key="77" len="96" vol="55" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Bar 125 (outro begins) - E5 chromatic tension -->
+        <midiclip muted="0" name="bell 4" len="192" off="0" pos="24000" type="1" steps="16" autoresize="0">
+          <note key="76" len="96" vol="50" pos="0" type="0" pan="0"/>
+        </midiclip>
+      </track>
+      <track name="glitch dust" muted="0" solo="0" type="0" mutedBeforeSolo="0">
+        <instrumenttrack vol="12" pan="0" pitch="0" pitchrange="1" fxch="0" basenote="57" usemasterpitch="0" firstkey="0" lastkey="127">
+          <instrument name="tripleoscillator">
+            <tripleoscillator vol0="80" pan0="0" coarse0="0" wavetype0="3" vol1="60" pan1="0" coarse1="7" wavetype1="6" vol2="0" pan2="0" coarse2="0" wavetype2="0" modalgo1="2" modalgo2="2" modalgo3="2"/>
+          </instrument>
+          <eldata ftype="2" fcut="5000" fres="0.5" fwet="1.0"/>
+          <fxchain enabled="1" numofeffects="1">
+            <effect name="bitcrush" wet="0.7">
+              <bitcrushcontrols in="1" out="1" rate="8000" depth="6" levels="64"/>
+            </effect>
+          </fxchain>
+          <chordcreator chord="0" chordrange="1" chord-enabled="0"/>
+          <arpeggiator arptime="100" arprange="1" arp-enabled="0" arp="0" arpdir="0" arpgate="100"/>
+          <midiport readable="0" writable="0" inputchannel="0" outputchannel="1" basevelocity="127" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1"/>
+        </instrumenttrack>
+        <!-- Bar 23 (quiet bar) - short glitch texture -->
+        <midiclip muted="0" name="glitch 1" len="192" off="0" pos="4416" type="1" steps="16" autoresize="0">
+          <note key="89" len="6" vol="70" pos="0" type="0" pan="0"/>
+          <note key="84" len="6" vol="60" pos="24" type="0" pan="0"/>
+          <note key="89" len="3" vol="65" pos="72" type="0" pan="0"/>
+        </midiclip>
+        <!-- Bar 63 (quiet bar) - another glitch touch -->
+        <midiclip muted="0" name="glitch 2" len="192" off="0" pos="12096" type="1" steps="16" autoresize="0">
+          <note key="84" len="6" vol="65" pos="0" type="0" pan="0"/>
+          <note key="89" len="3" vol="60" pos="48" type="0" pan="0"/>
+          <note key="84" len="6" vol="55" pos="96" type="0" pan="0"/>
+        </midiclip>
+        <!-- Bar 107 (sparse bar) - subtle -->
+        <midiclip muted="0" name="glitch 3" len="192" off="0" pos="20544" type="1" steps="16" autoresize="0">
+          <note key="89" len="6" vol="60" pos="0" type="0" pan="0"/>
+          <note key="87" len="6" vol="55" pos="48" type="0" pan="0"/>
+        </midiclip>
+      </track>
+      <track name="transition hits" muted="0" solo="0" type="0" mutedBeforeSolo="0">
+        <instrumenttrack vol="40" pan="0" pitch="0" pitchrange="1" fxch="0" basenote="57" usemasterpitch="0" firstkey="0" lastkey="127">
+          <instrument name="sf2player">
+            <sf2player src="/home/struktured/projects/lmms-ai/assets/soundfonts/FluidR3_GM.sf2" bank="128" patch="0" gain="0.8" reverbOn="0" chorusOn="0"/>
+          </instrument>
+          <eldata ftype="0" fcut="14000" fres="0.5" fwet="0"/>
+          <fxchain enabled="0" numofeffects="0"/>
+          <chordcreator chord="0" chordrange="1" chord-enabled="0"/>
+          <arpeggiator arptime="100" arprange="1" arp-enabled="0" arp="0" arpdir="0" arpgate="100"/>
+          <midiport readable="0" writable="0" inputchannel="0" outputchannel="1" basevelocity="127" fixedinputvelocity="-1" fixedoutputvelocity="-1" fixedoutputnote="-1"/>
+        </instrumenttrack>
+        <!-- Bar 15: transition crash (intro->main) -->
+        <midiclip muted="0" name="crash 1" len="192" off="0" pos="2880" type="1" steps="16" autoresize="0">
+          <note key="49" len="48" vol="80" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Bar 46: transition (main->breath) -->
+        <midiclip muted="0" name="crash 2" len="192" off="0" pos="8832" type="1" steps="16" autoresize="0">
+          <note key="49" len="48" vol="70" pos="0" type="0" pan="0"/>
+        </midiclip>
+        <!-- Bar 125: outro marker -->
+        <midiclip muted="0" name="crash 3" len="192" off="0" pos="24000" type="1" steps="16" autoresize="0">
+          <note key="53" len="48" vol="65" pos="0" type="0" pan="0"/>
+        </midiclip>
+      </track>
+    </trackcontainer>
+  </song>
+</lmms-project>
