@@ -2,8 +2,19 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
+
+_VENV = Path(__file__).resolve().parents[2] / ".venv"
+_NVIDIA_LIB = _VENV / "lib/python3.12/site-packages/nvidia/cu13/lib"
+
+
+def _demucs_env() -> dict[str, str]:
+    env = os.environ.copy()
+    if _NVIDIA_LIB.exists():
+        env["LD_LIBRARY_PATH"] = f"{_NVIDIA_LIB}:{env.get('LD_LIBRARY_PATH', '')}"
+    return env
 
 
 def separate_stems(audio_path: str, output_dir: str | None = None, model: str = "htdemucs") -> dict[str, Path]:
@@ -32,7 +43,8 @@ def separate_stems(audio_path: str, output_dir: str | None = None, model: str = 
             "-o", str(out),
             str(src),
         ],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True, text=True, timeout=600,
+        env=_demucs_env(),
     )
     if result.returncode != 0:
         print(result.stderr[-500:])

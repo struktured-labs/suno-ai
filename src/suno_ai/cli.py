@@ -148,19 +148,21 @@ def batch(base_id, title, style, lyrics, instrumental, idea, count, timeout, out
                         interceptor_armed=armed,
                     )
                 else:
-                    # Second track from same Create click — check if another
-                    # audio URL appeared in the interceptor
-                    time.sleep(5)  # brief wait for second track
-                    # The network interceptor may have caught a second URL
-                    # Try to find it
+                    # Second track from same Create click — Suno can take 30-60s
+                    # to drop the second clip URL. Poll the interceptor until a new
+                    # URL appears or we time out.
                     from .browser import OUTPUT_DIR, download_audio, convert_audio, probe_duration
                     from .manifest import Manifest as M
                     from urllib.parse import urlparse
 
-                    new_urls = [
-                        u for u in audio_urls
-                        if not any(u == t_entry.suno_url for t_entry in Manifest.load().tracks.values())
-                    ]
+                    poll_deadline = time.time() + 90
+                    new_urls: list[str] = []
+                    known_urls = {t_entry.suno_url for t_entry in Manifest.load().tracks.values()}
+                    while time.time() < poll_deadline:
+                        new_urls = [u for u in audio_urls if u not in known_urls]
+                        if new_urls:
+                            break
+                        time.sleep(2)
                     if new_urls:
                         url = new_urls[-1]
                         ext = Path(urlparse(url).path).suffix or ".mp3"
@@ -405,32 +407,40 @@ def login():
     max_wait = 300
     start = time.monotonic()
 
+    from .browser import _setenv_update, _parse_jwt_from_cookie_str
+
     while time.monotonic() - start < max_wait:
         cookies = ctx.cookies("https://suno.com")
 
-        # Primary: look for __client (Clerk auth token)
-        for c in cookies:
-            if c["name"] == "__client":
-                cookie_str = f"__client={c['value']}"
-                console.print(f"\n[green]Session cookie found![/green]")
-                _save_cookie_to_setenv(cookie_str, PROJECT_ROOT)
-                close_session(pw, ctx)
-                console.print("[green]Browser closed. You're all set.[/green]")
-                console.print(f"\nTest with:  source setenv.sh && echo $SUNO_COOKIE")
-                return
+        # Wait for the full Clerk session to land — both __session JWT (suno.com)
+        # and __client (auth.suno.com). __client drives silent JWT refresh later.
+        if any(c["name"] in ("__session", "__clerk_db_jwt") for c in cookies):
+            relevant = {c["name"]: c["value"] for c in cookies if c["name"].startswith("__")}
+            cookie_str = "; ".join(f"{k}={v}" for k, v in relevant.items())
+            console.print(f"\n[green]Session cookies found! ({len(relevant)} cookies)[/green]")
+            _setenv_update("SUNO_COOKIE", cookie_str)
 
-        # Fallback: any Clerk session cookies
-        for c in cookies:
-            if c["name"] in ("__session", "__clerk_db_jwt"):
-                relevant = {c2["name"]: c2["value"] for c2 in cookies
-                            if c2["name"].startswith("__")}
-                cookie_str = "; ".join(f"{k}={v}" for k, v in relevant.items())
-                console.print(f"\n[green]Session cookies found! ({len(relevant)} cookies)[/green]")
-                _save_cookie_to_setenv(cookie_str, PROJECT_ROOT)
-                close_session(pw, ctx)
-                console.print("[green]Browser closed. You're all set.[/green]")
-                console.print(f"\nTest with:  source setenv.sh && echo $SUNO_COOKIE")
-                return
+            # Pull Clerk refresh creds from auth.suno.com domain + JWT sid claim
+            auth_cookies = ctx.cookies("https://auth.suno.com")
+            clerk_client = next(
+                (c["value"] for c in auth_cookies if c["name"] == "__client"),
+                "",
+            )
+            _, payload = _parse_jwt_from_cookie_str(cookie_str)
+            session_id = (payload or {}).get("sid", "")
+            if clerk_client:
+                _setenv_update("CLERK_CLIENT", clerk_client)
+            if session_id:
+                _setenv_update("CLERK_SESSION_ID", session_id)
+            if clerk_client and session_id:
+                console.print("[green]Saved CLERK_CLIENT + CLERK_SESSION_ID — JWT will auto-refresh.[/green]")
+            else:
+                console.print("[yellow]Warning: Clerk refresh creds incomplete; future sessions may need manual re-login.[/yellow]")
+
+            close_session(pw, ctx)
+            console.print("[green]Browser closed. You're all set.[/green]")
+            console.print(f"\nTest with:  source setenv.sh && echo $SUNO_COOKIE")
+            return
 
         time.sleep(2)
 

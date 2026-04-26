@@ -9,6 +9,7 @@ OAuth popups work. Generation uses patchright for stealth.
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -17,6 +18,8 @@ import time
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+
+import requests
 
 from patchright.sync_api import (
     BrowserContext,
@@ -37,6 +40,108 @@ def human_delay(min_s: float = 1.5, max_s: float = 5.0) -> None:
 OUTPUT_DIR = PROJECT_ROOT / "output"
 PROFILE_DIR = PROJECT_ROOT / "tmp" / "browser-profile"
 SUNO_CREATE_URL = "https://suno.com/create"
+
+
+# ---------------------------------------------------------------------------
+# Clerk JWT auto-refresh
+# ---------------------------------------------------------------------------
+
+
+def _decode_jwt_payload(jwt: str) -> dict | None:
+    try:
+        payload = jwt.split(".")[1]
+        payload += "=" * (-len(payload) % 4)
+        return json.loads(base64.urlsafe_b64decode(payload))
+    except Exception:
+        return None
+
+
+def _parse_jwt_from_cookie_str(cookie_str: str) -> tuple[str | None, dict | None]:
+    """Return (jwt, payload) for the canonical __session token in a cookie string."""
+    for part in cookie_str.split(";"):
+        part = part.strip()
+        if part.startswith("__session=") and not part.startswith("__session_"):
+            jwt = part[len("__session="):]
+            return jwt, _decode_jwt_payload(jwt)
+    return None, None
+
+
+def _refresh_jwt_clerk(session_id: str, clerk_client: str) -> str | None:
+    """Hit Clerk REST API for a fresh JWT. Returns new JWT or None."""
+    if not session_id or not clerk_client:
+        return None
+    try:
+        resp = requests.post(
+            f"https://auth.suno.com/v1/client/sessions/{session_id}/tokens",
+            headers={"Cookie": f"__client={clerk_client}"},
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            return resp.json().get("jwt") or None
+    except Exception:
+        pass
+    return None
+
+
+def _setenv_update(key: str, value: str) -> None:
+    """Replace or append `export KEY="VALUE"` in setenv.sh."""
+    setenv_path = PROJECT_ROOT / "setenv.sh"
+    if setenv_path.exists():
+        content = setenv_path.read_text()
+        pattern = rf'^export {re.escape(key)}=.*$'
+        replacement = f'export {key}="{value}"'
+        if re.search(pattern, content, flags=re.MULTILINE):
+            content = re.sub(pattern, replacement, content, flags=re.MULTILINE)
+        else:
+            content = content.rstrip() + f"\n{replacement}\n"
+        setenv_path.write_text(content)
+    else:
+        setenv_path.write_text(f'#!/bin/bash\nexport {key}="{value}"\n')
+
+
+def refresh_suno_cookie_if_stale(margin_sec: int = 300) -> bool:
+    """Refresh SUNO_COOKIE in-process + setenv.sh if JWT expired or expiring soon.
+
+    Requires CLERK_SESSION_ID + CLERK_CLIENT env (populated by `suno login`).
+    Returns True if refresh succeeded, False if not needed or not possible.
+    """
+    cookie_str = os.environ.get("SUNO_COOKIE", "").strip()
+    if not cookie_str:
+        return False
+    jwt, payload = _parse_jwt_from_cookie_str(cookie_str)
+    now = int(time.time())
+    if jwt and payload and payload.get("exp", 0) > now + margin_sec:
+        return False  # still fresh
+
+    session_id = os.environ.get("CLERK_SESSION_ID", "").strip()
+    clerk_client = os.environ.get("CLERK_CLIENT", "").strip()
+    if not session_id and payload:
+        session_id = payload.get("sid", "")
+    if not session_id or not clerk_client:
+        print("JWT stale but CLERK_SESSION_ID/CLERK_CLIENT not set — run `suno login`.")
+        return False
+
+    new_jwt = _refresh_jwt_clerk(session_id, clerk_client)
+    if not new_jwt:
+        print("Clerk refresh failed (session may also be expired) — run `suno login`.")
+        return False
+
+    # Replace __session=<old> with __session=<new> in cookie string
+    new_cookie = re.sub(
+        r'__session=[^;]+',
+        f'__session={new_jwt}',
+        cookie_str,
+        count=1,
+    )
+    if "__session=" not in new_cookie:
+        new_cookie = (cookie_str.rstrip("; ") + f"; __session={new_jwt}").lstrip("; ")
+
+    os.environ["SUNO_COOKIE"] = new_cookie
+    _setenv_update("SUNO_COOKIE", new_cookie)
+    new_payload = _decode_jwt_payload(new_jwt) or {}
+    exp_str = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(new_payload.get("exp", 0)))
+    print(f"Refreshed SUNO_COOKIE via Clerk (new JWT exp: {exp_str})")
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -61,6 +166,9 @@ def launch_browser_for_login() -> tuple:
         viewport={"width": 1280, "height": 800},
         args=[
             "--disable-popup-blocking",
+            "--class=suno-dell2",
+            "--window-position=5380,40",
+            "--window-size=1160,1800",
         ],
     )
     return pw, ctx
@@ -81,6 +189,9 @@ def launch_browser(headless: bool = False) -> tuple:
         timeout=60000,
         args=[
             "--disable-blink-features=AutomationControlled",
+            "--class=suno-dell2",
+            "--window-position=5380,40",
+            "--window-size=1160,1800",
         ],
         ignore_default_args=["--enable-automation"],
     )
@@ -115,31 +226,32 @@ def inject_cookies(ctx: BrowserContext) -> bool:
 
 
 def save_session_cookies(ctx: BrowserContext) -> None:
-    """Save session cookies to setenv.sh."""
+    """Save session cookies + Clerk refresh credentials to setenv.sh."""
     cookies = ctx.cookies("https://suno.com")
     relevant = {c["name"]: c["value"] for c in cookies if c["name"].startswith("__")}
     if not relevant:
         print("Warning: No session cookies found.")
         return
     cookie_str = "; ".join(f"{k}={v}" for k, v in relevant.items())
-    setenv_path = PROJECT_ROOT / "setenv.sh"
-    if setenv_path.exists():
-        content = setenv_path.read_text()
-        if "SUNO_COOKIE=" in content:
-            content = re.sub(
-                r"^export SUNO_COOKIE=.*$",
-                f'export SUNO_COOKIE="{cookie_str}"',
-                content,
-                flags=re.MULTILINE,
-            )
-        else:
-            content = content.rstrip() + f'\nexport SUNO_COOKIE="{cookie_str}"\n'
-        setenv_path.write_text(content)
+    _setenv_update("SUNO_COOKIE", cookie_str)
+    print(f"Saved {len(relevant)} cookies to setenv.sh")
+
+    # Extract Clerk refresh credentials so future sessions can self-heal.
+    auth_cookies = ctx.cookies("https://auth.suno.com")
+    clerk_client = next(
+        (c["value"] for c in auth_cookies if c["name"] == "__client"),
+        "",
+    )
+    _, payload = _parse_jwt_from_cookie_str(cookie_str)
+    session_id = (payload or {}).get("sid", "")
+    if clerk_client:
+        _setenv_update("CLERK_CLIENT", clerk_client)
+    if session_id:
+        _setenv_update("CLERK_SESSION_ID", session_id)
+    if clerk_client and session_id:
+        print("Saved CLERK_CLIENT + CLERK_SESSION_ID — JWT will auto-refresh.")
     else:
-        setenv_path.write_text(
-            f'#!/bin/bash\nexport SUNO_COOKIE="{cookie_str}"\n'
-        )
-    print(f"Saved {len(relevant)} cookies to {setenv_path}")
+        print("Warning: Clerk refresh creds incomplete; future sessions may need manual login.")
 
 
 def ensure_logged_in(page: Page) -> None:
@@ -327,7 +439,7 @@ def setup_audio_interceptor(page: Page, audio_urls: list[str], armed: list[bool]
             any(ext in url for ext in (".mp3", ".wav", ".m4a", ".ogg"))
             or "audio" in ct
         )
-        if is_audio and response.status == 200 and url not in audio_urls and "sil-" not in url:
+        if is_audio and response.status == 200 and url not in audio_urls and "sil-" not in url and "/None" not in url:
             audio_urls.append(url)
             print(f"  [network] Audio: {url[:80]}...")
         if "application/json" in ct and response.status == 200:
@@ -341,7 +453,7 @@ def setup_audio_interceptor(page: Page, audio_urls: list[str], armed: list[bool]
                 ):
                     for match in re.finditer(pattern, body):
                         found = match.group(1)
-                        if found not in audio_urls and "sil-" not in found:
+                        if found not in audio_urls and "sil-" not in found and "/None" not in found:
                             audio_urls.append(found)
                             print(f"  [api] Audio URL: {found[:80]}...")
             except Exception:
@@ -559,6 +671,7 @@ def generate_track(
 
 def open_session() -> tuple:
     """Open a browser session ready for generation. Returns (pw, ctx, page, audio_urls, armed)."""
+    refresh_suno_cookie_if_stale()
     print("Launching browser...")
     pw, ctx = launch_browser()
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
