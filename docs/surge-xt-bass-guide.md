@@ -166,6 +166,36 @@ All presets in `~/Documents/Surge XT/Patches/Struktured Bass/`:
 | SL Psystep Bass | Psychedelic | 4 Hz + fifth | Hypnotic rolling |
 | SL Tear Bass | DnB Crossover | 20 Hz + HP | Ripping paper |
 
+## Processing Chain (stages 2-10)
+
+Raw oscillator+filter is only stage 1. The "Suno sound" has processing baked in. Each preset now includes:
+
+### Waveshaper (built-in distortion)
+| Type | Sound | Used In |
+|---|---|---|
+| Off | Clean, pure | Sub Bass only |
+| Soft clip | Warm saturation, adds harmonics | Most presets |
+| Hard clip | Aggressive, harsh | Growl, Tear |
+| Asymmetric | Unpredictable, odd harmonics | Neuro |
+
+**Drive** = how much saturation. 6 = subtle warmth, 12 = moderate, 18+ = heavy.
+
+### Feedback
+Internal oscillator feedback adds metallic/complex character. 0 = clean, 0.1 = subtle, 0.3 = aggressive.
+
+### Character (global tone)
+| Setting | Effect | Used For |
+|---|---|---|
+| Warm | Rolls off highs | Wonk Calibrated, Reese, Sub, Psystep |
+| Neutral | No coloring | Classic Wobble, Acid, Foghorn, Riddim |
+| Bright | Boosts presence | Seemz Legit, Growl, Neuro, Tear |
+
+### Why this matters
+Seemz Legit analysis: crest factor 9.4dB (moderately compressed), spectral rolloff 451Hz (bright).
+Wonk Calibrated analysis: crest factor 9.5dB (similar compression), rolloff 241Hz (very dark), essentially mono.
+
+Both have ~9.6 Hz LFO rate but completely different character due to processing.
+
 ## Installation
 
 Surge XT LV2 installed to `~/.lv2/Surge XT.lv2/`. Required a one-line fix to `dsp.ttl` — marking audio input ports as `lv2:connectionOptional` so LMMS recognizes it as an instrument (not an effect).
