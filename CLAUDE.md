@@ -39,3 +39,7 @@ suno login  # first time — opens browser for manual login
 - Browser profile cached in `tmp/browser-profile/` (gitignored)
 - Use `--format flac` (default) for lossless; `--format mp3` for sharing
 - Always run `source setenv.sh` before any suno commands
+
+## Skills
+
+- `skills/suno-retro-chip-music/SKILL.md` — compose with Suno, then arrange for GB/GBC, NES, or SNES sound hardware.

@@ -1,0 +1,176 @@
+---
+name: "suno-retro-chip-music"
+description: "Use when a Game Boy, GBC, NES or SNES project (Quintra, Cowardly Irregular, Trinea DX, Penta Dragon DX, Ultima ROV DX, Mega Man SNES DX, or a new one) needs original in-game music composed with Suno and arranged for real console sound hardware: Xvfb Turnstile-clearing Suno stem/MIDI export, Expressive Melody v3 arrangement, 8-game hardware-measured Game Boy Legends arranging playbook, SameBoy 16-bit listening renders, and #1528-gated music-only verification."
+---
+# Suno → retro chip music (GB/GBC, NES, SNES)
+
+Suno writes the melody and the arc; a person or a coding lane arranges it for the hardware. Suno never produces console-legal audio directly, so its output is re-voiced into the game's music driver. The trick is to **make the Suno take as pure as possible** and then **arrange with a real console ear** — clear channel hierarchy, tight 16th-grid phrasing, expressive envelopes/duty/vibrato, hardware-authentic drums, and clean 16-bit hardware-accurate listening renders.
+
+## 0. Ground rules
+- Use the owner's paid Suno plan (commercial rights require a paid plan active at generation time). Make several takes per cue.
+- Reuse existing Suno tooling. Never print, log or commit `SUNO_COOKIE`, `CLERK_CLIENT`, `CLERK_SESSION_ID`, or API keys.
+- Read-only on other projects' repos. Work in the target project's own worktree plus a persistent artifacts dir (never `/tmp` on blackmage).
+- Heavy Python (Demucs, Chromium/Playwright, emulator renders) under `systemd-run --user --scope -p MemoryMax=6G`.
+- Keep raw Suno takes as reference artifacts; publish only the hardware-arranged renders unless a reference is clearly labeled.
+- Check each hook for near-copies of famous themes ("Mega Man style" prompts can pull real melodies).
+- Exports cost money/quota: Suno's 12-stem auto split is ~50 credits and one monthly download per song. Budget takes and check `/api/billing/info/` before extracting.
+
+## 1. Existing Suno tooling (blackmage, user struktured)
+| Tool | What it is | How to call |
+|---|---|---|
+| `~/projects/suno-ai` | Main pipeline: patchright + cookie session on suno.com, silent Clerk JWT refresh (`browser.refresh_suno_cookie_if_stale()`), manifest, audit, postprocess | `cd ~/projects/suno-ai && source setenv.sh && uv run suno batch <id> -t "Title" -s "<style>" --instrumental -n 6 --format mp3`. Output in `output/`, manifest `data/manifest.json`. |
+| artifacts stems driver | `~/projects/quintra-artifacts/suno-chip/stems_driver.py` — extracts, unlocks and downloads MP3 + per-stem `.mid`; patched for Suno's Dec 2026 song page | `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24" uv run python ~/projects/quintra-artifacts/suno-chip/stems_driver.py <clip_id> <dest>` (under `MemoryMax=6G`); re-run with `--have-stems` if the download step misses. |
+| expressive melody v3 | `retro_chip_music/melody.py` + `melody-v3/build_v3.py` (Quintra branch `rcm/briar-expressive-driver`, `72b542e47`) + `briar-suno-midi/render/` | Pedal-aware DP lead tracker, 16th-grid snapping, CH2 lead upfront, CH1 quiet counterpoint/pedal, pulsing 8th CH3 wave bass, `#1459`/`#1503` CH4 drum kit, `#1568` bar dynamics. |
+| SameBoy 16-bit audio renderer | `~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/` (`sbhost`, `sbhost.c`, libretro core) | **Always use SameBoy 16-bit for published listening MP3s.** Never publish PyBoy 2.7.0 audio renders (PyBoy forces every 801st sample at 48 kHz to `0` → 60 Hz click buzz + 8-bit 53-level quantization hiss, adding ~42% >8 kHz noise). |
+| GB APU tracer & legends playbook | `~/projects/quintra-artifacts/suno-chip/gb-legends/` + `gb-legends-playbook.md` | Headless SameBoy APU register-write tracer for measuring real GB/GBC ROMs (8 classics measured) and auditing our own renders. |
+| take scoring / conversion | `suno-chip/score_takes.py`, `suno_midi_to_ir.py`; branch scripts `scripts/suno_ir_to_theme.py`, `scripts/render_suno_pilot.py` | see checklist |
+| `~/projects/suno-ai/tools/quintra` + `~/.claude/skills/gb-hum` | Fallback: audio → pitch (pyin) → quantize/scale-snap → Song IR → GB preview | `uv run --with librosa,click,numpy python -m tools.quintra.cli compose in.wav --scene X --bpm N --key Am --out out/` |
+| `~/projects/cowir-*/tools/suno_gen.py` | API-provider path (aimlapi / sunoapi.org) | fallback only with the owner's OK |
+| `~/projects/suno-api` | Next.js wrapper + 2Captcha | last resort, owner's OK |
+
+## 2. Sparse-prompt template
+Style field (instrumental on, no lyrics):
+
+    <console> chiptune, <genre/role> theme, instrumental, sparse <N>-voice arrangement:
+    one clear <lead timbre> lead melody, simple <bass timbre> bass line, light <drum timbre> drums,
+    [one fast arpeggio counter line], no pads, no reverb, no chorus, no vocals, no layering,
+    dry, steady <BPM> bpm, <key/mode>, iconic memorable hook, <arc: opens strong, builds to <climax>>
+
+Rules that matter:
+- Name the voice count and every voice. Anything not named tends to become a pad.
+- Ban the wash explicitly: "no pads, no reverb, dry".
+- Fix the tempo ("steady 160 bpm"); tempo drift breaks quantization.
+- State the arc in words (intro hook → build → climax) so boss cues don't loop flat or peter out.
+- Generate 6–10 takes; rank by hook strength, escalation and transcribability.
+
+Pilot result (Dec 16, 2026): the prompt held tempo and minor key in all 8 takes, and all were instrumental. "Sparse 4-voice" held in only 1 of 8; the rest came back with 6–11 stems (vocals, brass, guitar, FX). Since stems are split anyway, pick the take whose lead stem is clean rather than expecting Suno to obey the voice count.
+
+### Per-console tweaks
+| Target | Voices to request | Timbre words | Extra |
+|---|---|---|---|
+| GB / GBC | 4: square lead, square arpeggio, soft wave bass, noise drums | "Game Boy, square wave 12.5/25/50% duty, 4-bit wave bass, noise hi-hat/snare" | chords become arpeggios |
+| NES (2A03) | 5: two pulse, triangle bass, noise drums, optional DPCM kick | "NES 2A03, pulse leads, triangle bass, noise percussion, Sunsoft/Capcom style" | triangle has no volume control |
+| SNES (SPC700) | ≤8 sample voices | "SNES 16-bit, sampled lead, slap bass, brass stabs, light echo" | still ban pads; modest echo (64 KB ARAM) |
+
+## 3. Getting the notes: Suno's own MIDI first (with Xvfb Turnstile fix)
+1. **Refresh auth silently:** `cd ~/projects/suno-ai && source setenv.sh && uv run python -c "from suno_ai.browser import refresh_suno_cookie_if_stale; refresh_suno_cookie_if_stale()"`. No manual `suno login` needed while Clerk session is alive.
+2. **Clear Turnstile automatically via Xvfb (no manual click needed):** Pure headless Chromium fails Cloudflare Turnstile on Extract/Create, **but running headed inside Xvfb passes Turnstile automatically**:
+   ```bash
+   systemd-run --user --scope -p MemoryMax=6G \
+     env SUNO_HEADED=1 PYTHONUNBUFFERED=1 \
+     xvfb-run -a --server-args="-screen 0 1600x1000x24" \
+     uv run python ~/projects/quintra-artifacts/suno-chip/stems_driver.py <clip_id> <dest_dir>
+   ```
+   (Same `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` wrapper works for `uv run suno stems-download --extract`.) Never use captcha solvers or paid API providers without the owner's OK.
+3. Run the batch with one prompt and `-n 6` or more. **Downloads are metered:** collect take IDs from the feed and check `/api/billing/info/` (`credits_left`, monthly downloads, `additional_download_remaining`) before extracting.
+4. **Suno MIDI beats Demucs + Basic Pitch for melody continuity:** Validated on Briar Crown (`091a9cd7`), Suno's per-stem `.mid` (`Synth.mid + Keyboard.mid` for lead/CH1, `Bass.mid <= 55` for CH3) cut ≥5th leaps from **14.5% → 6.5%**, octave jumps **14 → 1**, stolen lower-note drops **6.2% → 1.1%**, and lifted lead song coverage **85.5% → 96.6%**.
+5. **Compensate MP3 lead-in padding on Suno MIDI:** Shift Suno stem MIDIs by **`+31.5 ms`** (or measure median grid offset against the WAV beat grid) to cancel MP3 encoder delay before quantizing — this tightens 16th-grid IQR to <10 ms with **0** off-grid 32nd flams.
+6. **Reduce polyphonic stems cleanly:** Suno's `.mid` files contain chords/octave doubles. Use a **pedal-aware dynamic-programming (DP) lead tracker** (`retro_chip_music/melody.py`, `hold_by="stem"`) instead of naive highest-note grabs so CH2 stays locked onto the true vocal/synth melody and never dips onto tapped pedal/accompaniment notes. Drop ghost notes under 50 ms.
+7. **Fallback when download quota is tight:** Demucs 4-stem separation + Basic Pitch/pyin fed into the same Melody v3 DP lead tracker + 16th-grid snapper (`v3g` path) still hits ~90% shippable quality when Suno MIDI downloads aren't spent.
+
+## 4. Arranging for the hardware (Expressive Melody v3 methodology)
+- **Read the driver first.** Know what the console driver supports (Quintra's expressive `music_fx.c` on `rcm/briar-expressive-driver` supports bit-7 articulation/retrigger, per-bar style & dynamics `#1568`, delayed CH2 vibrato on sustained notes, chiptune CH1 arpeggios/plucks, and the `#1459`/`#1503` CH4 drum kit).
+- **Enforce clear channel hierarchy (lead on top):**
+  - **CH2 (Lead):** Volume 15, bold **50% / 25% duty contrast** across sections, delayed vibrato on held notes, clean staccato/legato articulation. Verify per-channel RMS so **CH2 beats CH3 bass by +3 to +4.5 dB** (if bass is louder than lead, the hook vanishes).
+  - **CH1 (Harmony / Counter / Pedal):** Keep deliberately quieter and thinner (12.5% or 25% duty, decaying plucks or tight fast arpeggios) underneath CH2 so it adds motion and width without stealing the melody.
+  - **CH3 (Wave Bass):** Pulsing 8th-note or rhythmically articulated bass with a crisp gate (~7 frames on GBC) so notes punch and breathe instead of droning as a flat wall.
+  - **CH4 (Noise Drums):** Always preserve the tuned `#1459`/`#1503` kick/snare/hat kit and groove fidelity (target Drums F1 ≥ 0.99).
+- **Snap cleanly to the 16th grid (with cart clock compensation):** Measure exact BPM and phase offset against the console's frame rate (~59.7275 Hz on GB/GBC) so onsets land squarely on 16th-note rows with **0 odd-32nd flams**.
+- **Move phrases, not individual notes:** Shift each bar by whole octaves as one phrase before folding stray notes so melodic contour stays intact.
+- **Section dynamics & loop seam:** Keep `#1568` per-bar energy arc (intro hook → build → apex → clean loop seam) and verify Normal + LOW HP / frantic variants both pass without clipping or DC offset.
+
+### Channel limits
+| Target | Channel | Range / limits |
+|---|---|---|
+| GB/GBC | Pulse 1 (sweep), Pulse 2 | ~C3–C7 usable, A3–A6 comfortable; duty 12.5/25/50/75 |
+| GB/GBC | Wave | 32 × 4-bit samples; bass ~C2–C5 |
+| GB/GBC | Noise | drums only |
+| NES | Pulse ×2 | A1–C8; duty 12.5/25/50/75 |
+| NES | Triangle | ~A0–C7, no volume; bass |
+| NES | Noise / DPCM | drums; DPCM samples |
+| SNES | 8 BRR voices | 32 kHz, 64 KB ARAM shared with samples + echo |
+
+### Drivers / formats
+| Target | Options |
+|---|---|
+| GB/GBC | game's own engine, hUGEDriver (.uge), GBT Player, LSDj for sketching |
+| NES | FamiStudio (MIDI import), FamiTracker / 0CC, game's own engine |
+| SNES | AddmusicK (MML), N-SPC-based custom, tracker → SPC |
+
+## 5. Game Boy Legends Arranging Playbook (Hardware-Measured)
+Evidence: APU register writes captured with a headless SameBoy tracer (`~/projects/quintra-artifacts/suno-chip/gb-legends/gb-legends-playbook.md`) from **8 games** Carmelo owns: *Mega Man V*, *Final Fantasy Adventure*, *Penta Dragon*, *Ultima: Runes of Virtue*, *Castlevania: The Adventure*, *Zelda: Oracle of Ages*, *Super Mario Land*, and *Pokémon Green*. (1 frame = 1/59.7 s; a 16th note is ~6 frames at 150 BPM and ~7 frames at 125 BPM.)
+
+### 5.1 Channel roles (the "4-channel illusion")
+- Give each channel one clear job per section, and change jobs between sections:
+  - *Mega Man V* stage: CH2 lead, CH1 quiet 16th chord arpeggio, CH3 bass ostinato, CH4 drums.
+  - *Final Fantasy Adventure* title: CH2 lead, CH1 counter-line a 3rd–6th away, CH3 sustained bass, no drums.
+  - *Penta Dragon* attract: high melody against a moving inner line 1–2 octaves below.
+  - *Ultima ROV*: two pulses only, melody against broken chords.
+- **Echo (~8 frames):** Copy the lead onto the other pulse ~8 frames late (120–150 ms), 1–3 volume steps quieter, optionally with a different duty. *Penta Dragon* does this on its title screen; *Castlevania: The Adventure* does it through an entire stage loop (CH2 lead v11, CH1 echo v5). Use for lyrical/spacious passages or a driving loop that needs width.
+- **Doubling:** For a hook, play both pulses in near-unison with contrasting duties (*Castlevania* opening riff: CH2 25%, CH1 50%, 2–4 frames apart), or double one pulse with the wave channel (*Pokémon Green* title).
+- **Parallel motion:** Move both pulses in the same rhythm at parallel intervals — *FFA* uses 3rds–6ths, *Pokémon* title 4ths/5ths (brass-section punch), and *Oracle of Ages* 6ths/7ths offset by 1 frame for a chorus effect.
+- **Ostinato motor:** Let the accompaniment pulse carry a continuous fast figure (*MMV* 16th arp; *Oracle of Ages* 5-frame figure on CH2) while the other pulse holds a slow line or melody.
+- **Role swap:** Reassign channels between sections — in *Oracle of Ages*, a pulse takes the octave bass while CH3 moves to a middle voice; in *Penta Dragon*, CH1 moves from a low ostinato to the high melody.
+
+| Section type | Spare-pulse (CH1) job |
+|---|---|
+| Driving / boss | quiet 16th chord arp, or ~8-frame echo of the lead |
+| Lyrical / held melody | echo ~8 frames late, or parallel 3rds/6ths |
+| Hook / chorus | near-unison doubling with contrasting duty |
+| Bridge | independent counter-line, or gated pedal restriking one note |
+| Sparse verse | rests or sustained harmony notes |
+| Transition | scale run or rising arp fill |
+
+### 5.2 Duty-cycle grammar
+- Separate lead and harmony by duty as well as volume (*FFA* lead 50% / harmony 25%; *Castlevania* lead 12.5% / echo 25%).
+- Switch the lead's duty at section boundaries (*Castlevania* cycles 25% → 12.5% → 50%; *MMV* intro steps through all four settings).
+- *Super Mario Land* puts both pulses on 50% and separates them purely by volume and rhythm (lead v9, gated pedal v6).
+- **75% sounds identical to 25%**, so never treat it as a separate color.
+
+### 5.3 Envelopes & articulation
+- Never leave a pulse on flat sustain for a whole phrase. Use one articulation per role:
+  - plucks for arps;
+  - attack + decay with a mute gap before the next note for leads (*MMV*);
+  - rising swell for lyrical leads (*FFA*);
+  - two-stage attack: loud fast-decay chip, then same pitch retriggered softer (*Ultima ROV*).
+- Pedal or ostinato notes should be short and gated, muted between hits (*Super Mario Land* CH1).
+
+### 5.4 CH3 wave bass (and wave as harmony)
+- Keep CH3 moving in volume — three hardware-measured methods:
+  1. Toggle level between 100% and 50% (*MMV*).
+  2. Start each note at 100% and drop to 50% ~11–12 frames in — fake decay (*Castlevania*).
+  3. Swap between louder and quieter versions of the wave table every step without touching NR32 (*Oracle of Ages*).
+- Or gate bass notes with rests by muting between hits (*Penta Dragon*).
+- Bass motion: octave bounce (*Penta Dragon*, *Castlevania* E2/E3, D2/D3), oom-pah with low root + chord tone an octave-plus up (*Super Mario Land* C3/G4), root/fifth alternation (*Pokémon*), or stepwise ostinato (*MMV*, *Oracle of Ages*).
+- CH3 can also play harmony: a 3rd above the lead (*Super Mario Land* opening), a middle-voice double (*Pokémon* title), or a middle voice while a pulse plays bass (*Oracle of Ages*).
+- Keep one wave table per song unless a section deliberately changes color (or uses the *Oracle of Ages* loud/quiet pair).
+
+### 5.5 CH4 noise drums & stereo
+- Keep the `#1459`/`#1503` kit. Give each hit a defined length by writing a silent trigger after it (*Castlevania* cuts every hit to 1 frame).
+- Typical grooves: *MMV* 16th hats + backbeat snare; *Castlevania* hats/snare/downbeat per bar; *Super Mario Land* bright ticks + 1 accent/bar; *Pokémon* fast crescendo tick rolls + accents; *Oracle of Ages* soft, washy low-volume noise as texture.
+- Leave drums out of lyrical or title sections (*FFA*, *Ultima ROV*, *Oracle of Ages* last cue).
+- Optional width: pan noise hits left/right sparingly (*Super Mario Land*, *Castlevania*, *Pokémon*).
+
+### 5.6 Form, density & anti-patterns
+- Make intros and transitions eventful (duty changes, scale runs, role swaps) and keep main loops steady; let lead phrases end on held notes while accompaniment keeps moving (*MMV*); match loop-end pickup to loop-start.
+- **Anti-patterns to avoid:** all 4 channels sounding wall-to-wall with no rests/role changes; one static duty for the whole song or identical duty + volume on lead and harmony; flat-sustain pulses or flat ungated wave bass; literal block chords instead of arps/broken chords/parallel lines; harmony as loud as lead in the same register; constant drums in lyrical sections; 0–1 frame note-cut artifacts left in transcriptions.
+
+## 6. Reuse checklist
+1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
+2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
+3. Compensate MP3 lead-in (`+31.5 ms` on Suno MIDI), lock BPM + phase to the console's frame grid (0 off-grid 32nd flams), and run pedal-aware DP lead extraction (`melody.py`) for CH2 + section-appropriate CH1 role (arpeggio / 8-frame echo / doubling / parallel / pedal / rests) + volume-pulsed or octave/oom-pah CH3 wave bass + CH4 drum kit.
+4. Apply the GB Legends Playbook hooks: duty-cycle contrast & section-boundary swap, shaped envelopes (no flat sustain), CH3 volume motion, and boundary-only drum fills.
+5. Calibrate per-song loudness/dynamics (`calibrate_briar.py` pattern — calibrate only the target song without mutating other songs' calibration files).
+6. Run the `#1528` per-bar gate + per-channel RMS verification (`CH2 − CH3 ≥ +3 dB`, lead leaps ≥5th < 15% Demucs / < 8% Suno MIDI, stolen lower drops < 5%, drums F1 ≥ 0.99).
+7. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic, publish to the listening page (append only), verify HTTP 200 + MD5 match, and A/B before promoting into the ROM.
+
+## 7. Render & quality checklist
+- [ ] Hook is iconic within the first 4–8 bars and sits clearly upfront (**CH2 − CH3 ≥ +3 dB**).
+- [ ] Opens strong and escalates to an intense high (`#1568` bar dynamics); never peters out before the loop.
+- [ ] **0** off-grid odd-32nd flams; clean 16th-grid groove.
+- [ ] Published listening MP3s rendered via **SameBoy 16-bit** (not PyBoy 2.7.0 8-bit, which injects 60 Hz zero-sample clicks + 8-bit hiss).
+- [ ] Renders are **music only, no SFX**. Verify the mute actually worked: print the suppressed SFX count per render (`sfx_calls=0`, non-zero hooked/suppressed count).
+- [ ] Zero clipped samples and near-zero DC offset (`|dc| < 1e-3`).
+- [ ] Every channel in range and monophonic; no stuck notes; clean loop seam.
+- [ ] Hook checked against well-known themes.
+- [ ] Raw takes, prompt, generation count, and Suno credits/downloads spent logged in `meta.json` in the persistent artifacts dir.
