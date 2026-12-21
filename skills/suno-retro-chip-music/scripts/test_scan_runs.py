@@ -43,5 +43,15 @@ class TestSurvey(unittest.TestCase):
         self.assertIsNone(lost_motion(held, held))
 
 
+    def test_new_hold_and_shortened_render(self):
+        from scan_runs import compare
+        old = dict(motion=[5., 9.], seconds=23.)
+        new = dict(motion=[5.1, 9., 12.], seconds=22.)
+        self.assertEqual(compare(new, old, .1), dict(new_holds=[12.], truncated=True))
+        self.assertEqual(compare(old, old, .1), dict(new_holds=[], truncated=False))
+        with self.assertRaises(ValueError):
+            compare(old, {}, .1)
+
+
 if __name__ == '__main__':
     unittest.main()

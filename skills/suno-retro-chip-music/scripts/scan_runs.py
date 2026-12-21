@@ -92,6 +92,7 @@ def scan(source, render, bpm, offset=0., ratio=1., delay=0., slots=16):
             passages[-1]['end'] = stop
     passages.sort(key=lambda p: priority(p['worst']), reverse=True)
     return dict(seconds=round(duration, 2), candidates=len(windows),
+                motion=[w['motion_seconds'] for w in flags if w['motion_seconds'] is not None],
                 flags=[p['worst'] for p in passages],
                 ranges=[[p['start'], p['end']] for p in passages])
 
@@ -100,11 +101,29 @@ def priority(w):
     return (len(w['review']), w['weak'], w['source_db'] - w['render_db'])
 
 
+def compare(current, baseline, step):
+    """Keep known warnings visible and catch new holds before group merging."""
+    if 'motion' not in baseline:
+        raise ValueError('rescan the previous audio with this version')
+    return dict(new_holds=[t for t in current['motion']
+                           if not any(abs(t - old) <= step * 2 for old in baseline['motion'])],
+                truncated=current['seconds'] + step < baseline['seconds'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('manifest', help='JSON list of take/render pairs')
     parser.add_argument('--fail-on-review', action='store_true')
+    parser.add_argument('--baseline', help='previous scan JSON, same takes and tempos')
+    parser.add_argument('--fail-on-new', action='store_true',
+                        help='fail for new holds, missing tracks or shortened renders')
     args = parser.parse_args()
+    if args.fail_on_new and not args.baseline:
+        parser.error('--fail-on-new requires --baseline')
+    baseline = None
+    if args.baseline:
+        with open(args.baseline) as f:
+            baseline = json.load(f)
     with open(args.manifest) as f:
         tracks = json.load(f)
     if not tracks:
@@ -117,7 +136,15 @@ def main():
         result[name] = scan(entry['take'], entry['render'], entry['bpm'],
                             entry.get('offset', 0.), entry.get('ratio', 1.),
                             entry.get('delay', 0.))
+        if baseline is not None:
+            if name not in baseline:
+                parser.error(f'no baseline for {name}')
+            result[name].update(compare(result[name], baseline[name], 15 / entry['bpm']))
+    if baseline is not None and set(baseline) != set(result):
+        parser.error(f'missing tracks: {sorted(set(baseline) - set(result))}')
     print(json.dumps(result, indent=2))
+    if args.fail_on_new and any(row['new_holds'] or row['truncated'] for row in result.values()):
+        sys.exit(1)
     if args.fail_on_review and any(row['flags'] for row in result.values()):
         sys.exit(1)
 
