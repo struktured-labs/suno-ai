@@ -196,6 +196,10 @@ The first line compares target amplitudes at nearby time shifts in note slots. F
 
 Check the alignment first, since a frame of offset can move an attack across a window boundary. Repeat the comparison at nearby plausible offsets. Look for gain steps across bar lines before reducing individual velocities. Try extending the crest of a run into the next attack while keeping the surrounding notes detached. Listen across the transition and check the faster version separately. The measurements include accompaniment and cannot identify lead velocity on their own.
 
+For a repeated pattern, inspect the median pulse profile. The script divides each slot into 20 bins, takes the median level per bin across the run and reports its range and steepest rise. A rise at −20 ms means the largest increase occurred near the end of the preceding slot. Verify against the recording before moving any notes. When the profile is nearly flat, the reported rise is unreliable. Split the phrase wherever articulation changes.
+
+For example, Frost Wyrm around 1:03 has a connected pickup followed by very short synth notes. With about six console frames per sixteenth, a one-row lead followed by one row of rest restored the gaps. A quieter supporting pulse through the gap kept the mix from dropping out completely. Compare with the original at both tempos before reusing that gate elsewhere.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.

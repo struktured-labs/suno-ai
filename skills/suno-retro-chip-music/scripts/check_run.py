@@ -34,6 +34,25 @@ def measure(path, start, step, notes):
     return target / np.maximum(vectors.max(axis=1), 1e-10), vectors
 
 
+def pulse_profile(path, start, step, count):
+    """Fold the phrase into 20 bins per slot. Locate the steepest rise."""
+    with sf.SoundFile(path) as audio:
+        sr = audio.samplerate
+        first = round(start * sr)
+        frames = round(step * sr * count)
+        if first < 0 or first + frames > len(audio):
+            raise ValueError(f"run outside {path}")
+        audio.seek(first)
+        signal = audio.read(frames, always_2d=True).mean(axis=1)
+    band = butter(2, [340, min(3800, .45 * sr)], fs=sr, btype='bandpass', output='sos')
+    signal = sosfilt(band, signal)
+    edges = np.rint(np.linspace(0, frames, count * 20 + 1)).astype(int)
+    power = np.add.reduceat(signal ** 2, edges[:-1]) / np.diff(edges)
+    profile = np.median(10 * np.log10(power.reshape(count, 20) + 1e-12), axis=0)
+    index = int(np.argmax(profile - np.roll(profile, 1)))
+    return (index if index < 10 else index - 20) * step / 20, float(np.ptp(profile))
+
+
 def dynamics(path, start, step, count):
     """Compare relative accents and late vs early level in each note slot."""
     with sf.SoundFile(path) as audio:
@@ -83,6 +102,11 @@ def main():
         if shift == 0:
             reference = vectors
     print('Take mean relative amplitude by shift in slots', phases)
+    for path, start in ((args.take, args.start + args.offset),
+                        (args.previous, args.start), (args.candidate, args.start)):
+        rise, contrast = pulse_profile(path, start, args.step, len(args.notes))
+        print(path, f'median pulse contrast {contrast:.1f} dB, '
+              f'steepest rise near {rise * 1000:+.0f} ms relative to slot')
     source_accent, source_tail = dynamics(args.take, args.start + args.offset,
                                           args.step, len(args.notes))
     print(f'Take mean tail {source_tail.mean():+.2f} dB')
