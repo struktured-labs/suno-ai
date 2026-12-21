@@ -34,8 +34,7 @@ def measure(path, start, step, notes):
     return target / np.maximum(vectors.max(axis=1), 1e-10), vectors
 
 
-def pulse_profile(path, start, step, count):
-    """Fold the phrase into 20 bins per slot. Locate the steepest rise."""
+def filtered_run(path, start, step, count):
     with sf.SoundFile(path) as audio:
         sr = audio.samplerate
         first = round(start * sr)
@@ -46,7 +45,13 @@ def pulse_profile(path, start, step, count):
         signal = audio.read(frames, always_2d=True).mean(axis=1)
     band = butter(2, [340, min(3800, .45 * sr)], fs=sr, btype='bandpass', output='sos')
     signal = sosfilt(band, signal)
-    edges = np.rint(np.linspace(0, frames, count * 20 + 1)).astype(int)
+    return signal, sr
+
+
+def pulse_profile(path, start, step, count):
+    """Fold the phrase into 20 bins per slot. Locate the steepest rise."""
+    signal, _ = filtered_run(path, start, step, count)
+    edges = np.rint(np.linspace(0, len(signal), count * 20 + 1)).astype(int)
     power = np.add.reduceat(signal ** 2, edges[:-1]) / np.diff(edges)
     profile = np.median(10 * np.log10(power.reshape(count, 20) + 1e-12), axis=0)
     index = int(np.argmax(profile - np.roll(profile, 1)))
@@ -55,17 +60,7 @@ def pulse_profile(path, start, step, count):
 
 def dynamics(path, start, step, count):
     """Compare relative accents and late vs early level in each note slot."""
-    with sf.SoundFile(path) as audio:
-        sr = audio.samplerate
-        first = round(start * sr)
-        frames = round(step * sr * count)
-        if first < 0 or first + frames > len(audio):
-            raise ValueError(f"run outside {path}")
-        audio.seek(first)
-        signal = audio.read(frames, always_2d=True).mean(axis=1)
-    # Reduce bass and high percussion while keeping pulse fundamentals.
-    band = butter(2, [340, min(3800, .45 * sr)], fs=sr, btype='bandpass', output='sos')
-    signal = sosfilt(band, signal)
+    signal, sr = filtered_run(path, start, step, count)
 
     def level(lo, hi):
         values = []
