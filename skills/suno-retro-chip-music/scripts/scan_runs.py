@@ -1,0 +1,100 @@
+"""Find fast melodic runs that lose pitch changes or note separation in a render."""
+import argparse
+import json
+import sys
+
+import numpy as np
+import soundfile as sf
+
+from check_run import measure, pulse_profile
+
+
+def inspect(source, render, step, start, offset, ratio, delay, count):
+    # Use the same measurement window in both recordings, in musical time.
+    _, take = measure(source, offset + start, step, [60] * count)
+    _, cart = measure(render, delay + start * ratio, step * ratio, [60] * count)
+    # Limit the search to a melodic register. Lower octaves can be intentional.
+    melody = take[:, 60:89]
+    pitches = melody.argmax(axis=1) + 60
+    strongest = melody.max(axis=1)
+    confident = strongest >= .70 * np.maximum(take.max(axis=1), 1e-8)
+    moving = (np.diff(pitches) != 0) & confident[:-1] & confident[1:]
+    if moving.sum() < count // 2 or len(set(pitches[confident])) < 3:
+        return None
+    rows = np.arange(count)
+    present = np.maximum(cart[rows, pitches], cart[rows, pitches - 12])
+    present = np.maximum(present, cart[rows, np.minimum(pitches + 12, 88)] *
+                         (pitches <= 76))
+    weak = (present < .45 * np.maximum(cart.max(axis=1), 1e-8)) & confident
+    _, before = pulse_profile(source, offset + start, step, count)
+    _, after = pulse_profile(render, delay + start * ratio, step * ratio, count)
+    reasons = []
+    if weak.sum() >= count * .50:
+        reasons.append('weak pitches')
+    if before >= 10 and before - after > 7:
+        reasons.append('lost separation')
+    return dict(seconds=round(start, 2), weak=int(weak.sum()), slots=count,
+                source_db=round(before, 1), render_db=round(after, 1), review=reasons)
+
+
+def scan(source, render, bpm, offset=0., ratio=1., delay=0., slots=16):
+    if not (bpm > 0 and ratio > 0 and slots >= 8):
+        raise ValueError('positive tempo and duration ratio and at least eight slots required')
+    step = 15 / bpm
+    if min(step, step * ratio) < .05:
+        raise ValueError('slots must last at least 50 ms')
+    source_duration = sf.info(source).duration - offset
+    cart_duration = (sf.info(render).duration - delay) / ratio
+    duration = min(source_duration, cart_duration)
+    first = max(0, int(np.ceil(max(-offset, -delay / ratio) / step)))
+    windows = []
+    for i in range(first, int(duration / step + 1e-8) - slots + 1, slots // 2):
+        record = inspect(source, render, step, i * step, offset, ratio, delay, slots)
+        if record is not None:
+            windows.append(record)
+    flags = [w for w in windows if w['review']]
+    # Consolidate overlapping windows so the reviewer gets one cue per passage.
+    passages = []
+    for w in flags:
+        stop = round(w['seconds'] + slots * step, 2)
+        if not passages or w['seconds'] > passages[-1]['end'] + .01:
+            passages.append(dict(start=w['seconds'], end=stop, worst=w))
+        else:
+            old = passages[-1]['worst']
+            if priority(w) > priority(old):
+                passages[-1]['worst'] = w
+            passages[-1]['end'] = stop
+    passages.sort(key=lambda p: priority(p['worst']), reverse=True)
+    return dict(seconds=round(duration, 2), candidates=len(windows),
+                flags=[p['worst'] for p in passages],
+                ranges=[[p['start'], p['end']] for p in passages])
+
+
+def priority(w):
+    return (len(w['review']), w['weak'], w['source_db'] - w['render_db'])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('manifest', help='JSON list of take/render pairs')
+    parser.add_argument('--fail-on-review', action='store_true')
+    args = parser.parse_args()
+    with open(args.manifest) as f:
+        tracks = json.load(f)
+    if not tracks:
+        parser.error('empty manifest')
+    result = {}
+    for entry in tracks:
+        name = entry['slug']
+        if name in result:
+            raise ValueError(f'duplicate track {name}')
+        result[name] = scan(entry['take'], entry['render'], entry['bpm'],
+                            entry.get('offset', 0.), entry.get('ratio', 1.),
+                            entry.get('delay', 0.))
+    print(json.dumps(result, indent=2))
+    if args.fail_on_review and any(row['flags'] for row in result.values()):
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
