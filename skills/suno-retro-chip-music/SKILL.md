@@ -200,6 +200,17 @@ For a repeated pattern, inspect the median pulse profile. The script divides eac
 
 For example, Frost Wyrm around 1:03 has a connected pickup followed by very short synth notes. With about six console frames per sixteenth, a one-row lead followed by one row of rest restored the gaps. A quieter supporting pulse through the gap kept the mix from dropping out completely. Compare with the original at both tempos before reusing that gate elsewhere.
 
+### 5.9 Scan before asking for listening feedback
+
+Run `python scripts/scan_runs.py soundtrack.json > review.json` on every new set of full-loop captures. The input is a JSON list. Use a distinct slug for each tempo. Times are in seconds. Set `offset` to the take's row zero, `delay` to the render's measured row zero, and `ratio` to render duration divided by normal duration. The defaults are 0, 0 and 1. Use the actual tempo and measure offsets independently.
+
+```json
+[{"slug":"example","take":"take.wav","render":"normal.wav","bpm":150,"offset":0.36},
+ {"slug":"example_low","take":"take.wav","render":"fast.wav","bpm":150,"offset":0.36,"ratio":0.875}]
+```
+
+The scan searches overlapping groups of 16 sixteenths for changing upper pitches, allowing an octave shift. It groups neighboring flags and gives a priority timestamp per group. Review cases with both weak pitches and lost separation first. Use stems, note-offs and the focused check in §5.8 to confirm the octave, timing and articulation. Compare the same passages again after rendering. Check sudden attack jumps, long holds and loop boundaries separately. A drum or overtone can dominate a full mix. Sparse phrases, quiet inner voices and runs shorter than a window may escape detection. Zero candidates means no qualifying windows were found. Use `--fail-on-review` to return a nonzero exit status when review cues exist.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
