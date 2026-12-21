@@ -174,6 +174,24 @@ In Quintra's Sun Golem, the original CH2 score held F5 for 146 rows from row 204
 
 **Check vibrato in cents.** For pulse period `P = 2048 − register`, an upward excursion of `d` register steps bends by `1200 × log2(P / (P − d))` cents. A two-step bend at P=84 is about 42 cents. For a restrained delayed vibrato, try ±2 steps at P ≥ 176, ±1 at 88–175 and a straight tone below 88. Check the highest sustained note and the octave below it.
 
+### 5.8 Check fast runs against the take
+
+A high lead score can hide a lost arpeggio when the saved reference and arranger share a pitch tracker. Look for eight or more consecutive sixteenth-note attacks spanning at least three pitches in a melodic stem. Compare the strongest velocity layer with both pulse channels. Flag sustained notes, missing retriggers and jumps between loud and quiet channels for review. Check repeated figures separately.
+
+1. Write down the pitches from the stem and check them against the full recording. A loud octave or fifth may be a harmonic. Check the preceding pickup and the return to the next chord.
+2. Test local timing. At eight rows per beat a sixteenth lasts two rows, or `15 / BPM` seconds. Check nearby offsets against audible attacks. An export can be early in one phrase even when the downbeat is right. Keep the rest of the song aligned.
+3. Try one pulse for the complete figure and sparse quieter support on the other. For six frames per note, audition a five-frame gate. Check the faster boss tempo for swallowed attacks. Preserve bass and drum timing, then recheck attack jumps over the full loop.
+4. Compare full emulator captures against the same take. Keep the frozen reference and report any gate failures separately.
+
+From this skill directory, with NumPy and SoundFile installed, this example checks eight sixteenths at 150 BPM. Use the actual row-zero offset for an untrimmed take. Both renders should start at row zero.
+
+```sh
+python scripts/check_run.py take.wav previous.wav candidate.wav \
+  --offset 0.536 --start 58.91 --step 0.1 --notes 59 66 71 75 66 71 75 78
+```
+
+The first line compares target amplitudes at nearby time shifts in note slots. For each render, the tool averages the target pitch amplitude relative to the strongest pitch in each slot and compares the full pitch spectrum with the take at the supplied start. Weak slots fall below half the strongest amplitude. This is a listening aid for MIDI 48–88. Bass, overtones and simultaneous voices can affect both measures. Verify attacks independently and listen at matched levels before committing a transcription.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
