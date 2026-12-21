@@ -9,6 +9,27 @@ import soundfile as sf
 from check_run import measure, pulse_profile
 
 
+def lost_motion(take, cart):
+    """Find short moving figures covered by a sustained upper voice."""
+    source = take[:, 60:89]
+    target = cart[:, 60:89]
+    melody = source.argmax(axis=1) + 60
+    rendered = target.argmax(axis=1) + 60
+    clear = source.max(axis=1) >= .45 * np.maximum(take.max(axis=1), 1e-8)
+    best, strength = None, 0
+    for i in range(len(take) - 7):
+        a = melody[i:i + 8]
+        b = rendered[i:i + 8]
+        if (clear[i:i + 8].sum() >= 6 and len(set(a)) >= 3
+                and np.count_nonzero(np.diff(a)) >= 6
+                and np.count_nonzero(np.diff(b)) <= 2
+                and np.count_nonzero(a % 12 == b % 12) <= 3):
+            score = clear[i:i + 8].sum() + np.count_nonzero(np.diff(a))
+            if score > strength:
+                best, strength = i, score
+    return best
+
+
 def inspect(source, render, step, start, offset, ratio, delay, count):
     # Use the same measurement window in both recordings, in musical time.
     _, take = measure(source, offset + start, step, [60] * count)
@@ -19,7 +40,8 @@ def inspect(source, render, step, start, offset, ratio, delay, count):
     strongest = melody.max(axis=1)
     confident = strongest >= .70 * np.maximum(take.max(axis=1), 1e-8)
     moving = (np.diff(pitches) != 0) & confident[:-1] & confident[1:]
-    if moving.sum() < count // 2 or len(set(pitches[confident])) < 3:
+    motion = lost_motion(take, cart)
+    if motion is None and (moving.sum() < count // 2 or len(set(pitches[confident])) < 3):
         return None
     rows = np.arange(count)
     present = np.maximum(cart[rows, pitches], cart[rows, pitches - 12])
@@ -33,7 +55,11 @@ def inspect(source, render, step, start, offset, ratio, delay, count):
         reasons.append('weak pitches')
     if before >= 10 and before - after > 7:
         reasons.append('lost separation')
-    return dict(seconds=round(start, 2), weak=int(weak.sum()), slots=count,
+    if motion is not None:
+        reasons.append('held over moving phrase')
+    return dict(seconds=round(start, 2),
+                motion_seconds=None if motion is None else round(start + motion * step, 2),
+                weak=int(weak.sum()), slots=count,
                 source_db=round(before, 1), render_db=round(after, 1), review=reasons)
 
 

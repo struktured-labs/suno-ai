@@ -27,7 +27,20 @@ class TestSurvey(unittest.TestCase):
             self.assertFalse(result['flags'])
             sf.write(dst, run([72] * 16, 1.), 16000)
             result = scan(src, dst, 150, offset=.1)
-            self.assertEqual(result['flags'][0]['review'], ['weak pitches', 'lost separation'])
+            self.assertEqual(result['flags'][0]['review'], ['weak pitches', 'lost separation', 'held over moving phrase'])
+
+
+    def test_short_figure_over_louder_bass(self):
+        from scan_runs import lost_motion
+        src = np.zeros((16, 89))
+        src[:, 48] = 1.
+        src[:, 72] = .4
+        src[np.arange(4, 12), [84, 66, 73, 78] * 2] = .6
+        held = np.zeros_like(src)
+        held[:, 73] = 1.
+        self.assertEqual(lost_motion(src, held), 4)
+        self.assertIsNone(lost_motion(src, src))
+        self.assertIsNone(lost_motion(held, held))
 
 
 if __name__ == '__main__':
