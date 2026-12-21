@@ -183,7 +183,7 @@ A high lead score can hide a lost arpeggio when the saved reference and arranger
 3. Try one pulse for the complete figure and sparse quieter support on the other. For six frames per note, audition a five-frame gate. Check the faster boss tempo for swallowed attacks. Preserve bass and drum timing, then recheck attack jumps over the full loop.
 4. Compare full emulator captures against the same take. Keep the frozen reference and report any gate failures separately.
 
-From this skill directory, with NumPy and SoundFile installed, this example checks eight sixteenths at 150 BPM. Use the actual row-zero offset for an untrimmed take. Both renders should start at row zero.
+From this skill directory, with NumPy, SciPy and SoundFile installed, this example checks eight sixteenths at 150 BPM. Use the actual row-zero offset for an untrimmed take. Both renders should start at row zero.
 
 ```sh
 python scripts/check_run.py take.wav previous.wav candidate.wav \
@@ -191,6 +191,10 @@ python scripts/check_run.py take.wav previous.wav candidate.wav \
 ```
 
 The first line compares target amplitudes at nearby time shifts in note slots. For each render, the tool averages the target pitch amplitude relative to the strongest pitch in each slot and compares the full pitch spectrum with the take at the supplied start. Weak slots fall below half the strongest amplitude. This is a listening aid for MIDI 48–88. Bass, overtones and simultaneous voices can affect both measures. Verify attacks independently and listen at matched levels before committing a transcription.
+
+**Shape a run after its pitches are right.** Compare the relative accents of individual notes and how far each note fades. The script filters the full mix to 340–3800 Hz, measures each slot’s level over its first 2–75% relative to the phrase mean, and compares late (60–85%) with early (15–50%) level in dB. A negative tail means the sound fades. MAE is the mean absolute difference from the take across slots. Check both the average fade and the individual errors. A good average can hide alternating gaps and long notes.
+
+Check the alignment first, since a frame of offset can move an attack across a window boundary. Repeat the comparison at nearby plausible offsets. Look for gain steps across bar lines before reducing individual velocities. Try extending the crest of a run into the next attack while keeping the surrounding notes detached. Listen across the transition and check the faster version separately. The measurements include accompaniment and cannot identify lead velocity on their own.
 
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
