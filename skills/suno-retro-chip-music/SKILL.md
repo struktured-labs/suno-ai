@@ -213,19 +213,54 @@ The scan searches overlapping groups of 16 sixteenths for changing upper pitches
 
 Before release run `python scripts/scan_runs.py candidate.json --baseline previous-scan.json --fail-on-new > release-review.json`. Generate the baseline from the previous audio with the same script, source takes, offsets, tempos and slug set. Keep each speed separate. This blocks new holds, missing tracks and shortened renders. Inspect `motion` for existing suspects even when the comparison passes. Always recheck reviewed phrases against the source. Do not refresh the baseline until those checks pass.
 
+### 5.10 Verify the audio after the envelope decays
+
+Compare the source mix, pitched stems and rendered audio across the entire loop. Cross-correlate each decoded audio stem against the mix near the start, middle and end. Record the lag with its sign. Mire Sovereign needed the synth sampled 64 ms earlier than the original mix and 76 ms earlier near the end. Measure each song individually. MIDI lead-in and decoded audio lag are separate quantities.
+
+Capture the pulse channels in isolation at both gameplay speeds. On the Quintra render host use NR51 mask `0x21` and map each frame-log song row to the corresponding sample range. Compare the same score rows at normal and accelerated playback. An encoded hold can outlive the envelope or gate. Flag contiguous spans of at least 320 ms of score time where the combined pulses fall below −60 dBFS RMS and a melodic stem stays above both −44 dBFS and 11.25 dB below its 90th-percentile row level. Use these as review thresholds. Check bass-only breaks, tails and intentional rests by ear before adding notes. Repeat after changing bar gain.
+
+Count reference attacks once per played onset, with pulse and bass coverage reported separately. Check the full mix in sections against the original, including fast alternating notes inside a longer transcribed hold. Report the denominator and frequency range for pitch comparisons. A dominant harmonic can win the pitch test even when a different note sounds right. Save an aligned A/B player and compare at equal perceived loudness before release.
+
+### 5.11 Separate attack jumps from pitch errors
+
+Measure each lead attack twice, in the isolated channel and in the complete mix. At 48 kHz use K-weighted mean-square level over 2.5–37.5 ms after the trigger and compare adjacent attacks. Check large jumps at bar boundaries against changes in duty, gain, soft flags and concurrent drum hits. Keep intentional accents. Smooth the score controls first and verify both speeds in the engine. Recheck previously reviewed onsets after changing ties or adding a turnaround. A zero-gain final bar can hide the entire new phrase.
+
+For a suspect pitch compare the emitted code, the hardware period and the recorded fundamental. Check the period of a few intact cycles when a fast decay confuses the FFT. Separately check whether the score follows the source. Require agreement over the note duration between the full mix and an aligned melodic stem before moving a note by a semitone. Review octave doubles together. Treat harmony, slides and passing notes as musical decisions. Record timestamped changes and preserve a level-matched comparison.
+
+### 5.12 Check for triplets and tempo drift
+
+Measure recurring attack intervals in windows across the whole take before choosing a subdivision. For Hexa Dragmar’s second Last Testament take, the short pulse moved from about 105 to 100 ms. Strong accents recurred every three pulses. Confirm the accents with separated drums and check the phase against the synth. Forcing those notes to alternating positions on a straight sixteenth grid creates uneven gaps.
+
+For a variable tempo score, store cumulative target times, derive the duration of each group and preserve fractional frame carry between groups. Time a partial first note separately. Verify both speeds by comparing each row and the initial rows after the loop against the score. If the song crosses banks, check the notes on both sides of the seam, then play through the handoff in the emulator. Keep the source and the two console recordings synchronized by song position in the comparison player.
+
+### 5.13 Check groove and short answers before release
+
+1. Align the drum and bass stems independently (§5.10). Compare the strongest kick, snare and hat onsets against the CH4 events and the rendered transients in every section. Count missed beats and measure signed offsets in subdivisions. Check empty drum bars against the stem. A perfect event match between IR and ROM can reproduce a transcription error. In Mire Sovereign the kick came two sixteenths late around 0:39 and the score dropped an earlier stretch of drums. Keep the backbeat when simultaneous hits compete for CH4.
+2. Compare the bass roots, retriggers, rests and pickups against the bass stem. For an underpowered refrain, compare 50–200 Hz, 240–550 Hz and 550–1200 Hz in the source and old and new renders over the same bars. These ranges overlap the instruments' harmonics. Confirm with isolated channels. Try holding the lead through an apparent octave flicker and giving the lower answer to CH1. Recheck each reprise and the low-health version.
+3. Supplement the longer run scan with sliding four-note windows on the fitted subdivision. Flag three or more distinct pitch classes with a change at each step in the original and fewer than three pulse attacks in the score. Check the aligned pitched stems, the duration of each peak, octave doubles and bass harmonics. Also check sustained upper tones while CH1 is free. Preserve strong existing parts and record confirmed additions as expected row and pitch pairs in the game's regression tests.
+4. Measure isolated and combined attacks before and after edits. For the Quintra comparison, export a NumPy integer matrix with one row per driver step in CH2, CH1, CH3, CH4 order, including any banked coda. Supply the matching one-loop sbhost log, full mix and stereo pulse capture at the same speed. The frame log must start at song row 1 and end on the next row 1. Use the same timing for both captures and verify their alignment. Run once per speed and revision with NumPy and SoundFile installed.
+
+   ```sh
+   python scripts/check_attacks.py score.npy mix.frames.csv mix.mp3 pulses.wav > attacks.json
+   ```
+
+   This reproduces the unweighted 3–35 ms comparison. Keep it separate from the K-weighted listening check in §5.11. The report lists isolated attacks below −60 dBFS and adjacent attacks less than 350 ms apart with a change above 5 dB in either recording. Check the signed changes and the previous and current drum codes. A kick can move the whole mix by 5 dB while the lead stays level. For genuine jumps across occupied bars, try reducing the bar gain difference in small steps. Preserve intentional silence, accents and section changes. Compare the same passages after rendering again.
+
+5. Report the number of attacks checked, remaining flags per song and timestamps for listening. Distinguish source coverage, correct playback of written notes and audibility in the complete mix. Verify the published comparison uses the selected take, including any remakes. Keep the earlier arrangement available and match musical position when switching speeds.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
-3. Compensate MP3 lead-in (`+31.5 ms` on Suno MIDI), lock BPM + phase to the console's frame grid (0 off-grid 32nd flams), and run pedal-aware DP lead extraction (`melody.py`) for CH2 + section-appropriate CH1 role (arpeggio / 8-frame echo / doubling / parallel / pedal / rests) + volume-pulsed or octave/oom-pah CH3 wave bass + CH4 drum kit.
+3. Compensate MP3 lead-in (`+31.5 ms` on Suno MIDI), fit the subdivision and cumulative frame timing (§5.12), and run pedal-aware DP lead extraction (`melody.py`) for CH2 + section-appropriate CH1 role (arpeggio / 8-frame echo / doubling / parallel / pedal / rests) + volume-pulsed or octave/oom-pah CH3 wave bass + CH4 drum kit.
 4. Apply the GB Legends Playbook hooks: duty-cycle contrast & section-boundary swap, shaped envelopes (no flat sustain), CH3 volume motion, and boundary-only drum fills.
 5. Calibrate per-song loudness/dynamics (`calibrate_briar.py` pattern — calibrate only the target song without mutating other songs' calibration files).
 6. Run the `#1528` per-bar gate + per-channel RMS verification (`CH2 − CH3 ≥ +3 dB`, lead leaps ≥5th < 15% Demucs / < 8% Suno MIDI, stolen lower drops < 5%, drums F1 ≥ 0.99).
-7. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic. Run the aligned listening pass in §5.7 before promoting into the ROM. For an authorized listening-page release, append the new version and verify HTTP 200 + MD5 match.
+7. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic. Run the aligned listening and source checks in §§5.7–5.13 before promoting into the ROM. For an authorized listening-page release, append the new version and verify HTTP 200 + MD5 match.
 
 ## 7. Render & quality checklist
 - [ ] Hook is iconic within the first 4–8 bars and sits clearly upfront (**CH2 − CH3 ≥ +3 dB**).
 - [ ] Opens strong and escalates to an intense high (`#1568` bar dynamics); never peters out before the loop.
-- [ ] **0** off-grid odd-32nd flams; clean 16th-grid groove.
+- [ ] Check attacks against the fitted straight, swung or triplet grid across the entire loop and review unintended flams.
 - [ ] Published listening MP3s rendered via **SameBoy 16-bit** (not PyBoy 2.7.0 8-bit, which injects 60 Hz zero-sample clicks + 8-bit hiss).
 - [ ] Renders are **music only, no SFX**. For a dedicated music-only ROM verify the render entry point omits gameplay and SFX. For a gameplay capture, exercise a known cue and verify a nonzero suppressed count with zero audible SFX.
 - [ ] Zero clipped samples and near-zero DC offset (`|dc| < 1e-3`).
