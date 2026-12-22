@@ -248,6 +248,46 @@ For a variable tempo score, store cumulative target times, derive the duration o
 
 5. Report the number of attacks checked, remaining flags per song and timestamps for listening. Distinguish source coverage, correct playback of written notes and audibility in the complete mix. Verify the published comparison uses the selected take, including any remakes. Keep the earlier arrangement available and match musical position when switching speeds.
 
+### 5.14 Sweep the full soundtrack for broken phrases and drum dropouts
+
+Run this after §5.13, even if all individual note checks pass. Use NumPy, SciPy and SoundFile. Make one manifest entry for every boss or cue. Capture one entire loop for each version, with the same build, speed, boot frame, start and sample trim for all three recordings. Use an sbhost frame log as in §5.13. Verify the isolated captures have the same row transitions as the mix. For Quintra the masks are NR51 0x21 (left lead, right counter) and 0x48 (left bass, right kit). Confirm routing before interpreting silence.
+
+Example manifest for one cue, with paths relative to the command's working directory.
+
+```json
+[{
+  "slug": "boss",
+  "score": "boss.npy",
+  "take": "source.wav",
+  "offset": 0.0,
+  "drums": "drums.wav",
+  "drum_offset": 0.0,
+  "step": 2,
+  "bar_slots": 16,
+  "versions": {
+    "normal": {"frames":"normal.csv", "mix":"normal.wav", "pulses":"p.wav", "rhythm":"r.wav"},
+    "low": {"frames":"low.csv", "mix":"low.wav", "pulses":"p-low.wav", "rhythm":"r-low.wav"}
+  }
+}]
+```
+
+- Use the four-column integer score from §5.13. A slot spans `step` driver rows. For Hexa's triplets use one row per slot and 12 slots per bar. Always include normal speed. Include every gameplay variant under a unique key. Check the input list against the expected catalog before saving a baseline.
+- Both offsets are absolute seconds into their respective files at normal row zero. A positive drum offset samples later in the stem. Estimate the difference by cross-correlating several separated sections against the take. Use the median only for stable alignment. For drift, align the stem to the score clock first. Avoid peak matches displaced by a whole beat. Use the chosen remake for every stem.
+- Strongly prefer adding `"stem":"melodic.npy"` to each entry. Supply a nonnegative matrix with one row per score row and columns indexed by MIDI pitch 0–91 or higher. Sample the aligned melodic stems over each subdivision, taking the maximum linear spectral amplitude at each pitch across synth, keys, guitar and brass. Without this optional file, bass overtones in the full mix can look like a missing melody. Check any flagged rest against isolated stems.
+- The scanner compares 8, 16 and 32 slots, samples the mix on each version's actual clock, and allows ±4 slots in the source for harmonic matching. Inspect large offsets separately. It flags a weak match in both pitch-class content and timing, sustained pulse loss under active melody, and excess register jumps. Adjacent windows overlap. Group related flags by time, retain both speed timestamps, then switch between the original and capture with a few seconds of lead-in. Avoid counting overlapping windows as distinct errors.
+- For CH4 compare three things separately. Check the stem during score gaps of at least 500 ms, distinguish total rests from missing kick/snare under other kit pieces, and measure the isolated channel after each written hit. The detector excludes the first 100 ms and final 60 ms of each rest. It flags a stem above 65% of its 90th-percentile envelope for over 10% of the interior. A `quiet_hit` is below −60 dBFS for the row. Decay from a previous hit can hide a missed trigger. Confirm ambiguous cases with register writes. For audible hits buried under pulses compare relative levels and beat accents before raising the whole kit. Check transitions, deliberate breaks and truncated source tails manually.
+
+```sh
+python scripts/scan_cohesion.py songs.json > before.json
+# Re-render and update the recording paths in songs.json.
+python scripts/scan_cohesion.py songs.json --baseline before.json --fail-on-new > after.json
+python scripts/pick_highlights.py songs.json > highlights.json
+```
+
+The baseline compares exact row intervals, flag type and speed. A missing track or changed version list, score length, subdivision or stem coverage invalidates comparison. Recheck the mix whenever an interval moves or a note is restored. A clean comparison can still contain existing flags.
+
+For a listening page, audition the top candidates per song. The arpeggio score rewards fast figures spanning three to five pitch classes. The hook score rewards a repeated contour, a clear lead and varied note lengths. Skip weak matches. Cut at musical boundaries, keeping the selected phrase aligned in Suno, GBC and low-health audio. Test continuous playback, source switching and jumping back to the same position in the full track.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
@@ -255,7 +295,7 @@ For a variable tempo score, store cumulative target times, derive the duration o
 4. Apply the GB Legends Playbook hooks: duty-cycle contrast & section-boundary swap, shaped envelopes (no flat sustain), CH3 volume motion, and boundary-only drum fills.
 5. Calibrate per-song loudness/dynamics (`calibrate_briar.py` pattern — calibrate only the target song without mutating other songs' calibration files).
 6. Run the `#1528` per-bar gate + per-channel RMS verification (`CH2 − CH3 ≥ +3 dB`, lead leaps ≥5th < 15% Demucs / < 8% Suno MIDI, stolen lower drops < 5%, drums F1 ≥ 0.99).
-7. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic. Run the aligned listening and source checks in §§5.7–5.13 before promoting into the ROM. For an authorized listening-page release, append the new version and verify HTTP 200 + MD5 match.
+7. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic. Run the aligned listening and source checks in §§5.7–5.14 before promoting into the ROM. For an authorized listening-page release, append the new version and verify HTTP 200 + MD5 match.
 
 ## 7. Render & quality checklist
 - [ ] Hook is iconic within the first 4–8 bars and sits clearly upfront (**CH2 − CH3 ≥ +3 dB**).
