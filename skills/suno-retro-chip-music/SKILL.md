@@ -213,6 +213,26 @@ The scan searches overlapping groups of 16 sixteenths for changing upper pitches
 
 Before release run `python scripts/scan_runs.py candidate.json --baseline previous-scan.json --fail-on-new > release-review.json`. Generate the baseline from the previous audio with the same script, source takes, offsets, tempos and slug set. Keep each speed separate. This blocks new holds, missing tracks and shortened renders. Inspect `motion` for existing suspects even when the comparison passes. Always recheck reviewed phrases against the source. Do not refresh the baseline until those checks pass.
 
+### 5.10 Verify the audio after the envelope decays
+
+Compare the source mix, pitched stems and rendered audio across the entire loop. Cross-correlate each decoded audio stem against the mix near the start, middle and end. Record the lag with its sign. Mire Sovereign needed the synth sampled 64 ms earlier than the original mix and 76 ms earlier near the end. Measure each song individually. MIDI lead-in and decoded audio lag are separate quantities.
+
+Capture the pulse channels in isolation at both gameplay speeds. On the Quintra render host use NR51 mask `0x21` and map each frame-log song row to the corresponding sample range. Compare the same score rows at normal and accelerated playback. An encoded hold can outlive the envelope or gate. Flag contiguous spans of at least 320 ms of score time where the combined pulses fall below −60 dBFS RMS and a melodic stem stays above both −44 dBFS and 11.25 dB below its 90th-percentile row level. Use these as review thresholds. Check bass-only breaks, tails and intentional rests by ear before adding notes. Repeat after changing bar gain.
+
+Count reference attacks once per played onset, with pulse and bass coverage reported separately. Check the full mix in sections against the original, including fast alternating notes inside a longer transcribed hold. Report the denominator and frequency range for pitch comparisons. A dominant harmonic can win the pitch test even when a different note sounds right. Save an aligned A/B player and compare at equal perceived loudness before release.
+
+### 5.11 Separate attack jumps from pitch errors
+
+Measure each lead attack twice, in the isolated channel and in the complete mix. At 48 kHz use K-weighted mean-square level over 2.5–37.5 ms after the trigger and compare adjacent attacks. Check large jumps at bar boundaries against changes in duty, gain, soft flags and concurrent drum hits. Keep intentional accents. Smooth the score controls first and verify both speeds in the engine. Recheck previously reviewed onsets after changing ties or adding a turnaround. A zero-gain final bar can hide the entire new phrase.
+
+For a suspect pitch compare the emitted code, the hardware period and the recorded fundamental. Check the period of a few intact cycles when a fast decay confuses the FFT. Separately check whether the score follows the source. Require agreement over the note duration between the full mix and an aligned melodic stem before moving a note by a semitone. Review octave doubles together. Treat harmony, slides and passing notes as musical decisions. Record timestamped changes and preserve a level-matched comparison.
+
+### 5.12 Check for triplets and tempo drift
+
+Measure recurring attack intervals in windows across the whole take before choosing a subdivision. For Hexa Dragmar’s second Last Testament take, the short pulse moved from about 105 to 100 ms. Strong accents recurred every three pulses. Confirm the accents with separated drums and check the phase against the synth. Forcing those notes to alternating positions on a straight sixteenth grid creates uneven gaps.
+
+For a variable tempo score, store cumulative target times, derive the duration of each group and preserve fractional frame carry between groups. Time a partial first note separately. Verify both speeds by comparing each row and the initial rows after the loop against the score. If the song crosses banks, check the notes on both sides of the seam, then play through the handoff in the emulator. Keep the source and the two console recordings synchronized by song position in the comparison player.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
