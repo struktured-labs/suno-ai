@@ -79,6 +79,21 @@ Pilot result (Dec 16, 2026): the prompt held tempo and minor key in all 8 takes,
 - **Move phrases, not individual notes:** Shift each bar by whole octaves as one phrase before folding stray notes so melodic contour stays intact.
 - **Section dynamics & loop seam:** Keep `#1568` per-bar energy arc (intro hook → build → apex → clean loop seam) and verify Normal + LOW HP / frantic variants both pass without clipping or DC offset.
 
+### Upstream arranger rules (sustain, per-note dynamics, CH1 flavor)
+Apply these three rules while writing the score, before the listening checks in §§5.7–5.14.
+
+- **Audio-guided sustain recovery & duration-aware envelopes (preventing note truncation):**
+  - Cross-reference Suno MIDI note-offs on sustained synth, brass, guitar and string parts against the aligned audio stem's RMS energy tail. Compensate per-stem lag per §5.10, then hold the programmed gate until that stem's energy actually falls. Raw note-offs on these parts often arrive early.
+  - Keep a sustained CH2 lead phrase locked through stray grace notes, ornaments and chord-tone blips so they cannot steal the channel mid-hold.
+  - Select envelope decay pace and sustain encoding from note duration. On notes longer than two beats, use a slower decay or a held/swell envelope so audible sound lasts the full programmed gate (audible-time estimate in §5.7: `start_volume × pace / 64` seconds). On fast 16th-note runs, keep crisp plucks.
+- **Per-note velocity mapping into hardware pulse volume & articulation (fixing flat or jumpy dynamics):**
+  - Map each Suno MIDI velocity together with the local aligned stem RMS into per-note pulse initial volume (`NR12`/`NR22`, 0–15) and the decay pace or soft-accent flags the target driver supports. Keep `#1568` as the bar-level energy arc and overlay these per-note values on top of it.
+  - Smooth `#1568` gain across barlines so inner-bar ghost notes, syncopated accents and phrase crescendos land without jumps greater than 5 dB at the bar boundary (§5.11).
+  - Emit per-note dynamics only when the emitter, driver and gate decoder agree on the encoding (§5.7).
+- **Bar-by-bar multi-stem salience & explicit CH1 flavor allocation (preserving flavor accompaniments):**
+  - Score every available Suno melodic stem (synth, keys, guitar, brass, strings, arps, backing lines) bar by bar for melodic and rhythmic salience: counter-melody, signature arpeggio, call-and-response answer, chordal motion.
+  - Assign CH1 in each section to the highest-salience non-lead flavor stem at arrangement time. Separate CH1 from CH2 by duty cycle, register and volume so CH2 stays ≥ +3 dB upfront over CH3 without masking the lead.
+
 ### Channel limits
 | Target | Channel | Range / limits |
 |---|---|---|
@@ -292,14 +307,18 @@ For a listening page, audition the top candidates per song. The arpeggio score r
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
 3. Compensate MP3 lead-in (`+31.5 ms` on Suno MIDI), fit the subdivision and cumulative frame timing (§5.12), and run pedal-aware DP lead extraction (`melody.py`) for CH2 + section-appropriate CH1 role (arpeggio / 8-frame echo / doubling / parallel / pedal / rests) + volume-pulsed or octave/oom-pah CH3 wave bass + CH4 drum kit.
-4. Apply the GB Legends Playbook hooks: duty-cycle contrast & section-boundary swap, shaped envelopes (no flat sustain), CH3 volume motion, and boundary-only drum fills.
-5. Calibrate per-song loudness/dynamics (`calibrate_briar.py` pattern — calibrate only the target song without mutating other songs' calibration files).
-6. Run the `#1528` per-bar gate + per-channel RMS verification (`CH2 − CH3 ≥ +3 dB`, lead leaps ≥5th < 15% Demucs / < 8% Suno MIDI, stolen lower drops < 5%, drums F1 ≥ 0.99).
-7. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic. Run the aligned listening and source checks in §§5.7–5.14 before promoting into the ROM. For an authorized listening-page release, append the new version and verify HTTP 200 + MD5 match.
+4. Apply the upstream arranger rules in §4: recover sustained note-offs from aligned stem RMS (§5.10), map per-note velocity + local RMS into pulse volume and articulation, and assign CH1 per bar to the highest-salience non-lead flavor stem.
+5. Apply the GB Legends Playbook hooks: duty-cycle contrast & section-boundary swap, shaped envelopes (no flat sustain), CH3 volume motion, and boundary-only drum fills.
+6. Calibrate per-song loudness/dynamics (`calibrate_briar.py` pattern — calibrate only the target song without mutating other songs' calibration files).
+7. Run the `#1528` per-bar gate + per-channel RMS verification (`CH2 − CH3 ≥ +3 dB`, lead leaps ≥5th < 15% Demucs / < 8% Suno MIDI, stolen lower drops < 5%, drums F1 ≥ 0.99).
+8. **Render listening MP3s through SameBoy 16-bit** (`~/projects/quintra-artifacts/suno-chip/briar-suno-midi/sameboy-ab/sbhost`, never PyBoy 8-bit), Normal + LOW HP / frantic. Run the aligned listening and source checks in §§5.7–5.14 before promoting into the ROM. For an authorized listening-page release, append the new version and verify HTTP 200 + MD5 match.
 
 ## 7. Render & quality checklist
 - [ ] Hook is iconic within the first 4–8 bars and sits clearly upfront (**CH2 − CH3 ≥ +3 dB**).
 - [ ] Opens strong and escalates to an intense high (`#1568` bar dynamics); never peters out before the loop.
+- [ ] Sustained synth/brass/guitar/string notes follow the aligned stem RMS tail (§4 upstream arranger rules, §5.10 lag), and long holds (>2 beats) keep a slower decay or held/swell envelope so the audible gate matches the programmed duration.
+- [ ] Per-note pulse volume (`NR12`/`NR22`) and articulation follow MIDI velocity + local stem RMS; bar-boundary gain jumps stay ≤ 5 dB.
+- [ ] CH1 carries the highest-salience non-lead flavor stem in each section (counter-melody, signature arp, answer, or chordal motion), separated from CH2 by duty, register and volume.
 - [ ] Check attacks against the fitted straight, swung or triplet grid across the entire loop and review unintended flams.
 - [ ] Published listening MP3s rendered via **SameBoy 16-bit** (not PyBoy 2.7.0 8-bit, which injects 60 Hz zero-sample clicks + 8-bit hiss).
 - [ ] Renders are **music only, no SFX**. For a dedicated music-only ROM verify the render entry point omits gameplay and SFX. For a gameplay capture, exercise a known cue and verify a nonzero suppressed count with zero audible SFX.
