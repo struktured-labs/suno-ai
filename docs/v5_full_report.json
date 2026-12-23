@@ -1,0 +1,2544 @@
+{
+  "05-mire-sovereign": {
+    "title": "Mire Sovereign (Boss 5)",
+    "slug": "mire_sovereign",
+    "dir_slug": "05-mire-sovereign",
+    "track": 13,
+    "slot": 4,
+    "rows": 2720,
+    "bars": 85,
+    "duration_s": 136.972,
+    "t0_trim_s": 0.2124,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2720,
+      "frames": 8180,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 136.972,
+      "rms_db": -23.48,
+      "peak_db": -7.91,
+      "dc": -1.53e-05,
+      "clipped": 0,
+      "wav_md5": "ae365ebb73c5c6eda2b92f7d447d7e5f",
+      "mp3_md5": "817419949b44e7691d1151e1795be879"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 136.972,
+        "rms_db": -33.86,
+        "peak_db": -15.65,
+        "dc": -1.76e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 136.972,
+        "rms_db": -25.18,
+        "peak_db": -14.34,
+        "dc": -1.88e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 136.972,
+        "rms_db": -33.94,
+        "peak_db": -20.45,
+        "dc": -1.65e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 136.972,
+        "rms_db": -32.15,
+        "peak_db": -13.42,
+        "dc": -1.7e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 8.76,
+    "ch2_minus_ch1_db": 8.68,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 10,
+      "attack_rms_std_db": 4.22,
+      "attack_rms_p90_p10_db": 9.01
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 6,
+      "attack_rms_std_db": 4.01,
+      "attack_rms_p90_p10_db": 9.3
+    },
+    "arrange_stats": {
+      "slug": "mire_sovereign",
+      "dir_slug": "05-mire-sovereign",
+      "title": "Mire Sovereign (Boss 5)",
+      "track": 13,
+      "slot": 4,
+      "render": null,
+      "rows": 2720,
+      "bars": 85,
+      "rpb": 32,
+      "row_sec": 0.050357,
+      "duration_s": 136.45,
+      "grace_blips_removed": 16,
+      "lead_notes_extended": 25,
+      "lead_rows_recovered": 64,
+      "ch2_long_sustain_notes": 37,
+      "ch2_duty_flicks": 87,
+      "ch2_pitch_scoops": 66,
+      "ch1_arp_bars": 50,
+      "ch1_active_bars_v3": 75,
+      "ch1_active_bars_v5": 81,
+      "ch1_flavor_bars_upgraded": 13,
+      "ch4_ghost_snares": 18,
+      "ch4_tom_fill_hits": 10,
+      "ch4_tom_fill_bars": 11,
+      "ch4_crashes": 11,
+      "max_bar_gain_jump_v3": 0.289,
+      "max_bar_gain_jump_v5": 0.124,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 2,
+            "time_s": 3.22,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.71
+          },
+          {
+            "bar": 7,
+            "time_s": 11.28,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.75
+          },
+          {
+            "bar": 8,
+            "time_s": 12.89,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.89
+          },
+          {
+            "bar": 15,
+            "time_s": 24.17,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.79
+          },
+          {
+            "bar": 16,
+            "time_s": 25.78,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.86
+          },
+          {
+            "bar": 18,
+            "time_s": 29.01,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.73
+          }
+        ],
+        "scoop_times_s": [
+          0.5,
+          1.61,
+          2.82,
+          3.42,
+          3.83,
+          4.03,
+          5.84,
+          6.65,
+          8.06,
+          12.09,
+          14.5,
+          16.72
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 6.04,
+            "hits": 3
+          },
+          {
+            "bar": 7,
+            "time_s": 12.49,
+            "hits": 3
+          },
+          {
+            "bar": 11,
+            "time_s": 18.93,
+            "hits": 3
+          },
+          {
+            "bar": 19,
+            "time_s": 31.83,
+            "hits": 2
+          },
+          {
+            "bar": 27,
+            "time_s": 44.72,
+            "hits": 2
+          },
+          {
+            "bar": 31,
+            "time_s": 51.16,
+            "hits": 2
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.89,
+          25.78,
+          38.67,
+          51.57,
+          64.46,
+          77.35,
+          90.24
+        ],
+        "ghost_times_s": [
+          6.14,
+          11.98,
+          12.39,
+          12.59,
+          31.72,
+          31.93,
+          37.16,
+          50.66
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 9.8,
+        "event_t": 11.3,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz min chord arpeggio (bar 8)"
+      },
+      {
+        "t": 30.3,
+        "event_t": 31.8,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 20)"
+      },
+      {
+        "t": 49.2,
+        "event_t": 50.7,
+        "tag": "Ghost Groove",
+        "label": "CH4 syncopated ghost-snare pocket"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "05-mire-sovereign-A-suno.mp3",
+        "md5": "7f0ba2bd523ecbd98856ec8f44eced8b"
+      },
+      "v3": {
+        "file": "05-mire-sovereign-B-v3.mp3",
+        "md5": "756db8f65d5f24d33b31e899cb4a1d3b"
+      },
+      "v5": {
+        "file": "05-mire-sovereign-C-v5.mp3",
+        "md5": "09ade71df5600879dc77ba6a5fa70ef6"
+      },
+      "v4": {
+        "file": "05-mire-sovereign-D-v4.mp3",
+        "md5": "2351749e3de98a0893d2b611b6ba68f1"
+      }
+    }
+  },
+  "07-sun-golem": {
+    "title": "Sun Golem (Boss 7)",
+    "slug": "sun_golem",
+    "dir_slug": "07-sun-golem",
+    "track": 15,
+    "slot": 6,
+    "rows": 2976,
+    "bars": 93,
+    "duration_s": 139.584,
+    "t0_trim_s": 0.2227,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2976,
+      "frames": 8336,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 139.584,
+      "rms_db": -22.41,
+      "peak_db": -7.54,
+      "dc": -1.53e-05,
+      "clipped": 0,
+      "wav_md5": "af25e65e6103ffcee20612652ccc278a",
+      "mp3_md5": "6acaf6f6bfa82f41ffd1e21b0379737a"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 139.584,
+        "rms_db": -32.5,
+        "peak_db": -15.52,
+        "dc": -1.72e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 139.584,
+        "rms_db": -24.13,
+        "peak_db": -13.76,
+        "dc": -1.81e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 139.584,
+        "rms_db": -33.25,
+        "peak_db": -15.09,
+        "dc": -1.47e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 139.584,
+        "rms_db": -31.21,
+        "peak_db": -13.28,
+        "dc": -1.67e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 9.12,
+    "ch2_minus_ch1_db": 8.37,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 12,
+      "attack_rms_std_db": 3.49,
+      "attack_rms_p90_p10_db": 8.09
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 5,
+      "attack_rms_std_db": 3.32,
+      "attack_rms_p90_p10_db": 7.88
+    },
+    "arrange_stats": {
+      "slug": "sun_golem",
+      "dir_slug": "07-sun-golem",
+      "title": "Sun Golem (Boss 7)",
+      "track": 15,
+      "slot": 6,
+      "render": null,
+      "rows": 2976,
+      "bars": 93,
+      "rpb": 32,
+      "row_sec": 0.046906,
+      "duration_s": 138.88,
+      "grace_blips_removed": 33,
+      "lead_notes_extended": 21,
+      "lead_rows_recovered": 44,
+      "ch2_long_sustain_notes": 27,
+      "ch2_duty_flicks": 121,
+      "ch2_pitch_scoops": 56,
+      "ch1_arp_bars": 38,
+      "ch1_active_bars_v3": 84,
+      "ch1_active_bars_v5": 91,
+      "ch1_flavor_bars_upgraded": 13,
+      "ch4_ghost_snares": 79,
+      "ch4_tom_fill_hits": 29,
+      "ch4_tom_fill_bars": 17,
+      "ch4_crashes": 12,
+      "max_bar_gain_jump_v3": 0.363,
+      "max_bar_gain_jump_v5": 0.22,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 3,
+            "time_s": 4.5,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.65
+          },
+          {
+            "bar": 7,
+            "time_s": 10.51,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.74
+          },
+          {
+            "bar": 18,
+            "time_s": 27.02,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.7
+          },
+          {
+            "bar": 22,
+            "time_s": 33.02,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.94
+          },
+          {
+            "bar": 23,
+            "time_s": 34.52,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.69
+          },
+          {
+            "bar": 31,
+            "time_s": 46.53,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.99
+          }
+        ],
+        "scoop_times_s": [
+          1.5,
+          2.06,
+          4.5,
+          5.44,
+          6.1,
+          7.79,
+          15.1,
+          17.36,
+          18.39,
+          18.95,
+          19.51,
+          19.89
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 5.63,
+            "hits": 2
+          },
+          {
+            "bar": 7,
+            "time_s": 11.63,
+            "hits": 2
+          },
+          {
+            "bar": 11,
+            "time_s": 17.64,
+            "hits": 2
+          },
+          {
+            "bar": 15,
+            "time_s": 23.64,
+            "hits": 2
+          },
+          {
+            "bar": 19,
+            "time_s": 29.64,
+            "hits": 3
+          },
+          {
+            "bar": 27,
+            "time_s": 41.65,
+            "hits": 3
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.01,
+          24.02,
+          36.02,
+          48.03,
+          60.04,
+          72.05,
+          84.06
+        ],
+        "ghost_times_s": [
+          5.16,
+          5.72,
+          8.72,
+          10.41,
+          10.6,
+          10.79,
+          10.98,
+          23.55
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 9.0,
+        "event_t": 10.5,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz min chord arpeggio (bar 8)"
+      },
+      {
+        "t": 22.1,
+        "event_t": 23.6,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 16)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "07-sun-golem-A-suno.mp3",
+        "md5": "0da7bd02a66fed633da6be289c5e299f"
+      },
+      "v3": {
+        "file": "07-sun-golem-B-v3.mp3",
+        "md5": "227c64a84b3a7e2b03480956e665cff9"
+      },
+      "v5": {
+        "file": "07-sun-golem-C-v5.mp3",
+        "md5": "8ed1d0975e42b7bfb372a8d89f28dc59"
+      },
+      "v4": {
+        "file": "07-sun-golem-D-v4.mp3",
+        "md5": "bd78dfbf379a4e077241efe54bbd88c7"
+      }
+    }
+  },
+  "09-void-lord": {
+    "title": "Void Lord (Boss 9)",
+    "slug": "void_lord",
+    "dir_slug": "09-void-lord",
+    "track": 17,
+    "slot": 8,
+    "rows": 2464,
+    "bars": 77,
+    "duration_s": 123.193,
+    "t0_trim_s": 0.4498,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2464,
+      "frames": 7357,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 123.193,
+      "rms_db": -22.36,
+      "peak_db": -7.12,
+      "dc": -1.54e-05,
+      "clipped": 0,
+      "wav_md5": "b20f21cadf6d5117171f0a31d79f9b92",
+      "mp3_md5": "456fecb5ede9e0c4bc3dfbdd4d17324e"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 123.193,
+        "rms_db": -32.79,
+        "peak_db": -15.64,
+        "dc": -1.74e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 123.193,
+        "rms_db": -24.05,
+        "peak_db": -12.44,
+        "dc": -1.83e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 123.193,
+        "rms_db": -33.86,
+        "peak_db": -20.47,
+        "dc": -1.64e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 123.193,
+        "rms_db": -30.56,
+        "peak_db": -13.33,
+        "dc": -1.68e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 9.81,
+    "ch2_minus_ch1_db": 8.74,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 14,
+      "attack_rms_std_db": 3.81,
+      "attack_rms_p90_p10_db": 9.17
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 5,
+      "attack_rms_std_db": 3.7,
+      "attack_rms_p90_p10_db": 8.77
+    },
+    "arrange_stats": {
+      "slug": "void_lord",
+      "dir_slug": "09-void-lord",
+      "title": "Void Lord (Boss 9)",
+      "track": 17,
+      "slot": 8,
+      "render": null,
+      "rows": 2464,
+      "bars": 77,
+      "rpb": 32,
+      "row_sec": 0.050001,
+      "duration_s": 123.04,
+      "grace_blips_removed": 17,
+      "lead_notes_extended": 18,
+      "lead_rows_recovered": 40,
+      "ch2_long_sustain_notes": 26,
+      "ch2_duty_flicks": 150,
+      "ch2_pitch_scoops": 58,
+      "ch1_arp_bars": 30,
+      "ch1_active_bars_v3": 71,
+      "ch1_active_bars_v5": 74,
+      "ch1_flavor_bars_upgraded": 10,
+      "ch4_ghost_snares": 49,
+      "ch4_tom_fill_hits": 19,
+      "ch4_tom_fill_bars": 11,
+      "ch4_crashes": 10,
+      "max_bar_gain_jump_v3": 0.282,
+      "max_bar_gain_jump_v5": 0.12,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 0,
+            "time_s": 0.0,
+            "chord": "sus4",
+            "iv1": 5,
+            "iv2": 7,
+            "score": 0.71
+          },
+          {
+            "bar": 9,
+            "time_s": 14.4,
+            "chord": "maj7",
+            "iv1": 4,
+            "iv2": 11,
+            "score": 0.63
+          },
+          {
+            "bar": 13,
+            "time_s": 20.8,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.71
+          },
+          {
+            "bar": 14,
+            "time_s": 22.4,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.63
+          },
+          {
+            "bar": 15,
+            "time_s": 24.0,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.86
+          },
+          {
+            "bar": 19,
+            "time_s": 30.4,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.86
+          }
+        ],
+        "scoop_times_s": [
+          0.0,
+          5.1,
+          6.7,
+          8.1,
+          13.3,
+          13.7,
+          14.4,
+          16.4,
+          18.6,
+          19.2,
+          24.0,
+          25.3
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 6.0,
+            "hits": 2
+          },
+          {
+            "bar": 11,
+            "time_s": 18.8,
+            "hits": 3
+          },
+          {
+            "bar": 15,
+            "time_s": 25.2,
+            "hits": 2
+          },
+          {
+            "bar": 23,
+            "time_s": 38.0,
+            "hits": 2
+          },
+          {
+            "bar": 31,
+            "time_s": 50.8,
+            "hits": 3
+          },
+          {
+            "bar": 39,
+            "time_s": 63.6,
+            "hits": 3
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.8,
+          25.6,
+          38.4,
+          51.2,
+          64.0,
+          76.8,
+          89.6
+        ],
+        "ghost_times_s": [
+          4.7,
+          5.7,
+          5.9,
+          18.5,
+          18.7,
+          24.9,
+          25.1,
+          28.1
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 12.9,
+        "event_t": 14.4,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz maj7 chord arpeggio (bar 10)"
+      },
+      {
+        "t": 23.8,
+        "event_t": 25.3,
+        "tag": "Scoop + Flick",
+        "label": "CH2 pitch scoop + 12.5% duty attack transient"
+      },
+      {
+        "t": 36.5,
+        "event_t": 38.0,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 24)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "09-void-lord-A-suno.mp3",
+        "md5": "ca30fc241b3243810b4f3f8714fa81e8"
+      },
+      "v3": {
+        "file": "09-void-lord-B-v3.mp3",
+        "md5": "3dfdd1deaa56610fbd56f1aad461f94b"
+      },
+      "v5": {
+        "file": "09-void-lord-C-v5.mp3",
+        "md5": "1e5d2a5d128a7d46e3ac39d6962a9ba6"
+      },
+      "v4": {
+        "file": "09-void-lord-D-v4.mp3",
+        "md5": "ffb97e71165e469a292daea8796873ac"
+      }
+    }
+  },
+  "01-crystal-colossus": {
+    "title": "Crystal Colossus (Boss 1)",
+    "slug": "crystal_colossus",
+    "dir_slug": "01-crystal-colossus",
+    "track": 9,
+    "slot": 0,
+    "rows": 2272,
+    "bars": 71,
+    "duration_s": 108.995,
+    "t0_trim_s": 0.2432,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2272,
+      "frames": 6509,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 108.995,
+      "rms_db": -23.47,
+      "peak_db": -7.4,
+      "dc": -1.55e-05,
+      "clipped": 0,
+      "wav_md5": "d81f2c35a89740a0818c6963a2810528",
+      "mp3_md5": "90cad3aa58d42c11b42d714cefc57fe4"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 108.995,
+        "rms_db": -32.54,
+        "peak_db": -16.44,
+        "dc": -1.67e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 108.995,
+        "rms_db": -25.48,
+        "peak_db": -13.66,
+        "dc": -1.78e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 108.995,
+        "rms_db": -33.9,
+        "peak_db": -14.96,
+        "dc": -1.38e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 108.995,
+        "rms_db": -31.7,
+        "peak_db": -13.55,
+        "dc": -1.68e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 8.42,
+    "ch2_minus_ch1_db": 7.06,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 5,
+      "attack_rms_std_db": 2.3,
+      "attack_rms_p90_p10_db": 6.04
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 0,
+      "attack_rms_std_db": 2.07,
+      "attack_rms_p90_p10_db": 5.34
+    },
+    "arrange_stats": {
+      "slug": "crystal_colossus",
+      "dir_slug": "01-crystal-colossus",
+      "title": "Crystal Colossus (Boss 1)",
+      "track": 9,
+      "slot": 0,
+      "render": null,
+      "rows": 2272,
+      "bars": 71,
+      "rpb": 32,
+      "row_sec": 0.047973,
+      "duration_s": 108.62,
+      "grace_blips_removed": 17,
+      "lead_notes_extended": 20,
+      "lead_rows_recovered": 40,
+      "ch2_long_sustain_notes": 21,
+      "ch2_duty_flicks": 115,
+      "ch2_pitch_scoops": 67,
+      "ch1_arp_bars": 30,
+      "ch1_active_bars_v3": 70,
+      "ch1_active_bars_v5": 70,
+      "ch1_flavor_bars_upgraded": 2,
+      "ch4_ghost_snares": 38,
+      "ch4_tom_fill_hits": 19,
+      "ch4_tom_fill_bars": 13,
+      "ch4_crashes": 9,
+      "max_bar_gain_jump_v3": 0.569,
+      "max_bar_gain_jump_v5": 0.22,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 9,
+            "time_s": 13.82,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.63
+          },
+          {
+            "bar": 10,
+            "time_s": 15.35,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 1.05
+          },
+          {
+            "bar": 18,
+            "time_s": 27.63,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.75
+          },
+          {
+            "bar": 19,
+            "time_s": 29.17,
+            "chord": "sus2",
+            "iv1": 2,
+            "iv2": 7,
+            "score": 0.85
+          },
+          {
+            "bar": 26,
+            "time_s": 39.91,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.92
+          },
+          {
+            "bar": 27,
+            "time_s": 41.45,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.88
+          }
+        ],
+        "scoop_times_s": [
+          0.29,
+          1.34,
+          1.92,
+          3.65,
+          4.7,
+          8.64,
+          11.23,
+          11.9,
+          13.14,
+          14.01,
+          14.39,
+          14.97
+        ],
+        "fill_bars": [
+          {
+            "bar": 7,
+            "time_s": 11.9,
+            "hits": 3
+          },
+          {
+            "bar": 11,
+            "time_s": 18.04,
+            "hits": 3
+          },
+          {
+            "bar": 15,
+            "time_s": 24.18,
+            "hits": 3
+          },
+          {
+            "bar": 23,
+            "time_s": 36.46,
+            "hits": 3
+          },
+          {
+            "bar": 27,
+            "time_s": 42.6,
+            "hits": 3
+          },
+          {
+            "bar": 31,
+            "time_s": 48.74,
+            "hits": 3
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.28,
+          24.56,
+          36.84,
+          49.12,
+          61.41,
+          73.69,
+          85.97
+        ],
+        "ghost_times_s": [
+          5.28,
+          5.47,
+          11.99,
+          17.94,
+          18.13,
+          24.27,
+          24.27,
+          27.73
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 12.3,
+        "event_t": 13.8,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz maj chord arpeggio (bar 10)"
+      },
+      {
+        "t": 22.7,
+        "event_t": 24.2,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 16)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "01-crystal-colossus-A-suno.mp3",
+        "md5": "7e48d871811a383aa252bddd6702980e"
+      },
+      "v3": {
+        "file": "01-crystal-colossus-B-v3.mp3",
+        "md5": "1e6068c56d24346ff3bc1e7d3e159b7e"
+      },
+      "v5": {
+        "file": "01-crystal-colossus-C-v5.mp3",
+        "md5": "85b4fddb6366d8022677c4b2c797a977"
+      }
+    }
+  },
+  "02-briar-crown": {
+    "title": "Briar Crown (Boss 2)",
+    "slug": "briar_crown",
+    "dir_slug": "02-briar-crown",
+    "track": 10,
+    "slot": 1,
+    "rows": 1568,
+    "bars": 49,
+    "duration_s": 71.223,
+    "t0_trim_s": 0.3525,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 1568,
+      "frames": 4253,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 71.223,
+      "rms_db": -20.55,
+      "peak_db": -5.71,
+      "dc": -1.52e-05,
+      "clipped": 0,
+      "wav_md5": "7ef201944eed4646220d53d2ed531d62",
+      "mp3_md5": "de36fe7670f370bcdb9d0c76422f94e7"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 71.223,
+        "rms_db": -30.91,
+        "peak_db": -13.67,
+        "dc": -1.61e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 71.223,
+        "rms_db": -23.15,
+        "peak_db": -12.4,
+        "dc": -1.69e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 71.223,
+        "rms_db": -27.15,
+        "peak_db": -14.19,
+        "dc": -1.67e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 71.223,
+        "rms_db": -29.96,
+        "peak_db": -13.43,
+        "dc": -1.64e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 4.0,
+    "ch2_minus_ch1_db": 7.76,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 10,
+      "attack_rms_std_db": 2.46,
+      "attack_rms_p90_p10_db": 6.92
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 1,
+      "attack_rms_std_db": 2.57,
+      "attack_rms_p90_p10_db": 6.18
+    },
+    "arrange_stats": {
+      "slug": "briar_crown",
+      "dir_slug": "02-briar-crown",
+      "title": "Briar Crown (Boss 2)",
+      "track": 10,
+      "slot": 1,
+      "render": null,
+      "rows": 1568,
+      "bars": 49,
+      "rpb": 32,
+      "row_sec": 0.045423,
+      "duration_s": 71.0,
+      "grace_blips_removed": 16,
+      "lead_notes_extended": 11,
+      "lead_rows_recovered": 24,
+      "ch2_long_sustain_notes": 20,
+      "ch2_duty_flicks": 114,
+      "ch2_pitch_scoops": 52,
+      "ch1_arp_bars": 14,
+      "ch1_active_bars_v3": 48,
+      "ch1_active_bars_v5": 48,
+      "ch1_flavor_bars_upgraded": 1,
+      "ch4_ghost_snares": 22,
+      "ch4_tom_fill_hits": 21,
+      "ch4_tom_fill_bars": 9,
+      "ch4_crashes": 7,
+      "max_bar_gain_jump_v3": 0.345,
+      "max_bar_gain_jump_v5": 0.22,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 1,
+            "time_s": 1.45,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.9
+          },
+          {
+            "bar": 4,
+            "time_s": 5.81,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.79
+          },
+          {
+            "bar": 5,
+            "time_s": 7.27,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 1.05
+          },
+          {
+            "bar": 6,
+            "time_s": 8.72,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.94
+          },
+          {
+            "bar": 9,
+            "time_s": 13.08,
+            "chord": "sus4",
+            "iv1": 5,
+            "iv2": 7,
+            "score": 0.69
+          },
+          {
+            "bar": 11,
+            "time_s": 15.99,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.65
+          }
+        ],
+        "scoop_times_s": [
+          0.0,
+          0.91,
+          1.18,
+          3.82,
+          4.36,
+          4.81,
+          6.36,
+          7.27,
+          8.36,
+          11.63,
+          12.36,
+          13.08
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 5.45,
+            "hits": 2
+          },
+          {
+            "bar": 11,
+            "time_s": 17.08,
+            "hits": 3
+          },
+          {
+            "bar": 15,
+            "time_s": 22.89,
+            "hits": 3
+          },
+          {
+            "bar": 19,
+            "time_s": 28.71,
+            "hits": 3
+          },
+          {
+            "bar": 27,
+            "time_s": 40.34,
+            "hits": 2
+          },
+          {
+            "bar": 31,
+            "time_s": 46.15,
+            "hits": 2
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          11.63,
+          23.26,
+          34.89,
+          46.51,
+          58.14,
+          69.77
+        ],
+        "ghost_times_s": [
+          28.62,
+          8.63,
+          11.36,
+          11.54,
+          17.35,
+          20.26,
+          20.62,
+          23.17
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 5.8,
+        "event_t": 7.3,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz maj chord arpeggio (bar 6)"
+      },
+      {
+        "t": 21.4,
+        "event_t": 22.9,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 16)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "02-briar-crown-A-suno.mp3",
+        "md5": "ad32e1020a2bb1f235d6ba5f0c826faf"
+      },
+      "v3": {
+        "file": "02-briar-crown-B-v3.mp3",
+        "md5": "a20f5b2fbe941c608935bd56d7d23119"
+      },
+      "v5": {
+        "file": "02-briar-crown-C-v5.mp3",
+        "md5": "2038b954fb355a0eb88d5f68af58a501"
+      }
+    }
+  },
+  "03-kilnback": {
+    "title": "Kilnback (Boss 3)",
+    "slug": "kilnback",
+    "dir_slug": "03-kilnback",
+    "track": 11,
+    "slot": 2,
+    "rows": 1056,
+    "bars": 33,
+    "duration_s": 51.718,
+    "t0_trim_s": 0.2135,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 1056,
+      "frames": 3088,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 51.718,
+      "rms_db": -23.42,
+      "peak_db": -8.73,
+      "dc": -1.51e-05,
+      "clipped": 0,
+      "wav_md5": "eb3e70c4deee1eb4578fc67f5614650b",
+      "mp3_md5": "2ed038f6e7f320104e787ea00ba0e4de"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 51.718,
+        "rms_db": -33.89,
+        "peak_db": -16.49,
+        "dc": -1.76e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 51.718,
+        "rms_db": -25.66,
+        "peak_db": -14.72,
+        "dc": -1.99e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 51.718,
+        "rms_db": -32.69,
+        "peak_db": -20.51,
+        "dc": -1.55e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 51.718,
+        "rms_db": -30.83,
+        "peak_db": -13.47,
+        "dc": -1.54e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 7.03,
+    "ch2_minus_ch1_db": 8.23,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 2,
+      "attack_rms_std_db": 1.96,
+      "attack_rms_p90_p10_db": 4.18
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 1,
+      "attack_rms_std_db": 2.19,
+      "attack_rms_p90_p10_db": 5.39
+    },
+    "arrange_stats": {
+      "slug": "kilnback",
+      "dir_slug": "03-kilnback",
+      "title": "Kilnback (Boss 3)",
+      "track": 11,
+      "slot": 2,
+      "render": null,
+      "rows": 1056,
+      "bars": 33,
+      "rpb": 32,
+      "row_sec": 0.04898,
+      "duration_s": 51.35,
+      "grace_blips_removed": 13,
+      "lead_notes_extended": 7,
+      "lead_rows_recovered": 14,
+      "ch2_long_sustain_notes": 8,
+      "ch2_duty_flicks": 37,
+      "ch2_pitch_scoops": 28,
+      "ch1_arp_bars": 14,
+      "ch1_active_bars_v3": 29,
+      "ch1_active_bars_v5": 30,
+      "ch1_flavor_bars_upgraded": 4,
+      "ch4_ghost_snares": 16,
+      "ch4_tom_fill_hits": 16,
+      "ch4_tom_fill_bars": 8,
+      "ch4_crashes": 5,
+      "max_bar_gain_jump_v3": 0.188,
+      "max_bar_gain_jump_v5": 0.188,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 0,
+            "time_s": 0.0,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.86
+          },
+          {
+            "bar": 2,
+            "time_s": 3.13,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.95
+          },
+          {
+            "bar": 3,
+            "time_s": 4.7,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.83
+          },
+          {
+            "bar": 4,
+            "time_s": 6.27,
+            "chord": "sus2",
+            "iv1": 2,
+            "iv2": 7,
+            "score": 0.63
+          },
+          {
+            "bar": 5,
+            "time_s": 7.84,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.78
+          },
+          {
+            "bar": 6,
+            "time_s": 9.4,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.76
+          }
+        ],
+        "scoop_times_s": [
+          0.1,
+          18.42,
+          18.81,
+          19.1,
+          19.79,
+          20.38,
+          21.65,
+          22.04,
+          22.43,
+          23.51,
+          24.69,
+          26.25
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 5.88,
+            "hits": 3
+          },
+          {
+            "bar": 7,
+            "time_s": 12.15,
+            "hits": 2
+          },
+          {
+            "bar": 11,
+            "time_s": 18.42,
+            "hits": 2
+          },
+          {
+            "bar": 15,
+            "time_s": 24.69,
+            "hits": 2
+          },
+          {
+            "bar": 19,
+            "time_s": 30.96,
+            "hits": 3
+          },
+          {
+            "bar": 23,
+            "time_s": 37.23,
+            "hits": 2
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.54,
+          25.08,
+          37.62,
+          50.16
+        ],
+        "ghost_times_s": [
+          5.78,
+          5.98,
+          18.51,
+          23.41,
+          23.61,
+          23.8,
+          24.0,
+          24.2
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 4.8,
+        "event_t": 6.3,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz sus2 chord arpeggio (bar 5)"
+      },
+      {
+        "t": 16.9,
+        "event_t": 18.4,
+        "tag": "Scoop + Flick",
+        "label": "CH2 pitch scoop + 12.5% duty attack transient"
+      },
+      {
+        "t": 29.5,
+        "event_t": 31.0,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 20)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "03-kilnback-A-suno.mp3",
+        "md5": "90925f651e8b1283e1f9d025dd83414e"
+      },
+      "v3": {
+        "file": "03-kilnback-B-v3.mp3",
+        "md5": "bdcd7e1bc0c7b710c8453dea585e6142"
+      },
+      "v5": {
+        "file": "03-kilnback-C-v5.mp3",
+        "md5": "1b130458ff0016d7e3720771a0f8121e"
+      }
+    }
+  },
+  "04-frost-wyrm": {
+    "title": "Frost Wyrm (Boss 4)",
+    "slug": "frost_wyrm",
+    "dir_slug": "04-frost-wyrm",
+    "track": 12,
+    "slot": 3,
+    "rows": 2208,
+    "bars": 69,
+    "duration_s": 110.401,
+    "t0_trim_s": 0.3597,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2208,
+      "frames": 6593,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 110.401,
+      "rms_db": -23.65,
+      "peak_db": -6.01,
+      "dc": -1.53e-05,
+      "clipped": 0,
+      "wav_md5": "37a9c5491bcc9b1eccc4e747388256f9",
+      "mp3_md5": "f0ac8a6aaa9f3bacf2d574a6aa69e2f2"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 110.401,
+        "rms_db": -32.78,
+        "peak_db": -15.57,
+        "dc": -1.66e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 110.401,
+        "rms_db": -25.64,
+        "peak_db": -12.32,
+        "dc": -1.83e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 110.401,
+        "rms_db": -34.23,
+        "peak_db": -20.37,
+        "dc": -1.63e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 110.401,
+        "rms_db": -32.06,
+        "peak_db": -13.3,
+        "dc": -1.66e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 8.59,
+    "ch2_minus_ch1_db": 7.14,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 13,
+      "attack_rms_std_db": 3.18,
+      "attack_rms_p90_p10_db": 8.94
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 5,
+      "attack_rms_std_db": 3.11,
+      "attack_rms_p90_p10_db": 7.7
+    },
+    "arrange_stats": {
+      "slug": "frost_wyrm",
+      "dir_slug": "04-frost-wyrm",
+      "title": "Frost Wyrm (Boss 4)",
+      "track": 12,
+      "slot": 3,
+      "render": null,
+      "rows": 2208,
+      "bars": 69,
+      "rpb": 32,
+      "row_sec": 0.050005,
+      "duration_s": 109.85,
+      "grace_blips_removed": 36,
+      "lead_notes_extended": 9,
+      "lead_rows_recovered": 22,
+      "ch2_long_sustain_notes": 17,
+      "ch2_duty_flicks": 171,
+      "ch2_pitch_scoops": 39,
+      "ch1_arp_bars": 24,
+      "ch1_active_bars_v3": 64,
+      "ch1_active_bars_v5": 68,
+      "ch1_flavor_bars_upgraded": 6,
+      "ch4_ghost_snares": 34,
+      "ch4_tom_fill_hits": 16,
+      "ch4_tom_fill_bars": 11,
+      "ch4_crashes": 8,
+      "max_bar_gain_jump_v3": 0.332,
+      "max_bar_gain_jump_v5": 0.22,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 2,
+            "time_s": 3.2,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.62
+          },
+          {
+            "bar": 3,
+            "time_s": 4.8,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.66
+          },
+          {
+            "bar": 8,
+            "time_s": 12.8,
+            "chord": "sus2",
+            "iv1": 2,
+            "iv2": 7,
+            "score": 0.8
+          },
+          {
+            "bar": 9,
+            "time_s": 14.4,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.69
+          },
+          {
+            "bar": 10,
+            "time_s": 16.0,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.8
+          },
+          {
+            "bar": 11,
+            "time_s": 17.6,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.77
+          }
+        ],
+        "scoop_times_s": [
+          2.5,
+          3.6,
+          5.0,
+          5.5,
+          6.6,
+          7.6,
+          11.1,
+          14.4,
+          17.6,
+          19.1,
+          19.9,
+          26.2
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 6.0,
+            "hits": 2
+          },
+          {
+            "bar": 7,
+            "time_s": 12.4,
+            "hits": 3
+          },
+          {
+            "bar": 11,
+            "time_s": 18.8,
+            "hits": 3
+          },
+          {
+            "bar": 19,
+            "time_s": 31.6,
+            "hits": 3
+          },
+          {
+            "bar": 23,
+            "time_s": 38.0,
+            "hits": 2
+          },
+          {
+            "bar": 27,
+            "time_s": 44.4,
+            "hits": 2
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.8,
+          25.6,
+          51.21,
+          64.01,
+          76.81,
+          89.61,
+          102.41
+        ],
+        "ghost_times_s": [
+          2.5,
+          5.3,
+          5.5,
+          5.9,
+          9.1,
+          11.7,
+          11.9,
+          12.1
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 11.3,
+        "event_t": 12.8,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz sus2 chord arpeggio (bar 9)"
+      },
+      {
+        "t": 24.7,
+        "event_t": 26.2,
+        "tag": "Scoop + Flick",
+        "label": "CH2 pitch scoop + 12.5% duty attack transient"
+      },
+      {
+        "t": 36.5,
+        "event_t": 38.0,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 24)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "04-frost-wyrm-A-suno.mp3",
+        "md5": "a521a6e7776104cd3de4bd8d70bcd916"
+      },
+      "v3": {
+        "file": "04-frost-wyrm-B-v3.mp3",
+        "md5": "9a964d02c52128736fd9fa8cf7d84118"
+      },
+      "v5": {
+        "file": "04-frost-wyrm-C-v5.mp3",
+        "md5": "aaf6d5f014b0d9f8436f02ee250efb3c"
+      }
+    }
+  },
+  "06-shadow-reaper": {
+    "title": "Shadow Reaper (Boss 6)",
+    "slug": "shadow_reaper",
+    "dir_slug": "06-shadow-reaper",
+    "track": 14,
+    "slot": 5,
+    "rows": 2592,
+    "bars": 81,
+    "duration_s": 129.622,
+    "t0_trim_s": 0.536,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2592,
+      "frames": 7741,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 129.622,
+      "rms_db": -21.79,
+      "peak_db": -4.71,
+      "dc": -1.53e-05,
+      "clipped": 0,
+      "wav_md5": "4656af0e215a04292dd6e9b063d132db",
+      "mp3_md5": "6c5e55afb0d20c9891df7ed7c9c3a58b"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 129.622,
+        "rms_db": -32.49,
+        "peak_db": -15.44,
+        "dc": -1.62e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 129.622,
+        "rms_db": -24.38,
+        "peak_db": -12.31,
+        "dc": -1.69e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 129.622,
+        "rms_db": -28.05,
+        "peak_db": -14.16,
+        "dc": -1.52e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 129.622,
+        "rms_db": -31.42,
+        "peak_db": -13.39,
+        "dc": -1.57e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 3.67,
+    "ch2_minus_ch1_db": 8.11,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 10,
+      "attack_rms_std_db": 4.33,
+      "attack_rms_p90_p10_db": 12.73
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 2,
+      "attack_rms_std_db": 4.08,
+      "attack_rms_p90_p10_db": 10.98
+    },
+    "arrange_stats": {
+      "slug": "shadow_reaper",
+      "dir_slug": "06-shadow-reaper",
+      "title": "Shadow Reaper (Boss 6)",
+      "track": 14,
+      "slot": 5,
+      "render": null,
+      "rows": 2592,
+      "bars": 81,
+      "rpb": 32,
+      "row_sec": 0.050012,
+      "duration_s": 129.68,
+      "grace_blips_removed": 45,
+      "lead_notes_extended": 5,
+      "lead_rows_recovered": 12,
+      "ch2_long_sustain_notes": 27,
+      "ch2_duty_flicks": 186,
+      "ch2_pitch_scoops": 73,
+      "ch1_arp_bars": 23,
+      "ch1_active_bars_v3": 77,
+      "ch1_active_bars_v5": 80,
+      "ch1_flavor_bars_upgraded": 4,
+      "ch4_ghost_snares": 81,
+      "ch4_tom_fill_hits": 7,
+      "ch4_tom_fill_bars": 4,
+      "ch4_crashes": 11,
+      "max_bar_gain_jump_v3": 0.207,
+      "max_bar_gain_jump_v5": 0.119,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 9,
+            "time_s": 14.4,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.69
+          },
+          {
+            "bar": 14,
+            "time_s": 22.41,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 1.05
+          },
+          {
+            "bar": 16,
+            "time_s": 25.61,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 1.03
+          },
+          {
+            "bar": 18,
+            "time_s": 28.81,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 1.02
+          },
+          {
+            "bar": 19,
+            "time_s": 30.41,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.77
+          },
+          {
+            "bar": 20,
+            "time_s": 32.01,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.81
+          }
+        ],
+        "scoop_times_s": [
+          2.0,
+          2.5,
+          4.8,
+          5.5,
+          6.4,
+          8.7,
+          13.0,
+          13.5,
+          14.8,
+          18.5,
+          19.2,
+          22.81
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 6.0,
+            "hits": 3
+          },
+          {
+            "bar": 15,
+            "time_s": 25.21,
+            "hits": 2
+          },
+          {
+            "bar": 19,
+            "time_s": 31.61,
+            "hits": 2
+          },
+          {
+            "bar": 55,
+            "time_s": 89.22,
+            "hits": 2
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          12.8,
+          25.61,
+          38.41,
+          51.21,
+          64.02,
+          76.82,
+          89.62
+        ],
+        "ghost_times_s": [
+          2.3,
+          5.5,
+          6.1,
+          6.5,
+          7.7,
+          8.1,
+          9.3,
+          9.7
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 12.9,
+        "event_t": 14.4,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz min chord arpeggio (bar 10)"
+      },
+      {
+        "t": 23.7,
+        "event_t": 25.2,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 16)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "06-shadow-reaper-A-suno.mp3",
+        "md5": "318910a2b8457e0578c1eedb66765be6"
+      },
+      "v3": {
+        "file": "06-shadow-reaper-B-v3.mp3",
+        "md5": "691f669ffae571d64b4434e33b8515c7"
+      },
+      "v5": {
+        "file": "06-shadow-reaper-C-v5.mp3",
+        "md5": "6dfebacc9b0d9f6e83eaec5b5588db75"
+      }
+    }
+  },
+  "10-hexa-dragmar": {
+    "title": "Hexa-Dragmar (Boss 10)",
+    "slug": "hexa_dragmar",
+    "dir_slug": "10-hexa-dragmar",
+    "track": 25,
+    "slot": 71,
+    "rows": 1600,
+    "bars": 50,
+    "duration_s": 64.007,
+    "t0_trim_s": 0.2165,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 1600,
+      "frames": 3822,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 64.007,
+      "rms_db": -23.11,
+      "peak_db": -7.08,
+      "dc": -1.54e-05,
+      "clipped": 0,
+      "wav_md5": "fa0c6822425f9c7133f5db05d35ad5e3",
+      "mp3_md5": "b48a52e235cfc6038c76a54dc6252672"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 64.007,
+        "rms_db": -31.98,
+        "peak_db": -15.44,
+        "dc": -1.56e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 64.007,
+        "rms_db": -25.45,
+        "peak_db": -15.35,
+        "dc": -1.61e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 64.007,
+        "rms_db": -33.32,
+        "peak_db": -14.99,
+        "dc": -1.47e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 64.007,
+        "rms_db": -30.7,
+        "peak_db": -13.59,
+        "dc": -1.57e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 7.87,
+    "ch2_minus_ch1_db": 6.53,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 2,
+      "attack_rms_std_db": 1.81,
+      "attack_rms_p90_p10_db": 4.62
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 1,
+      "attack_rms_std_db": 1.62,
+      "attack_rms_p90_p10_db": 4.15
+    },
+    "arrange_stats": {
+      "slug": "hexa_dragmar",
+      "dir_slug": "10-hexa-dragmar",
+      "title": "Hexa-Dragmar (Boss 10)",
+      "track": 25,
+      "slot": 71,
+      "render": "0x47",
+      "rows": 1600,
+      "bars": 50,
+      "rpb": 32,
+      "row_sec": 0.040007,
+      "duration_s": 63.34,
+      "grace_blips_removed": 25,
+      "lead_notes_extended": 5,
+      "lead_rows_recovered": 16,
+      "ch2_long_sustain_notes": 4,
+      "ch2_duty_flicks": 110,
+      "ch2_pitch_scoops": 45,
+      "ch1_arp_bars": 14,
+      "ch1_active_bars_v3": 49,
+      "ch1_active_bars_v5": 49,
+      "ch1_flavor_bars_upgraded": 0,
+      "ch4_ghost_snares": 13,
+      "ch4_tom_fill_hits": 3,
+      "ch4_tom_fill_bars": 4,
+      "ch4_crashes": 7,
+      "max_bar_gain_jump_v3": 0.9,
+      "max_bar_gain_jump_v5": 0.22,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 1,
+            "time_s": 1.28,
+            "chord": "min7",
+            "iv1": 3,
+            "iv2": 10,
+            "score": 0.7
+          },
+          {
+            "bar": 3,
+            "time_s": 3.84,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.64
+          },
+          {
+            "bar": 18,
+            "time_s": 23.04,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.92
+          },
+          {
+            "bar": 19,
+            "time_s": 24.32,
+            "chord": "sus4",
+            "iv1": 5,
+            "iv2": 7,
+            "score": 0.67
+          },
+          {
+            "bar": 28,
+            "time_s": 35.85,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.68
+          },
+          {
+            "bar": 29,
+            "time_s": 37.13,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.67
+          }
+        ],
+        "scoop_times_s": [
+          0.48,
+          3.68,
+          4.16,
+          5.6,
+          6.08,
+          6.56,
+          7.2,
+          13.28,
+          14.08,
+          22.88,
+          23.76,
+          24.32
+        ],
+        "fill_bars": [
+          {
+            "bar": 15,
+            "time_s": 20.16,
+            "hits": 2
+          },
+          {
+            "bar": 35,
+            "time_s": 45.77,
+            "hits": 2
+          },
+          {
+            "bar": 43,
+            "time_s": 56.01,
+            "hits": 2
+          },
+          {
+            "bar": 47,
+            "time_s": 61.13,
+            "hits": 2
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          10.24,
+          20.48,
+          30.73,
+          40.97,
+          51.21,
+          61.45
+        ],
+        "ghost_times_s": [
+          0.24,
+          0.4,
+          10.64,
+          15.76,
+          20.88,
+          31.13,
+          36.09,
+          36.25
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 2.7,
+        "event_t": 4.2,
+        "tag": "Scoop + Flick",
+        "label": "CH2 pitch scoop + 12.5% duty attack transient"
+      },
+      {
+        "t": 21.5,
+        "event_t": 23.0,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz maj chord arpeggio (bar 19)"
+      },
+      {
+        "t": 44.3,
+        "event_t": 45.8,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 36)"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "10-hexa-dragmar-A-suno.mp3",
+        "md5": "4e81aa8d74b88667de9705552c16cb4c"
+      },
+      "v3": {
+        "file": "10-hexa-dragmar-B-v3.mp3",
+        "md5": "a6d8849e758d5051ab2ab05ef299ab0a"
+      },
+      "v5": {
+        "file": "10-hexa-dragmar-C-v5.mp3",
+        "md5": "1d7dc9a8ba3b59c64a3cd5f313f82a6d"
+      }
+    }
+  },
+  "riftwild-secret-dungeon": {
+    "title": "Riftwild Secret Dungeon",
+    "slug": "riftwild_den",
+    "dir_slug": "riftwild-secret-dungeon",
+    "track": 24,
+    "slot": 70,
+    "rows": 2112,
+    "bars": 66,
+    "duration_s": 122.674,
+    "t0_trim_s": 0.1643,
+    "odd_32nd_flams": 0,
+    "dac_pop_audit": {
+      "rows_played": 2112,
+      "frames": 7326,
+      "ch1_dac_off_events": 0,
+      "ch2_dac_off_events": 0,
+      "sfx_calls": 0
+    },
+    "mix": {
+      "sr": 48000,
+      "duration_s": 122.674,
+      "rms_db": -22.95,
+      "peak_db": -7.13,
+      "dc": -1.54e-05,
+      "clipped": 0,
+      "wav_md5": "97b48ae2b6dbe247497e78258c7047ed",
+      "mp3_md5": "97858c2dde9dbd6cddd3bd367e0fe755"
+    },
+    "channels": {
+      "ch1": {
+        "sr": 48000,
+        "duration_s": 122.674,
+        "rms_db": -31.78,
+        "peak_db": -16.4,
+        "dc": -1.67e-05,
+        "clipped": 0
+      },
+      "ch2": {
+        "sr": 48000,
+        "duration_s": 122.674,
+        "rms_db": -24.67,
+        "peak_db": -13.06,
+        "dc": -1.65e-05,
+        "clipped": 0
+      },
+      "ch3": {
+        "sr": 48000,
+        "duration_s": 122.674,
+        "rms_db": -33.32,
+        "peak_db": -15.32,
+        "dc": -1.4e-05,
+        "clipped": 0
+      },
+      "ch4": {
+        "sr": 48000,
+        "duration_s": 122.674,
+        "rms_db": -33.51,
+        "peak_db": -14.09,
+        "dc": -1.97e-05,
+        "clipped": 0
+      }
+    },
+    "ch2_minus_ch3_db": 8.65,
+    "ch2_minus_ch1_db": 7.11,
+    "ch2_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 10,
+      "attack_rms_std_db": 2.2,
+      "attack_rms_p90_p10_db": 5.64
+    },
+    "mix_metrics": {
+      "dead_air_holds_count": 0,
+      "barline_jumps_gt5db_count": 3,
+      "attack_rms_std_db": 2.08,
+      "attack_rms_p90_p10_db": 5.19
+    },
+    "arrange_stats": {
+      "slug": "riftwild_den",
+      "dir_slug": "riftwild-secret-dungeon",
+      "title": "Riftwild Secret Dungeon",
+      "track": 24,
+      "slot": 70,
+      "render": "0x46",
+      "rows": 2112,
+      "bars": 66,
+      "rpb": 32,
+      "row_sec": 0.058079,
+      "duration_s": 121.16,
+      "grace_blips_removed": 27,
+      "lead_notes_extended": 23,
+      "lead_rows_recovered": 48,
+      "ch2_long_sustain_notes": 14,
+      "ch2_duty_flicks": 150,
+      "ch2_pitch_scoops": 65,
+      "ch1_arp_bars": 15,
+      "ch1_active_bars_v3": 62,
+      "ch1_active_bars_v5": 64,
+      "ch1_flavor_bars_upgraded": 6,
+      "ch4_ghost_snares": 6,
+      "ch4_tom_fill_hits": 5,
+      "ch4_tom_fill_bars": 5,
+      "ch4_crashes": 9,
+      "max_bar_gain_jump_v3": 0.742,
+      "max_bar_gain_jump_v5": 0.22,
+      "highlights": {
+        "arp_bars": [
+          {
+            "bar": 3,
+            "time_s": 5.58,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.71
+          },
+          {
+            "bar": 9,
+            "time_s": 16.73,
+            "chord": "sus2",
+            "iv1": 2,
+            "iv2": 7,
+            "score": 0.69
+          },
+          {
+            "bar": 10,
+            "time_s": 18.59,
+            "chord": "min",
+            "iv1": 3,
+            "iv2": 7,
+            "score": 0.74
+          },
+          {
+            "bar": 14,
+            "time_s": 26.02,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.68
+          },
+          {
+            "bar": 15,
+            "time_s": 27.88,
+            "chord": "maj",
+            "iv1": 4,
+            "iv2": 7,
+            "score": 0.76
+          },
+          {
+            "bar": 31,
+            "time_s": 57.61,
+            "chord": "sus4",
+            "iv1": 5,
+            "iv2": 7,
+            "score": 0.79
+          }
+        ],
+        "scoop_times_s": [
+          0.35,
+          3.95,
+          5.11,
+          7.55,
+          11.38,
+          11.73,
+          16.15,
+          18.0,
+          18.24,
+          18.47,
+          20.1,
+          20.56
+        ],
+        "fill_bars": [
+          {
+            "bar": 3,
+            "time_s": 6.97,
+            "hits": 2
+          },
+          {
+            "bar": 7,
+            "time_s": 14.4,
+            "hits": 2
+          },
+          {
+            "bar": 11,
+            "time_s": 21.84,
+            "hits": 2
+          },
+          {
+            "bar": 15,
+            "time_s": 29.27,
+            "hits": 3
+          },
+          {
+            "bar": 23,
+            "time_s": 44.14,
+            "hits": 3
+          }
+        ],
+        "crash_times_s": [
+          0.0,
+          14.87,
+          29.74,
+          44.6,
+          59.47,
+          74.34,
+          89.21,
+          104.08
+        ],
+        "ghost_times_s": [
+          29.39,
+          103.26,
+          104.19,
+          105.12,
+          106.05,
+          106.98
+        ]
+      }
+    },
+    "jumps": [
+      {
+        "t": 3.6,
+        "event_t": 5.1,
+        "tag": "Scoop + Flick",
+        "label": "CH2 pitch scoop + 12.5% duty attack transient"
+      },
+      {
+        "t": 15.2,
+        "event_t": 16.7,
+        "tag": "30Hz Arp",
+        "label": "CH1 30Hz sus2 chord arpeggio (bar 10)"
+      },
+      {
+        "t": 27.8,
+        "event_t": 29.3,
+        "tag": "Drum Fill",
+        "label": "CH4 descending tom fill + downbeat crash (bar 16)"
+      },
+      {
+        "t": 101.8,
+        "event_t": 103.3,
+        "tag": "Ghost Groove",
+        "label": "CH4 syncopated ghost-snare pocket"
+      }
+    ],
+    "ab_mp3s": {
+      "suno": {
+        "file": "riftwild-secret-dungeon-A-suno.mp3",
+        "md5": "9d595b960e052d5ff844348c45a9c185"
+      },
+      "v3": {
+        "file": "riftwild-secret-dungeon-B-v3.mp3",
+        "md5": "26dd56baf3c3d0babca1a74e498e1b6b"
+      },
+      "v5": {
+        "file": "riftwild-secret-dungeon-C-v5.mp3",
+        "md5": "92efe5a3fa26cb7b0c5d1ac8e2f93e0a"
+      }
+    }
+  }
+}
