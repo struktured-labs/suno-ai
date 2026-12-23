@@ -619,7 +619,10 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
         if not (0 <= r < n_rows):
             continue
         dur_s = n["length"] * row_sec
-        long_hold = dur_s >= 0.72
+        # Disabling decay on an unconfirmed long note can obscure the
+        # next melody even if the tracker kept the same pitch in its IR.
+        tail = sounding[r + n["length"] // 2:r + n["length"], n["midi"] % 12]
+        long_hold = dur_s >= 0.72 and len(tail) > 0 and tail.mean() >= .8
         if long_hold:
             ch2_sustain_count += 1
         # Combine MIDI velocity + local stem RMS

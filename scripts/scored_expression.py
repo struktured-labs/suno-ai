@@ -34,24 +34,33 @@ def expression(rows, strengths, times, protected=(), rows_per_bar=32, lead_volum
             while end < n and a[end, lane] == 1:
                 end += 1
             strength = y[r:min(r + 2, end), pitch].max()
-            notes[r] = (pitch, t[end] - t[r], strength)
+            notes[r] = (pitch, t[end] - t[r], strength, end)
         lo, hi = np.percentile([v[2] for v in notes.values()], [20, 85])
         previous = last_fx = -10.0
         prior = None
-        for r, (pitch, duration, strength) in notes.items():
+        for r, (pitch, duration, strength, end) in notes.items():
             detached = bool(a[r, lane] & 128)
             soft = (a[r, lane] & 127) >= 70
             # Soft lead and counter codes cost two and three levels. Limit jumps AFTER
             # that adjustment, then encode the unadjusted volume.
             attenuation = (2 + lane) * soft
             delta = 0 if hi <= lo else int(strength >= hi) - int(strength <= lo)
+            # A quiet, soft counter can round down to one envelope unit.
+            # Keep its existing attack so it survives the first APU step.
+            if lane and soft:
+                delta = max(0, delta)
             base = lead_volume if lane == 0 else 9
             target = min(15 if not lane else 12, base + delta) - attenuation
             if prior is not None and t[r] - previous < .35:
                 target = max(prior - 2, min(prior + 2, target))
             idx = int(np.clip(target + attenuation - (5 if lane else 8), 0, 7))
             prior = idx + (5 if lane else 8) - attenuation
-            sustain = not detached and duration >= (.52 if lane else .36)
+            # A scored hold can outlast the actual melody. Only disable decay
+            # when the same pitch remains prominent through the tail.
+            local = y[r:end]
+            present = local[:, pitch] > np.maximum(1e-6, .55 * local[:, 54:92].max(axis=1))
+            sustain = (not detached and duration >= (.52 if lane else .36)
+                       and present.mean() >= .8 and present[len(present)//2:].mean() >= .8)
             if lane == 0:
                 expr[r] = (expr[r] & 15) | (idx << 5) | (16 * sustain)
                 if (not detached and not soft and r not in protected and duration >= .19
