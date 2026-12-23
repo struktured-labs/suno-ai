@@ -339,10 +339,32 @@ All three layers are optional pointers on `music_song_t` (`row_expr`, `bar_arp`,
   - [ ] **0** CH1/CH2 DAC-off pops and **0** SFX calls (PyBoy frame audit).
   - [ ] **0** clipped samples and **|dc| < 1e-4**.
   - [ ] **0** unintended off-grid attacks. Preserve approved 32nds, pickups and triplets on the take’s own clock.
+  - [ ] Review additional CH1 hits against aligned melodic onsets and the gaps in CH2 at each speed (§5.16).
   - [ ] **0** dead-air holds on CH2 and in the mix (§5.7 audible-time audit).
   - [ ] **CH2 − CH3 ≥ +3.0 dB** on isolated-channel RMS.
   - [ ] Register-level confirmation that the CH1 30 Hz arp steps, CH2 duty flicks and CH2 pitch scoops actually fire.
   - [ ] A/B listening MP3s loudness-matched (−19 LUFS, −1.5 dBTP ceiling) and aligned to row 0 (§5.7), published append-only, then checked for HTTP 200 and MD5.
+
+### 5.16 Check for extra high notes in the gaps of a fast lead
+
+Run [scan_counter.py](scripts/scan_counter.py) after the final render and before publishing. A spectral peak can be the tail of an earlier note. A new attack on CH1 makes it sound like a duet. This is especially conspicuous when CH2 leaves a 50 ms gap. Check the *start* of the source note separately from its duration and level.
+
+Use the §5.14 manifest with an aligned `take`, `score`, and `versions.normal` plus each other speed. Each version needs its own `frames` and `pulses` (stereo CH2 left, CH1 right). Mark time zero using the source excerpt that starts on score row zero, or give `offset` in seconds into the take. Add `melodic_midi`, a list of paths to the matching synth, keys, guitar, strings and other pitched exports for that **specific take**. Omit drum, bass and duplicate MIDI exports. Omit the field when no matching export exists.
+
+```sh
+# From the skill directory, with numpy, scipy, soundfile and mido installed
+python scripts/scan_counter.py songs.json > candidate.json
+python scripts/scan_counter.py songs.json --baseline reviewed.json --fail-on-new > regression.json
+```
+
+- The scanner decodes staccato and soft pulse notes, follows recorded row changes and compares short CH1 attacks within seven semitones of the recent lead. It focuses on MIDI 60 and up, ≤165 ms and four or more lead attacks within ±360 ms. Octave reinforcement, unisons and repeated simultaneous pedal tones are outside this check. Continue to audit long releases, CH1 chord cycling and SFX handoffs separately.
+- Fit the MIDI clock using CH2 alone. A whole-song lag can be one or two sixteenths wrong inside a run. Use local anchors within ±1.6 s and reject weak or repetitive fits. A matching pitch in another melodic stem can justify the attack. Uncertain fits and missing exports are `audio_only`. Review `outside_source` rows separately. The score may have a padded final bar.
+- Supply the §5.14 `stem` strength matrix to spot octave folds. `stem_db` gives the pitch and strongest neighboring octave relative to the strongest MIDI 48–91 bin. `source_db` gives early and late pitch readings in the take. On a short row these windows overlap. `nearest_ms` is the distance to the nearest same-pitch attack when the local MIDI fit is credible.
+- Triage `check_capture` first for absent or very quiet recorded pitches. Then compare `listen_first` with the take. Keep `review` and `context` for the wider pass, especially phrases where octave transfer, repeated pedals or multiple instruments can explain a hit. These tiers are listening priorities, never counts of wrong notes.
+- Review `in_rest` first, then `between` attacks that run across a change, and `together` attacks that replay a recent lead note. Inspect the isolated pitch and volume at **both speeds**, the source onset, early/late amplitude and neighboring phrases. Listen to repeated patterns for an independent answering voice. Never auto-delete a hit because MIDI is incomplete or the rendered pitch is bright. Never treat an old onset lock as proof of intent.
+- In Frost Wyrm the lead goes E5 → C♯5 → G5. A faint E5 still in the mix beneath G5 induced an extra CH1 attack at row 1164. The approved Solo-G version rests CH1 there. Keep a reviewed rest (0) distinct from a hold (1), which keeps the underlying harmony. Clear orphaned holds through the next event. Preserve the lead, bass, percussion and phrasing. Compare against the release using the same driver and gain.
+- Before trying an edit, check the score immediately before the repair pass. Restore an interrupted note with a hold only if the current preceding note is still the right one. A pulse at G♯3 has a third harmonic near D♯5. That peak may remain when a D♯5 trigger is removed. Check the underlying command, the fundamental and the release instead of suppressing the entire harmony. Re-render both speeds. A CH1-only edit should leave the isolated CH2 recording sample-identical with the same driver and clock.
+- Listen and record a decision for each questionable phrase. Protect the actual rest or hold commands as well as accepted attacks. For example, set `"counter_gaps": [[1164, 0], [1165, 0]]` on the revised Frost entry. These exact byte checks run before heuristics, even without a baseline. Only promote a reviewed report to baseline after checking the inventory, coverage and time alignment. The comparison checks changed attacks by row and pitches. Recheck changed envelopes, levels and timing separately.
 
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
