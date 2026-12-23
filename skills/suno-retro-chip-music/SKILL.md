@@ -6,6 +6,8 @@ description: "Use when a Game Boy, GBC, NES or SNES project (Quintra, Cowardly I
 
 Suno writes the melody and the arc; a person or a coding lane arranges it for the hardware. Suno never produces console-legal audio directly, so its output is re-voiced into the game's music driver. The trick is to **make the Suno take as pure as possible** and then **arrange with a real console ear** — clear channel hierarchy, tight 16th-grid phrasing, expressive envelopes/duty/vibrato, hardware-authentic drums, and clean 16-bit hardware-accurate listening renders.
 
+> **Astra takeover:** start with [`docs/HANDOFF-ASTRA.md`](../../docs/HANDOFF-ASTRA.md) for the verified Expressive v5 GBC rollout, file locations, reproduction steps and next R&D priorities. v5 arranging rules are in §5.15.
+
 ## 0. Ground rules
 - Use the owner's paid Suno plan (commercial rights require a paid plan active at generation time). Make several takes per cue.
 - Reuse existing Suno tooling. Never print, log or commit `SUNO_COOKIE`, `CLERK_CLIENT`, `CLERK_SESSION_ID`, or API keys.
@@ -303,6 +305,36 @@ The baseline compares exact row intervals, flag type and speed. A missing track 
 
 For a listening page, audition the top candidates per song. The arpeggio score rewards fast figures spanning three to five pitch classes. The hook score rewards a repeated contour, a clear lead and varied note lengths. Skip weak matches. Cut at musical boundaries, keeping the selected phrase aligned in Suno, GBC and low-health audio. Test continuous playback, source switching and jumping back to the same position in the full track.
 
+### 5.15 Expressive v5: pulse micro-phrasing, 30 Hz chord arps, drum fills and the hardware gate
+
+Expressive v5 builds on v4 (audio-guided sustain recovery, per-note `row_expr` velocity, slew-limited bar gains, multi-stem CH1 flavor; see the upstream arranger rules in §4). It adds three driver-backed expression layers on Quintra GBC song mode. Reference implementation: [`scripts/suno_chip_v5_arranger.py`](../../scripts/suno_chip_v5_arranger.py) (arranger) and [`patches/quintra_v5_driver.patch`](../../patches/quintra_v5_driver.patch) (driver + emitter). Full rollout results and reproduction steps: [`docs/HANDOFF-ASTRA.md`](../../docs/HANDOFF-ASTRA.md). Listen: <https://struktured-labs.github.io/quintra-sound-test/v5-ab/>.
+
+All three layers are optional pointers on `music_song_t` (`row_expr`, `bar_arp`, `row_fx`). A song whose pointers are 0 plays exactly as before, so the patch is backwards compatible with every existing song.
+
+- **Pulse micro-phrasing: 2-bit-per-row `row_fx` on CH2.** Four rows are packed per byte, 2 bits each.
+  - **Bit 0, duty attack flick.** On an accented or phrase-start lead attack, start the note at 12.5% duty (`NR21 = 0x00`) for 2 frames, then restore the bar's sustain duty (25% or 50%). The thin, bright attack gives the note a pick-like bite without changing its body. Skip it when the bar duty is already 12.5%.
+  - **Bit 1, pitch scoop.** On an expressive held phrase entry, start the note 2 semitones below the target, step to 1 semitone below after 1 frame, and land on the exact target after 2 frames. Only apply it when the target is at least 2 semitones above the pulse floor.
+  - Both timers are cancelled by the next CH2 attack, rest or cut, so a flick or scoop never bleeds into the following note. Keep them on accented and phrase-entry notes only; on every 16th they turn into a slur.
+- **Authentic 30 Hz CH1 3-note chord arpeggios (`bar_arp`).** One byte per bar: low nibble `iv1`, high nibble `iv2`, both in semitones above the CH1 note; 0 means off.
+  - The driver cycles root → root+`iv1` → root+`iv2` on CH1, changing pitch every 2 frames (about 30 Hz), and only while SFX leave CH1 free. Tones above the pulse ceiling fold down an octave. Articulated (plucked counter-line) CH1 notes are not arpeggiated.
+  - The arranger picks the dominant 3-note chord per bar from Suno's polyphonic harmony stems (min, maj, min7, dom7, maj7, sus4, sus2, dim, aug, power) and turns `bar_arp` on only for genuinely chordal, sustained bars. Bars with an active melodic counter-line keep that line.
+  - This is how Game Boy Legends imply chords on one pulse (*Mega Man V* 16th arp, §5.1). Because the arp runs at frame rate it costs no rows, leaves CH2 alone, and stays under the lead: CH2 − CH1 measured +6.5 to +8.7 dB across the 10 v5 tracks.
+- **Expressive CH4 drum groove and fills** (from the Suno Drums MIDI, on top of the `#1459`/`#1503` kit):
+  - **Ghost snares (`snare_ghost`):** soft off-beat 16th snares. Syncopated off-beat snares that are not the backbeat become ghosts, and quiet ghosts are added on off-beat 16ths in grooves that have none, never on a row that already holds a kick, snare, clap, tom or crash.
+  - **Descending pitched tom fills (`tom_hi` → `tom_mid` → `tom_lo`):** on the last beat of every 4th bar when the Drums MIDI shows toms, percussion or snare-fill activity there (at least 2 candidate rows). Up to 3 hits, and kicks on those rows are kept.
+  - **Cymbal crashes (`crash`):** on section downbeats (bar 0, 8-bar entries, energy lifts with a crash/cymbal in the MIDI). On a true section-downbeat crash, CH4 plays the crash and CH3 supplies the downbeat low end.
+  - The patch adds `snare_ghost` and `hat_ghost` to the drum class map and priority list. Every added hit stays on the 16th grid: all 10 v5 tracks measured **0 odd-32nd flams**.
+- **Bass `wave_level` calibration (NR32).** `wave_level` 64 = NR32 100%, 32 = NR32 50%. Start at 64 and drop to 32 on any track where the isolated-channel check shows **CH2 − CH3 < +3.0 dB**. In the v5 rollout, Crystal Colossus, Briar Crown, Shadow Reaper, Hexa-Dragmar and Riftwild Secret Dungeon use 32; Kilnback, Frost Wyrm, Mire Sovereign, Sun Golem and Void Lord use 64. The tightest margins were Shadow Reaper (+3.67 dB) and Briar Crown (+4.00 dB), so recheck them after any bass or lead edit.
+- **Mandatory v5 hardware gate (SameBoy 16-bit + PyBoy APU audit).** Run every track through all of these before publishing:
+  - [ ] SameBoy 16-bit render (`sbhost`) for the mix and each isolated channel (NR51 `0x11`/`0x22`/`0x44`/`0x88`), resampled to 48 kHz with a 20 Hz DC block.
+  - [ ] **0** CH1/CH2 DAC-off pops and **0** SFX calls (PyBoy frame audit).
+  - [ ] **0** clipped samples and **|dc| < 1e-4**.
+  - [ ] **0** odd-32nd flams on lead, counter, bass and drums.
+  - [ ] **0** dead-air holds on CH2 and in the mix (§5.7 audible-time audit).
+  - [ ] **CH2 − CH3 ≥ +3.0 dB** on isolated-channel RMS.
+  - [ ] Register-level confirmation that the CH1 30 Hz arp steps, CH2 duty flicks and CH2 pitch scoops actually fire.
+  - [ ] A/B listening MP3s loudness-matched (−19 LUFS, −1.5 dBTP ceiling) and aligned to row 0 (§5.7), published append-only, then checked for HTTP 200 and MD5.
+
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
 2. Extract stems + per-stem `.mid` for chosen takes using `SUNO_HEADED=1 xvfb-run -a --server-args="-screen 0 1600x1000x24"` + `stems_driver.py` (under `MemoryMax=6G`), or use the Demucs Melody v3 fallback if conserving downloads.
@@ -326,3 +358,4 @@ For a listening page, audition the top candidates per song. The arpeggio score r
 - [ ] Every channel in range and monophonic; no stuck notes; clean loop seam.
 - [ ] Hook checked against well-known themes.
 - [ ] Raw takes, prompt, generation count, and Suno credits/downloads spent logged in `meta.json` in the persistent artifacts dir.
+- [ ] Expressive v5 songs pass the §5.15 hardware gate: 0 CH1/CH2 DAC pops, 0 SFX, 0 clipped samples, `|dc| < 1e-4`, 0 odd-32nd flams, 0 dead-air holds, and **CH2 − CH3 ≥ +3.0 dB** (calibrate bass `wave_level` 64 → 32 if not).
