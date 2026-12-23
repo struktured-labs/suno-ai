@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -317,6 +318,16 @@ def extract_bar_chord(stems: dict, b: int, rpb: int, t0: float, row_sec: float) 
     return best
 
 
+def velocity(note: dict, fallback: float) -> float:
+    """IR stores MIDI bytes. Accept older, fractional velocity exports too."""
+    value = note.get("velocity")
+    if value is None:
+        return fallback
+    if not 0 <= value <= 127:
+        raise ValueError(f"invalid MIDI velocity: {value}")
+    return value / 127.0 if isinstance(value, int) or value > 1 else value
+
+
 def arrange_track(cfg: dict, ir_out: Path) -> dict:
     slug = cfg["slug"]
     dir_slug = cfg["dir_slug"]
@@ -355,6 +366,21 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
         rms = decode_mono_rms_per_row(mp3_path, t0, row_sec, n_rows)
         stems[stem_name] = {"notes": notes, "rms": rms, "mid": mp, "mp3": mp3_path}
 
+    if not stems:
+        raise ValueError(f"{slug}: no usable paired MIDI/audio stems in {mdir}")
+    if drum_mid_path is None:
+        print(f"{slug}: no drum MIDI, skipping drum enhancement", file=sys.stderr)
+    if n_bars != (n_rows + rpb - 1) // rpb:
+        raise ValueError(f"{slug}: gain table does not match score length")
+    # Require a continuing note as well as energy. A loud neighbouring
+    # chord cannot by itself justify extending the previous melody.
+    sounding = np.zeros((n_rows, 12), dtype=bool)
+    for sn in used_lead_stems:
+        for mn in stems.get(sn, {}).get("notes", []):
+            start = max(0, round((mn["t"] - t0) / row_sec))
+            end = max(0, round((mn["end"] - t0) / row_sec))
+            sounding[start:end, mn["midi"] % 12] = True
+
     lead_rms_sq = np.zeros(n_rows, dtype=np.float64)
     for sn in used_lead_stems:
         if sn in stems:
@@ -379,6 +405,7 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
     while i < len(lead):
         cur = lead[i]
         if (i + 2 < len(lead)
+            and not sounding[lead[i + 1]["row"], lead[i + 1]["midi"] % 12]
             and cur["length"] >= 4
             and lead[i + 1]["length"] <= 2
             and lead[i + 2]["midi"] == cur["midi"]
@@ -404,15 +431,15 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
         next_r = lead[idx + 1]["row"] if idx + 1 < len(lead) else n_rows
         if r_end >= next_r:
             n["length"] = max(1, next_r - r0)
-            continue
         onset_rms = float(np.max(lead_rms[r0:min(n_rows, r0 + 3)])) if r0 < n_rows else 0.0
         if onset_rms > 1e-4:
             thresh = onset_rms * 0.20  # -14 dB relative to onset
             ext = r_end
-            while ext < next_r and ext < n_rows and lead_rms[ext] >= thresh:
+            while (ext < min(next_r, n_rows) and lead_rms[ext] >= thresh
+                   and sounding[ext, n["midi"] % 12]):
                 ext += 1
             if rpb == 32 and ext < next_r:
-                ext = min(next_r, (ext + 1) & ~1)
+                ext = min(next_r, ext & ~1)
             if ext > r_end:
                 total_rows_recovered += (ext - r_end)
                 extended_notes += 1
@@ -474,7 +501,7 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
                 best_notes = sn_notes
 
         # Upgrade silent/thin CH1 bars with best flavor stem
-        if (len(cur_c) <= 1 or (best_stem and best_stem not in used_lead_stems and best_score > 0.09)) and best_notes:
+        if not cur_c and best_notes:
             # Extract monophonic line snapped to 16th grid, register-separated below lead
             by_row = {}
             for mn in best_notes:
@@ -489,7 +516,7 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
                     midi -= 12
                 while midi < 45:
                     midi += 12
-                cand = {"row": rr, "length": min(length, r1 - rr), "midi": midi, "velocity": round(mn["vel"] / 127.0, 3), "artic": length <= 2}
+                cand = {"row": rr, "length": min(length, r1 - rr), "midi": midi, "velocity": mn["vel"], "artic": length <= 2}
                 if rr not in by_row or cand["velocity"] > by_row[rr]["velocity"]:
                     by_row[rr] = cand
             cand_list = sorted(by_row.values(), key=lambda x: x["row"])
@@ -516,7 +543,9 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
             continue
         # Only engage 30Hz hardware chord arpeggio on chordal/accompaniment bars (not rapid 16th counter-melodies)
         avg_len = float(np.mean([n["length"] for n in cnotes]))
-        is_chordal_role = (len(cnotes) <= 8 and avg_len >= 3.0) or (len(cnotes) <= 5)
+        is_chordal_role = (len(cnotes) <= 5 and avg_len >= 4.0
+                           and len({n["midi"] % 12 for n in cnotes}) == 1
+                           and all(not n.get("artic") for n in cnotes))
         if not is_chordal_role:
             continue
         ch = extract_bar_chord(stems, b, rpb, t0, row_sec)
@@ -525,23 +554,14 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
         root_pc, iv1, iv2, sc, qname = ch
         if not (1 <= iv1 <= 15 and 1 <= iv2 <= 15):
             continue
-        bar_arp[b] = ((iv2 & 0x0F) << 4) | (iv1 & 0x0F)
-        bar_lead = lead_by_bar.get(b, [])
-        lead_med = float(np.median([n["midi"] for n in bar_lead])) if bar_lead else 67.0
-        # Snap CH1 chordal notes to nearest chord-root octave cleanly below lead, clear artic so arp engages
-        for cn in cnotes:
-            m = cn["midi"]
-            # Find nearest pitch with pitch-class == root_pc
-            diff = (root_pc - (m % 12) + 6) % 12 - 6
-            m = m + diff
-            while m > lead_med - 5 and m >= 48:
-                m -= 12
-            while m < 45:
-                m += 12
-            cn["midi"] = int(m)
-            cn["artic"] = False
-            # Keep arpeggio notes comfortably under CH2 lead
-            cn["velocity"] = min(float(cn.get("velocity", 0.55)), 0.52)
+        # Never rewrite a moving line or transpose a scored note to fit a chord.
+        # Rotate the triad so the existing voice is the first sounding pitch.
+        base = cnotes[0]["midi"] % 12
+        offsets = sorted({(root_pc + i - base) % 12 for i in (0, iv1, iv2)})
+        if len(offsets) != 3 or offsets[0] != 0:
+            continue
+        _, iv1, iv2 = offsets
+        bar_arp[b] = (iv2 << 4) | iv1
         # Ensure CH1 duty in arp bars is thin/crisp (12.5% = 0x00 or 25% = 0x10 in bits 5..4 of bar_style)
         if b < len(new_styles):
             new_styles[b] = (new_styles[b] & ~0x30) | (0x00 if (b % 2 == 0) else 0x10)
@@ -571,7 +591,7 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
     row_fx = [0] * n_rows
 
     # Build lead MIDI velocity lookup from Suno lead stems
-    lead_mid_vels: dict[int, float] = {}
+    lead_mid_vels: dict[tuple[int, int], float] = {}
     for sn in used_lead_stems:
         if sn not in stems:
             continue
@@ -579,8 +599,8 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
             rr = snap_to_16th(mn["t"], t0, row_sec, n_rows, rpb)
             if rr is not None:
                 v = mn["vel"] / 127.0
-                if v > lead_mid_vels.get(rr, 0.0):
-                    lead_mid_vels[rr] = v
+                key = (rr, mn["midi"])
+                lead_mid_vels[key] = max(v, lead_mid_vels.get(key, 0.0))
 
     # Normalize lead RMS for velocity mapping
     nz_lrms = lead_rms[lead_rms > 1e-4]
@@ -603,12 +623,15 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
         if long_hold:
             ch2_sustain_count += 1
         # Combine MIDI velocity + local stem RMS
-        mv = lead_mid_vels.get(r, float(n.get("velocity", 0.75)))
+        mv = lead_mid_vels.get((r, n["midi"]), velocity(n, 0.75))
         rv = float(lead_rms[r])
         rv_norm = np.clip((rv - p15_l) / max(p90_l - p15_l, 1e-4), 0.0, 1.0)
         comb = 0.55 * mv + 0.45 * rv_norm
         # Map to 0..7 (vol 8..15); keep strong holds high so CH2 stays upfront
         v_idx = int(np.clip(round(comb * 7.0), 1 if not long_hold else 4, 7))
+        if idx and r - lead[idx - 1]["row"] <= 4 and ch2_vel_levels:
+            last = ch2_vel_levels[-1]
+            v_idx = max(last - 2, min(last + 2, v_idx))
         ch2_vel_levels.append(v_idx)
         row_expr[r] = (v_idx << 5) | (0x10 if long_hold else 0x00) | (row_expr[r] & 0x0F)
 
@@ -621,13 +644,13 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
 
         fx_bits = 0
         # Bit 0: 2-frame 12.5% duty attack transient flick on accented/phrase-opening notes
-        if bar_duty != 0x00 and (comb >= 0.70 or gap >= 2 or leap >= 5 or (r % rpb == 0 and v_idx >= 5)):
+        if dur_s >= .17 and not n.get("artic") and bar_duty != 0x00 and (comb >= 0.70 or gap >= 2 or leap >= 5 or (r % rpb == 0 and v_idx >= 5)):
             fx_bits |= 0x01
             ch2_duty_flicks += 1
             ch2_flick_rows.append(r)
 
         # Bit 1: 2-frame expressive pitch scoop (-2st -> -1st -> target) on held phrase entries / upward leaps
-        if (n["length"] >= 4 and n["midi"] >= 50 and not n.get("artic", False)
+        if (dur_s >= .32 and n["midi"] >= 50 and not n.get("artic", False)
                 and (gap >= 2 or leap >= 3 or (r % rpb == 0 and n["length"] >= 6))):
             fx_bits |= 0x02
             ch2_scoops += 1
@@ -643,11 +666,11 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
             continue
         b = r // rpb
         is_arp_bar = bar_arp[b] != 0
-        v = float(cn.get("velocity", 0.55))
+        v = velocity(cn, 0.55)
         # Keep CH1 arp bars controlled (vol idx 0..3 -> vol 5..8) so CH2-CH1 >= +4 dB
         if is_arp_bar:
             c_idx = int(np.clip(round(v * 4.5), 0, 3))
-            c_sust = 1 if cn["length"] >= 6 else 0
+            c_sust = 1 if cn["length"] * row_sec >= .17 else 0
         else:
             c_idx = int(np.clip(round(v * 6.0), 0, 5))
             c_sust = 1 if (cn["length"] * row_sec >= 0.65 and not cn.get("artic", False)) else 0
@@ -843,19 +866,40 @@ def arrange_track(cfg: dict, ir_out: Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Expressive v5 Suno-to-GBC Arranger")
-    ap.add_argument("--tracks", nargs="*", help="Track slugs to process (default: all 10)")
-    ap.add_argument("--all", action="store_true", help="Process all 10 Quintra tracks")
+    group = ap.add_mutually_exclusive_group(required=True)
+    group.add_argument("--tracks", nargs="+", help="Track slugs or directory names")
+    group.add_argument("--all", action="store_true", help="All configured tracks")
+    ap.add_argument("--config", type=Path, help="JSON array with the ALL_TRACKS schema")
     ap.add_argument("--out-dir", type=Path, default=V5 / "ir", help="Output IR directory")
     ap.add_argument("--manifest-out", type=Path, default=V5 / "manifest-v5.json")
     ap.add_argument("--stats-out", type=Path, default=V5 / "v5_arrange_stats.json")
     args = ap.parse_args()
 
-    selected = ALL_TRACKS
-    if args.tracks and not args.all:
-        wanted = set(args.tracks)
-        selected = [c for c in ALL_TRACKS if c["slug"] in wanted or c["dir_slug"] in wanted]
-        if not selected:
-            raise SystemExit(f"No tracks matched {args.tracks}")
+    catalog = json.loads(args.config.read_text()) if args.config else ALL_TRACKS
+    if not isinstance(catalog, list) or not catalog:
+        ap.error("expected a nonempty track list")
+    aliases = {}
+    tracks = set()
+    for c in catalog:
+        for key in ALL_TRACKS[0]:
+            if key not in c:
+                ap.error(f"missing field {key} in {c.get('slug', '?')}")
+        if not re.fullmatch("[a-z][a-z0-9_]*", c["slug"]) or c["track"] in tracks:
+            ap.error(f"invalid slug or duplicate track: {c['slug']}")
+        tracks.add(c["track"])
+        for key in {c["slug"], c["dir_slug"]}:
+            if key in aliases:
+                ap.error(f"ambiguous track alias: {key}")
+            aliases[key] = c
+    wanted = set(args.tracks or [])
+    unknown = wanted - aliases.keys()
+    if unknown:
+        ap.error(f"unknown tracks: {sorted(unknown)}")
+    selected = [c for c in catalog if args.all or wanted.intersection({c["slug"], c["dir_slug"]})]
+    for c in selected:
+        for key in ("v3_ir", "v3_cal", "ref", "take", "midi_dir"):
+            if not Path(c[key]).exists():
+                ap.error(f"{c['slug']}: missing {key}: {c[key]}")
 
     all_stats = []
     manifest = []
@@ -882,6 +926,7 @@ def main() -> int:
 
     args.manifest_out.parent.mkdir(parents=True, exist_ok=True)
     args.manifest_out.write_text(json.dumps(manifest, indent=2))
+    args.stats_out.parent.mkdir(parents=True, exist_ok=True)
     args.stats_out.write_text(json.dumps(all_stats, indent=2))
     print(f"Wrote {args.manifest_out} ({len(manifest)} tracks) and {args.stats_out}")
     return 0

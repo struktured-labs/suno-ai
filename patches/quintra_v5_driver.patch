@@ -15,16 +15,49 @@ index 68321a836..9ec83e4ba 100644
 +            "crash", "snare_ghost", "open_hat", "ride", "closed_hat", "hat_ghost")
  SOFT_BELOW = 0.2
  GAIN_FULL = 15        # a hit this much weaker than the stem's loudest
- 
+
 diff --git a/scripts/song_emit_quintra.py b/scripts/song_emit_quintra.py
-index 423982de4..cedce8794 100644
+index 423982de4..eb3590291 100644
 --- a/scripts/song_emit_quintra.py
 +++ b/scripts/song_emit_quintra.py
-@@ -93,15 +93,36 @@ def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]
+@@ -81,27 +81,66 @@ def q12(song: Song) -> int:
+     return v
+
+
+-def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]:
++def emit(manifest: list[dict], out: Path, full_gain: bool = False, replace_catalog: bool = False) -> list[dict]:
+     SONGS.mkdir(parents=True, exist_ok=True)
+     out.mkdir(parents=True, exist_ok=True)
+-    for old in SONGS.glob("song_*.c"):
+-        old.unlink()
++    slugs = [e["slug"] for e in manifest]
++    if not slugs or len(set(slugs)) != len(slugs) or len({e["track"] for e in manifest}) != len(slugs):
++        raise SystemExit("expected a non-empty manifest with unique slugs and tracks")
++    if any(not re.fullmatch("[a-z][a-z0-9_]*", slug) for slug in slugs):
++        raise SystemExit("invalid song slug")
++    stale = set(SONGS.glob("song_*.c")) - {SONGS / f"song_{slug}.c" for slug in slugs}
++    if stale and not replace_catalog:
++        raise SystemExit("manifest would remove songs: " + ", ".join(sorted(p.name for p in stale))
++                         + ". Use --replace-catalog only in a disposable build.")
+     headers, report = [], []
+     laid = []
+     for entry in manifest:
+         song = Song.load(Path(entry["ir"]))
++        q12(song)  # validate tempo before touching any output
          # A stored calibration beside the IR sets the gains (#1557).
          lanes = gbc.lay_out(song, None if full_gain else calibration.load(Path(entry["ir"])),
                              full_gain)
 +        raw_ir = json.loads(Path(entry['ir']).read_text())
++        rpb = song.grid.rows_per_bar
++        if rpb <= 0 or rpb & (rpb - 1):
++            raise SystemExit(f"{entry['slug']}: {rpb} rows a bar is not a power of two")
++        for key, size, limit in (("row_expr", lanes.rows(), 255), ("row_fx", lanes.rows(), 3),
++                                 ("bar_arp", (lanes.rows() + rpb - 1) // rpb, 255)):
++            if key in raw_ir:
++                arr = raw_ir[key]
++                if (not isinstance(arr, list) or len(arr) != size or
++                        any(type(v) is not int or not 0 <= v <= limit for v in arr)):
++                    raise SystemExit(f"{entry['slug']}: {key} requires {size} integers in 0..{limit}")
 +        exprs = list(raw_ir.get('row_expr', []))
 +        if exprs:
 +            while len(exprs) % 4:
@@ -62,7 +95,7 @@ index 423982de4..cedce8794 100644
          slug = entry["slug"]
          rows = ",\n".join(
              "    " + ",".join(f"0x{b:02X}" for b in data[k:k + 16])
-@@ -124,13 +145,31 @@ def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]
+@@ -124,13 +163,29 @@ def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]
                 f"const u8 song_{slug}_styles[{len(lanes.styles)}] = {{\n"
                 + ",\n".join("    " + ",".join(f"0x{v:02X}" for v in lanes.styles[k:k + 16])
                               for k in range(0, len(lanes.styles), 16))
@@ -87,15 +120,15 @@ index 423982de4..cedce8794 100644
                 + "\n};\n"))
          voice = {k: entry.get(k, v) for k, v in VOICE.items()}
          rpb = song.grid.rows_per_bar
-         if rpb & (rpb - 1):
-             raise SystemExit(f"{slug}: {rpb} rows a bar is not a power of two")
+-        if rpb & (rpb - 1):
+-            raise SystemExit(f"{slug}: {rpb} rows a bar is not a power of two")
          headers.append((entry["track"], slug, lanes.rows(), song.loop_row, q12(song), bank, voice,
 -                        rpb.bit_length() - 1, bool(lanes.styles)))
 +                        rpb.bit_length() - 1, bool(lanes.styles), bool(exprs), bool(arps), bool(fxs)))
          (out / f"{slug}.lanes.json").write_text(json.dumps({
              "slug": slug, "track": entry["track"], "bank": bank, "rows": lanes.rows(),
              "row_frames_q12": q12(song), "bytes": len(data), "voice": voice,
-@@ -146,19 +185,28 @@ def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]
+@@ -146,19 +201,28 @@ def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]
          "#ifndef QUINTRA_AUDIO_SONGS_SONG_INDEX_H",
          "#define QUINTRA_AUDIO_SONGS_SONG_INDEX_H", "",
          '#include "audio/music_song.h"', ""]
@@ -127,6 +160,26 @@ index 423982de4..cedce8794 100644
      n = len(headers)
      lines += ["", f"#define SONG_INDEX_COUNT {n}"]
      if n:
+@@ -171,6 +235,8 @@ def emit(manifest: list[dict], out: Path, full_gain: bool = False) -> list[dict]
+         lines.append("static const music_song_t *const song_index_header[1] = { 0 };")
+     lines += ["", "#endif", ""]
+     (SONGS / "song_index.h").write_text("\n".join(lines))
++    for old in stale:
++        old.unlink()
+     return report
+
+
+@@ -179,8 +245,9 @@ def main() -> int:
+     ap.add_argument("manifest", type=Path)
+     ap.add_argument("--out", type=Path, default=ROOT / "tmp/songs")
+     ap.add_argument("--full-gain", action="store_true")
++    ap.add_argument("--replace-catalog", action="store_true", help="remove songs omitted from manifest")
+     a = ap.parse_args()
+-    for r in emit(json.loads(a.manifest.read_text()), a.out, a.full_gain):
++    for r in emit(json.loads(a.manifest.read_text()), a.out, a.full_gain, a.replace_catalog):
+         print(f"[song-emit] {r['slug']}: bank {r['bank']}, {r['rows']} rows, "
+               f"{r['bytes']} B, {r['folds']} folds, {r['collisions']} drum collisions")
+     return 0
 diff --git a/src/audio/music.c b/src/audio/music.c
 index 43f0381ed..c8d1d6c88 100644
 --- a/src/audio/music.c
@@ -141,11 +194,11 @@ index 43f0381ed..c8d1d6c88 100644
 +u8 music_song_arp;
 +const u8 *music_song_fxs;
 +u8 music_song_fx;
- 
+
  // The one part of song mode the home bank must run: read under the song's
  // bank (switchable-bank code cannot switch banks). music_song.c does the
 diff --git a/src/audio/music_fx.c b/src/audio/music_fx.c
-index ace77383c..38e95b418 100644
+index ace77383c..98040a3d8 100644
 --- a/src/audio/music_fx.c
 +++ b/src/audio/music_fx.c
 @@ -519,11 +519,23 @@ static u8 song_vib_active;
@@ -162,14 +215,14 @@ index ace77383c..38e95b418 100644
 +static u8 song_arp_step;
 +static u8 song_arp_tick;
 +static u16 song_arp_freq[3];
- 
+
  static const i8 song_vib_lfo[12] = {
      0, 1, 2, 2, 1, 0, 0, -1, -2, -2, -1, 0
  };
  static const u8 song_lead_pace[4] = { 0, 7, 5, 3 };
 +static const u8 song_lead_vol[8] = { 8, 9, 10, 11, 12, 13, 14, 15 };
 +static const u8 song_counter_vol[8] = { 5, 6, 7, 8, 9, 10, 11, 12 };
- 
+
  void music_song_expr_reset(void) BANKED {
      song_lead_gate = 0;
 @@ -531,6 +543,11 @@ void music_song_expr_reset(void) BANKED {
@@ -182,9 +235,9 @@ index ace77383c..38e95b418 100644
 +    song_arp_step = 0;
 +    song_arp_tick = 0;
  }
- 
+
  void music_song_expr_frame(void) BANKED {
-@@ -540,6 +557,27 @@ void music_song_expr_frame(void) BANKED {
+@@ -540,6 +557,28 @@ void music_song_expr_frame(void) BANKED {
          if (--song_lead_gate == 0) {
              song_ch2_mute();
              song_vib_active = 0;
@@ -202,7 +255,8 @@ index ace77383c..38e95b418 100644
 +        NR23_REG = (u8)(f & 0xFF);
 +        NR24_REG = (u8)((f >> 8) & 0x07);
 +    }
-+    if (song_arp_active && sfx_music_ch1_clear()) {
++    if (song_arp_active && !sfx_music_ch1_clear()) song_arp_active = 0;
++    if (song_arp_active) {
 +        if (--song_arp_tick == 0) {
 +            song_arp_tick = 2;
 +            if (++song_arp_step >= 3) song_arp_step = 0;
@@ -212,7 +266,7 @@ index ace77383c..38e95b418 100644
          }
      }
      if (song_bass_gate) {
-@@ -579,13 +617,18 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
+@@ -579,13 +618,18 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
      if (code != SONG_HOLD) {
          song_lead_gate = 0;
          song_vib_active = 0;
@@ -233,7 +287,7 @@ index ace77383c..38e95b418 100644
                  if (artic) {
                      // A detached note: a quicker decay and a cut just short
                      // of a 16th (5 frames at ~165 BPM), so it separates
-@@ -593,12 +636,21 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
+@@ -593,12 +637,21 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
                      env |= 0x03;
                      song_lead_gate = 5;
                  } else {
@@ -257,7 +311,7 @@ index ace77383c..38e95b418 100644
                      }
                  }
              } else {
-@@ -609,6 +661,17 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
+@@ -609,6 +662,17 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
                      song_lead_gate = 3;
                  }
              }
@@ -275,9 +329,18 @@ index ace77383c..38e95b418 100644
              NR21_REG = duty;
              NR22_REG = song_env(env);
              NR23_REG = (u8)(note & 0xFF);
-@@ -618,15 +681,21 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
+@@ -617,16 +681,30 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
+     }
      code = (u8)(counter & SONG_NOTE_MASK);
      artic = (u8)(counter & SONG_ARTIC);
++    // A carried note must return to its own pitch when the harmony changes.
++    if (song_arp_active && song_arp_active != music_song_arp) {
++        song_arp_active = 0;
++        if (code == SONG_HOLD && sfx_music_ch1_clear()) {
++            NR13_REG = (u8)song_arp_freq[0];
++            NR14_REG = (u8)(song_arp_freq[0] >> 8);
++        }
++    }
      if (code != SONG_HOLD && sfx_music_ch1_clear()) {
 +        song_arp_active = 0;
          if (code == SONG_REST || (u8)(code + 22) < SONG_PULSE_FLOOR) {
@@ -299,23 +362,24 @@ index ace77383c..38e95b418 100644
                  } else {
                      env |= 0x03;
                  }
-@@ -635,6 +704,20 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
+@@ -635,6 +713,21 @@ void music_song_play_row(u8 lead, u8 counter, u8 bass, u8 drum) BANKED {
                  env = music_song_voice[SONG_COUNTER_ENV];
                  if (artic) env = (u8)((env & 0xF0) | 0x01);
              }
-+            if (music_song_arps && music_song_arp && !artic) {
++            if (music_song_arps && music_song_arp && !artic
++                    && (!music_song_exprs || (music_song_expr & 1))) {
 +                u8 iv1 = (u8)(music_song_arp & 0x0F);
 +                u8 iv2 = (u8)((music_song_arp >> 4) & 0x0F);
 +                u8 s1 = (u8)(csemi + iv1);
 +                u8 s2 = (u8)(csemi + iv2);
-+                if (s1 > 65) s1 -= 12;
-+                if (s2 > 65) s2 -= 12;
++                while (s1 > 55) s1 -= 12;
++                while (s2 > 55) s2 -= 12;
 +                song_arp_freq[0] = note;
 +                song_arp_freq[1] = song_freq(s1);
 +                song_arp_freq[2] = song_freq(s2);
 +                song_arp_step = 0;
 +                song_arp_tick = 2;
-+                song_arp_active = 1;
++                song_arp_active = music_song_arp;
 +            }
              NR10_REG = 0x00;
              NR11_REG = duty;
@@ -378,7 +442,7 @@ index e0d995cfd..e52a4a106 100644
 +    const u8 *bar_arp;       // optional per-bar CH1 30Hz chord arp intervals (hi=iv2, lo=iv1; 0: off)
 +    const u8 *row_fx;        // optional 2-bit-per-row CH2 micro-phrasing (bit0=duty flick, bit1=scoop)
  } music_song_t;
- 
+
  // A bar's volume: the take's own loudness that bar, 15 at its loud bars.
 @@ -81,6 +84,12 @@ extern u8 music_song_gain;           // this bar's
  extern u8 music_song_bar_shift;      // rows a bar = 1 << it
