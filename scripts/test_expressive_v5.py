@@ -59,6 +59,19 @@ class ArrangerTests(unittest.TestCase):
             self.assertEqual(result['counter'], ir['counter'])
             self.assertEqual(result['bar_arp'], [0])
 
+    def test_chord_change_during_scored_hold(self):
+        a = np.zeros((16, 4), dtype=int)
+        a[0, 0], a[1:, 0] = 50, 1  # MIDI 72 across the bar
+        y = np.zeros((16, 92))
+        y[:, 72] = 1
+        clock = np.arange(17) * .05
+        self.assertTrue(expression(a, y, clock)['row_expr'][0] & 16)
+        y[8:, 72] = .1
+        y[8:, 74] = 1
+        self.assertFalse(expression(a, y, clock)['row_expr'][0] & 16)
+        y[:] = 0
+        self.assertFalse(expression(a, y, clock)['row_expr'][0] & 16)
+
     def test_scored_triplets_and_protected_runs(self):
         a = np.zeros((33, 4), dtype=np.uint8)
         a[:, 0] = 1
