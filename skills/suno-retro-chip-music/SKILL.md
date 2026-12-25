@@ -340,6 +340,7 @@ All three layers are optional pointers on `music_song_t` (`row_expr`, `bar_arp`,
   - [ ] **0** clipped samples and **|dc| < 1e-4**.
   - [ ] **0** unintended off-grid attacks. Preserve approved 32nds, pickups and triplets on the take’s own clock.
   - [ ] Review additional CH1 hits against aligned melodic onsets and the gaps in CH2 at each speed (§5.16).
+  - [ ] Review phrase dynamics, harshness, melody coverage and CH1 availability, then compare arbitration under combat (§5.17).
   - [ ] **0** dead-air holds on CH2 and in the mix (§5.7 audible-time audit).
   - [ ] **CH2 − CH3 ≥ +3.0 dB** on isolated-channel RMS.
   - [ ] Register-level confirmation that the CH1 30 Hz arp steps, CH2 duty flicks and CH2 pitch scoops actually fire.
@@ -365,6 +366,45 @@ python scripts/scan_counter.py songs.json --baseline reviewed.json --fail-on-new
 - In Frost Wyrm the lead goes E5 → C♯5 → G5. A faint E5 still in the mix beneath G5 induced an extra CH1 attack at row 1164. The approved Solo-G version rests CH1 there. Keep a reviewed rest (0) distinct from a hold (1), which keeps the underlying harmony. Clear orphaned holds through the next event. Preserve the lead, bass, percussion and phrasing. Compare against the release using the same driver and gain.
 - Before trying an edit, check the score immediately before the repair pass. Restore an interrupted note with a hold only if the current preceding note is still the right one. A pulse at G♯3 has a third harmonic near D♯5. That peak may remain when a D♯5 trigger is removed. Check the underlying command, the fundamental and the release instead of suppressing the entire harmony. Re-render both speeds. A CH1-only edit should leave the isolated CH2 recording sample-identical with the same driver and clock.
 - Listen and record a decision for each questionable phrase. Protect the actual rest or hold commands as well as accepted attacks. For example, set `"counter_gaps": [[1164, 0], [1165, 0]]` on the revised Frost entry. These exact byte checks run before heuristics, even without a baseline. Only promote a reviewed report to baseline after checking the inventory, coverage and time alignment. The comparison checks changed attacks by row and pitches. Recheck changed envelopes, levels and timing separately.
+
+### 5.17 Check average attack level, brightness and missing voices during play
+
+Run [scan_phrases.py](scripts/scan_phrases.py) alongside §§5.14–16. Use the same manifest, including the aligned melodic `stem` matrix, `take`, optional `offset`, `score`, protected `counter_gaps` and each version's `mix`, `frames` and `pulses`. Require both normal and low HP for Quintra. Use matching clean recordings with no effects. Run from the directory that the manifest paths resolve against.
+
+```sh
+python "$skill/scripts/scan_phrases.py" songs.json > clean.json
+```
+
+- Start with flags that repeat at both speeds near the same score row. Compare the previous and following phrases at matched playback gain. Times are seconds on each recording's own clock. Add the take offset to the normal time for the source. Row ranges exclude the end. Check `compared_rows` for padded tails and listen across the loop seam separately.
+- **Dynamics.** Compare ~0.8 s on each side of each row. A pulse step requires at least three attacks each side, a ≥3 dB median and ≥2.5 dB same-direction mean change in 3–35 ms RMS levels. A mix step requires ≥3 dB in time-weighted power. Both must exceed the signed source change by ≥2.5 dB in the direction of the jump. Check the stems too, since full-mix level can hide an instrument's intentional accent. The local maxima are triage points. Their exact boundaries may move.
+- **Read the controls.** Compare attack counts, soft commands, pre-attenuation expression volume, bar gain and duty codes (0–3 map to 12.5%, 25%, 50%, 75%). At Mire Sovereign row 2305 in music12 the median counter volume stayed at 9 while soft commands went from 1/3 to 5/5, gain fell and duty narrowed. Attacks dropped 8 dB. Test one change at a time, starting with stacked attenuation. When the previous window has zero attacks, inspect the held note's decay and the returning drums before touching velocity. Keep deliberate accents and quiet breaks.
+- **Brightness.** Check sustained 2.5–6 kHz power relative to total power in the isolated pulses and mix together. Flags need >−8 dB in the pulses, >−11 dB in the mix and >−8 dB in at least 60% of the pulse rows. Compare source share, duty, register and duration. A bright solo can be intentional. Use §5.14 for excess motion and conflicting lines. Check the noise channel separately before changing drums.
+- **Melody.** Flag ~650 ms spans where a strong pitch in both take and melodic separation has little recorded pulse support for ≥60% of the time. Allow octave changes and one row either side. Exclude likely bass octaves and thirds of the harmonic series. A high `written_fraction` means the pitch class already appears in the pulse commands. Check decay and masking first. Verify local alignment, harmonics and independent onsets with §5.16 before calling a note missing. These are acoustic clues, never proof of transcription errors.
+- **Accompaniment.** A short rest can be important phrasing. Check for at least three rows and 140 ms of CH1 rest at every speed, below −52 dBFS, with no protected gaps, audible lead and evidence for both voices in the source. Exclude nearby clashes and obvious harmonics. `counter_review` identifies a listening window only. Never fill it automatically. Preserve existing holds and rests. Without combat traces, availability during play is unknown.
+
+#### Test the same score with combat effects
+
+Quintra uses CH2 for lead, CH1 for harmony, CH3 for bass and CH4 for drums. Weapon and enemy effects can claim CH1 and CH4. A missed trigger or interrupted arp can leave a long hole through subsequent holds. Keep these traces separate from the zero-SFX render checks.
+
+For the Quintra beta132 layout, use a clean matching ROM, generated headers, linker `.noi`, assembler `obj/src/audio/sfx.sym` and `music_fx.lst`, plus PyBoy and the game's test dependencies. Set `skill`, `game` and `traces` to absolute directories. Verify the ROM hash against the release. Review the hooks and fixture offsets against the game source whenever the build changes.
+
+```sh
+(
+  set -e
+  cd "$game"
+  export PYTHONPATH="$PWD/scripts/quintra_sitecustomize:$PWD/scripts"
+  for stage in 0 1 2 3 4 5 6 7 8 9; do
+    python "$skill/scripts/trace_quintra.py" "$traces" --stage "$stage"
+  done
+)
+python "$skill/scripts/scan_phrases.py" songs.json --traces "$traces" > candidate.json
+python "$skill/scripts/scan_phrases.py" songs.json --traces "$traces" \
+  --baseline reviewed.json --fail-on-new > regression.json
+```
+
+[trace_quintra.py](scripts/trace_quintra.py) uses the game's boss entry fixtures, fixed player HP and ward, and keeps stage 9's boss alive for a complete loop. Test idle and held A at normal and low HP. Each route begins after the requested HP layer latches. [combat_rows.py](scripts/combat_rows.py) checks the exact four score bytes at every row, controls across conditions, CH1 attack writes and drum dispatches against the busy timers. Reject incomplete routes. Increase `--frames` for longer loops. A channel is excluded from opportunity checks if busy at any sampled row start. Between-row steals, shortened tails and masking still require playback review. Test movement, different weapons and late phases separately.
+
+Compare skipped rows by channel and route. A higher total number of played hits can hide lost downbeats elsewhere. Check both `added_losses` and `recovered`. Keep any experimental ROM and its results separate. Never shorten critical warning or reward cues on the basis of a clean recording. Promote a baseline only after review. The gate reports new locations, changed step size (≥1.5 dB), stronger pulse brightness (≥1.5 dB), increased uncovered fraction (≥0.15) and new skipped rows. Recheck changed source alignment and score revisions explicitly.
 
 ## 6. Reuse checklist
 1. Refresh Suno JWT silently (`refresh_suno_cookie_if_stale()`). Check `/api/billing/info/` quota.
